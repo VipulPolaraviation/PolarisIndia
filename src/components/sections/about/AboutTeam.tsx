@@ -1,0 +1,40 @@
+import Image from "next/image";
+import { StatCard } from "@/components/common/StatCard";
+import { Reveal, Stagger } from "@/components/motion";
+import { Container } from "@/components/ui";
+import { aboutContent } from "@/content/about";
+
+/** Team copy beside the team photo, with the three stat cards underneath. */
+export function AboutTeam() {
+  const { team, stats } = aboutContent;
+
+  return (
+    <Container as="section" aria-labelledby="about-team" className="py-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
+        <Reveal effect="right">
+          <h2 id="about-team" className="text-2xl font-bold sm:text-[28px]">
+            {team.title}
+          </h2>
+          <span className="short-rule mt-3" />
+          <p className="mt-5 text-[13px] leading-relaxed text-(--text)">{team.body}</p>
+        </Reveal>
+
+        <Reveal effect="left" className="relative h-60 overflow-hidden rounded-card sm:h-72">
+          <Image
+            src={team.image}
+            alt={team.imageAlt}
+            fill
+            sizes="(min-width: 1024px) 620px, 100vw"
+            className="object-cover"
+          />
+        </Reveal>
+      </div>
+
+      <Stagger className="mt-8 grid gap-5 sm:grid-cols-3" step={110}>
+        {stats.map((stat) => (
+          <StatCard key={stat.label} stat={stat} align="left" />
+        ))}
+      </Stagger>
+    </Container>
+  );
+}

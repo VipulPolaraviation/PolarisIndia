@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@latest . --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm --yes)",
+      "Bash(rm -rf /private/tmp/claude-501/-Users-anuragsrivastava-Desktop-PolarisIndia/77068661-9027-40aa-a535-659007bc680e/scratchpad/polaris-india/.git)",
+      "Bash(rsync -a /private/tmp/claude-501/-Users-anuragsrivastava-Desktop-PolarisIndia/77068661-9027-40aa-a535-659007bc680e/scratchpad/polaris-india/ /Users/anuragsrivastava/Desktop/PolarisIndia/)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(ls -la ~/Downloads | grep -i polaris; echo \"---TREE---\"; find ~/Downloads/polaris_ui_asset_pack -maxdepth 3 2>&1 | head -80)",
+      "Read(//Users/anuragsrivastava/Downloads/**)",
+      "Read(//Users/anuragsrivastava/Downloads/polaris_ui_asset_pack/**)"
+    ]
+  }
+}

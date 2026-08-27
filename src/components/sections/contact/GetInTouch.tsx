@@ -1,0 +1,55 @@
+import { InfoRow } from "@/components/common/InfoRow";
+import { ContactForm } from "@/components/forms";
+import { Stagger } from "@/components/motion";
+import { Card, Container, Divider, IconBadge } from "@/components/ui";
+import { contactContent } from "@/content/contact";
+import { siteConfig } from "@/config/site";
+
+/** Details card on the left, message form card on the right. */
+export function GetInTouch() {
+  const { getInTouchTitle, formTitle, assurance } = contactContent;
+
+  return (
+    <Container as="section" className="py-10">
+      <Stagger className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" step={130}>
+        <Card className="p-7">
+          <h2 className="text-lg font-bold tracking-tight uppercase">{getInTouchTitle}</h2>
+
+          <div className="mt-7 space-y-5">
+            <InfoRow icon="phone" label="Call us">
+              <a href={`tel:${siteConfig.phoneHref}`} className="hover:text-(--accent)">
+                {siteConfig.phone}
+              </a>
+            </InfoRow>
+            <Divider />
+            <InfoRow icon="location" label="FIND US">
+              <p className="font-normal">{siteConfig.address.line1}</p>
+              <p className="font-normal">{siteConfig.address.line2}</p>
+              <p className="font-normal">{siteConfig.address.line3}</p>
+            </InfoRow>
+            <Divider />
+            <InfoRow icon="mail" label="email us">
+              <a href={`mailto:${siteConfig.email}`} className="break-all hover:text-(--accent)">
+                {siteConfig.email}
+              </a>
+            </InfoRow>
+          </div>
+
+          <Card tone="alt" className="mt-7 flex gap-4 p-4">
+            <IconBadge name={assurance.icon} size="sm" />
+            <div>
+              <h3 className="text-[13px] font-semibold">{assurance.title}</h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-(--text)">{assurance.body}</p>
+            </div>
+          </Card>
+        </Card>
+
+        <Card className="p-7">
+          <h2 className="text-xl font-bold tracking-tight uppercase">{formTitle}</h2>
+          <span className="short-rule mt-3" />
+          <ContactForm className="mt-6" messageRows={7} />
+        </Card>
+      </Stagger>
+    </Container>
+  );
+}
