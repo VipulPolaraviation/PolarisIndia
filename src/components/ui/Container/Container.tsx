@@ -1,7 +1,7 @@
-import type { ElementType, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-interface ContainerProps {
+interface ContainerProps extends Omit<ComponentPropsWithoutRef<"div">, "children" | "className"> {
   children: ReactNode;
   className?: string;
   as?: ElementType;
@@ -14,9 +14,11 @@ export function Container({
   className,
   as: Tag = "div",
   width = "wide",
+  ...rest
 }: ContainerProps) {
   return (
     <Tag
+      {...rest}
       className={cn(
         "mx-auto w-full px-5 sm:px-8",
         width === "wide" ? "max-w-295" : "max-w-3xl",

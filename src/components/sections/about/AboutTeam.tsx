@@ -9,7 +9,7 @@ export function AboutTeam() {
   const { team, stats } = aboutContent;
 
   return (
-    <Container as="section" aria-labelledby="about-team" className="py-10">
+    <Container as="section" id="team" aria-labelledby="about-team" className="scroll-mt-28 py-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
         <Reveal effect="right">
           <h2 id="about-team" className="text-2xl font-bold sm:text-[28px]">

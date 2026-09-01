@@ -35,7 +35,7 @@ export const cplAtplContent: CplAtplContent = {
   ctaLabel: "Click Here",
   ctaHref: siteConfig.url,
   hero: {
-    image: "/images/cpl-atpl/cpl_atpl_hero_pilots_cockpit.png",
+    image: "/images/cpl-atpl/cpl_atpl_hero_pilots_cockpit.jpg",
     imageAlt: "Two pilots at work in the flight deck",
   },
   cards: [
@@ -56,7 +56,7 @@ export const cplAtplContent: CplAtplContent = {
     title: ["Take Off Towards", "a Brighter Future"],
     body:
       "Polaris Aviation is committed to nurturing talent and building the next generation of skilled, confident and competent pilots.",
-    image: "/images/cpl-atpl/cpl_atpl_future_pilot.png",
+    image: "/images/cpl-atpl/cpl_atpl_future_pilot.jpg",
     imageAlt: "Pilot watching an aircraft climb away",
   },
   websiteBand: {

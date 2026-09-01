@@ -21,7 +21,7 @@ export function Hero() {
         className="absolute inset-y-0 right-0 hidden w-[62%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
       >
         <Image
-          src="/images/home/home_hero_runway.png"
+          src="/images/home/home_hero_runway.jpg"
           alt="Airliner lined up on the runway"
           fill
           priority
@@ -65,7 +65,7 @@ export function Hero() {
       {/* Photo stacks under the copy on phones. */}
       <div className="relative h-52 md:hidden">
         <Image
-          src="/images/home/home_hero_runway.png"
+          src="/images/home/home_hero_runway.jpg"
           alt=""
           fill
           sizes="100vw"

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button, Card, Divider, Icon, IconBadge } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { ServiceDetail } from "@/types";
 
@@ -28,8 +29,8 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
           alt={service.imageAlt ?? service.title}
           fill
           priority
-          sizes="60vw"
-          className="object-cover"
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-linear-to-r from-(--hero-from) from-0% via-(--hero-from)/35 via-20% to-transparent to-42%" />
       </Reveal>
@@ -59,32 +60,37 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
           <p className="mt-6 text-sm leading-relaxed text-(--text)">{service.intro}</p>
 
           <div className="mt-8">
-            <Button href="/contact-us" iconRight={<Icon name="send" size={15} />}>
+            <Button href={ROUTES.contact} iconRight={<Icon name="send" size={15} />}>
               contact us
             </Button>
           </div>
         </Reveal>
 
+        {/* Glass panel over the photo: translucent so the aircraft still reads
+            through it, blurred so the copy stays legible either way. */}
         {service.highlightsOverHero ? (
-          <Card as={Reveal} className="relative z-10 self-center p-6 lg:justify-self-end lg:p-7">
-            <div className="space-y-5">
+          <Card
+            as={Reveal}
+            className="relative z-10 w-full max-w-[340px] self-center bg-(--card)/85 p-6 shadow-float ring-1 ring-black/5 backdrop-blur-md lg:justify-self-end dark:ring-white/10"
+          >
+            <ul className="space-y-5">
               {service.highlights.map((highlight, index) => (
-                <div key={highlight.title}>
-                  {index > 0 ? <Divider className="mb-5" /> : null}
+                <li key={highlight.title}>
+                  {index > 0 ? <Divider className="mb-5 opacity-70" /> : null}
                   <div className="flex gap-4">
-                    <IconBadge name={highlight.icon} size="sm" />
-                    <div>
-                      <h2 className="text-[13px] font-semibold tracking-wide text-(--accent) uppercase">
+                    <IconBadge name={highlight.icon} tone="solid" size="sm" />
+                    <div className="min-w-0">
+                      <h2 className="text-[12px] font-bold tracking-[0.08em] text-(--accent) uppercase">
                         {highlight.title}
                       </h2>
-                      <p className="mt-1 max-w-56 text-[13px] leading-relaxed text-(--text)">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-(--text)">
                         {highlight.description}
                       </p>
                     </div>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </Card>
         ) : null}
       </div>

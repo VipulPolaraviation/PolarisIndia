@@ -4,7 +4,7 @@ import {
   ApproachSteps,
   FeaturedAchievement,
 } from "@/components/sections/achievements";
-import { CTABand, ContactStrip, PageHero } from "@/components/sections/shared";
+import { CTABand, PageHero } from "@/components/sections/shared";
 import { Container } from "@/components/ui";
 import { StatCard } from "@/components/common/StatCard";
 import { Stagger } from "@/components/motion";
@@ -44,7 +44,6 @@ export default function OurAchievementsPage() {
       <ApproachSteps />
 
       <CTABand closing={achievementsContent.closing} />
-      <ContactStrip />
     </>
   );
 }

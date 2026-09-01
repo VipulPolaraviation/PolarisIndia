@@ -1,4 +1,4 @@
-import { ClosingContactBar, CTABand, ContactStrip } from "@/components/sections/shared";
+import { CTABand } from "@/components/sections/shared";
 import type { ServiceDetail } from "@/types";
 import { ServiceAbout } from "./ServiceAbout";
 import { ServiceHero } from "./ServiceHero";
@@ -10,6 +10,10 @@ import { WhyChoose } from "./WhyChoose";
 /**
  * Composes a service page from whichever blocks the content file declares, so
  * Scheduled Operators, NSOP, ATO/GTO and Special Projects share one layout.
+ *
+ * Every page closes on the CTA band alone. The phone/address/email strip that
+ * used to sit under it is gone — those details live in the footer now, and
+ * having them in both put the same three lines on screen twice.
  */
 export function ServicePage({ service }: { service: ServiceDetail }) {
   const highlightsBelowHero = !service.highlightsOverHero && service.highlights.length > 0;
@@ -40,15 +44,7 @@ export function ServicePage({ service }: { service: ServiceDetail }) {
         <WhyChoose title={service.whyChooseTitle} items={service.whyChoose} />
       ) : null}
 
-      {service.closing ? (
-        service.closing.ctaLabel ? (
-          <CTABand closing={service.closing} />
-        ) : (
-          <ClosingContactBar title={service.closing.title} />
-        )
-      ) : null}
-
-      {service.contactStrip ? <ContactStrip /> : null}
+      {service.closing ? <CTABand closing={service.closing} /> : null}
     </>
   );
 }

@@ -14,7 +14,7 @@ export const specialProjects: ServiceDetail = {
   // The only Special Projects asset in the pack is a 97px card thumbnail, far
   // too small for a hero, so this borrows the home hero photo.
   // TODO: supply a Special Projects hero image.
-  image: "/images/home/home_hero_runway.png",
+  image: "/images/home/home_hero_runway.jpg",
   imageAlt: "Airliner lined up on the runway",
   excerpt: "Bespoke aviation projects and one-off approvals.",
   eyebrow: "Special Projects",
@@ -46,5 +46,4 @@ export const specialProjects: ServiceDetail = {
     ctaLabel: "Contact Us",
     icon: "phone-call",
   },
-  contactStrip: true,
 };

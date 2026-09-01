@@ -1,8 +1,26 @@
 import { Button, Card, Icon, IconBadge } from "@/components/ui";
+import { cn } from "@/lib/utils";
 import type { Achievement } from "@/types";
 
-/** One project tile: category, title, summary, metrics, tags and an optional link. */
-export function AchievementCard({ item }: { item: Achievement }) {
+/**
+ * One project tile: category, title, summary, metrics, tags and an optional link.
+ *
+ * `linkHref` overrides the entry's own link, which the home page preview uses to
+ * send every card through to the full Our Achievements page.
+ */
+export function AchievementCard({
+  item,
+  linkHref,
+  linkLabel = "View details",
+  clamp = false,
+}: {
+  item: Achievement;
+  linkHref?: string;
+  linkLabel?: string;
+  /** Trims long summaries so a preview row keeps even card heights. */
+  clamp?: boolean;
+}) {
+  const href = linkHref ?? item.href;
   return (
     <Card interactive className="flex h-full flex-col gap-4 p-6">
       <div className="flex items-start justify-between gap-4">
@@ -21,7 +39,9 @@ export function AchievementCard({ item }: { item: Achievement }) {
         <h3 className="mt-1.5 text-base leading-snug font-semibold">{item.title}</h3>
       </div>
 
-      <p className="text-[13px] leading-relaxed text-(--text)">{item.summary}</p>
+      <p className={cn("text-[13px] leading-relaxed text-(--text)", clamp && "line-clamp-4")}>
+        {item.summary}
+      </p>
 
       {item.metrics && item.metrics.length > 0 ? (
         <dl className="grid grid-cols-2 gap-3 border-t border-(--border) pt-4">
@@ -47,15 +67,15 @@ export function AchievementCard({ item }: { item: Achievement }) {
         </ul>
       ) : null}
 
-      {item.href ? (
+      {href ? (
         <Button
-          href={item.href}
+          href={href}
           variant="ghost"
           size="sm"
           className="-ml-3 self-start"
           iconRight={<Icon name="arrow-up-right" size={14} />}
         >
-          View details
+          {linkLabel}
         </Button>
       ) : null}
     </Card>

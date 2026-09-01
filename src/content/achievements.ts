@@ -23,7 +23,7 @@ export const achievementsContent = {
   intro:
     "A record of the work we have delivered — regulatory approvals secured, operations brought into compliance, and the systems we have built to keep them there.",
   hero: {
-    image: "/images/about/about_hero_aircraft.png",
+    image: "/images/about/about_hero_aircraft.jpg",
     imageAlt: "Airliner lined up on the runway with the control tower behind",
   },
   stats: [

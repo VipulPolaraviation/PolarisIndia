@@ -5,15 +5,20 @@ import { Card, Container, Divider, IconBadge } from "@/components/ui";
 import { contactContent } from "@/content/contact";
 import { siteConfig } from "@/config/site";
 
-/** Details card on the left, message form card on the right. */
+/**
+ * Details card on the left, message form card on the right. Lives on the merged
+ * About Us page as its #contact section.
+ */
 export function GetInTouch() {
   const { getInTouchTitle, formTitle, assurance } = contactContent;
 
   return (
-    <Container as="section" className="py-10">
+    <Container as="section" id="contact" aria-labelledby="get-in-touch" className="scroll-mt-28 py-10">
       <Stagger className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" step={130}>
         <Card className="p-7">
-          <h2 className="text-lg font-bold tracking-tight uppercase">{getInTouchTitle}</h2>
+          <h2 id="get-in-touch" className="text-lg font-bold tracking-tight uppercase">
+            {getInTouchTitle}
+          </h2>
 
           <div className="mt-7 space-y-5">
             <InfoRow icon="phone" label="Call us">

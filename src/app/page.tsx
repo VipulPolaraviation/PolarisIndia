@@ -2,6 +2,7 @@ import {
   ContactBlock,
   Hero,
   Mission,
+  ProjectsPreview,
   ServicesStrip,
   TeamStats,
   WhyPolaris,
@@ -15,6 +16,7 @@ export default function HomePage() {
       <WhyPolaris />
       <TeamStats />
       <ServicesStrip />
+      <ProjectsPreview />
       <ContactBlock />
     </>
   );

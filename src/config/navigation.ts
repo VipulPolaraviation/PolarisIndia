@@ -1,6 +1,9 @@
 import type { NavItem } from "@/types";
 
-/** Sidebar order matches the reference design, top to bottom. */
+/**
+ * Nav order follows the reference design. Contact Us is absent on purpose:
+ * it was merged into About Us, which now carries the contact section.
+ */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Scheduled Operators", href: "/scheduled-operators", icon: "plane-takeoff" },
@@ -9,7 +12,6 @@ export const mainNav: NavItem[] = [
   { label: "ATO/GTO", href: "/ato-gto", icon: "graduation" },
   { label: "CPL/ATPL", href: "/cpl-atpl", icon: "badge" },
   { label: "Our Achievements", href: "/our-achievements", icon: "award" },
-  { label: "Contact Us", href: "/contact-us", icon: "mail" },
   { label: "About Us", href: "/about-us", icon: "info" },
 ];
 

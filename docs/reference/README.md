@@ -19,20 +19,44 @@ the site actually uses.
    the untouched originals stay in `photos_raw/`. The six `thumbs/*` files were
    crops of the *entire* service card (photo + icon + title + button), which is
    why the first build showed ghost text under each card.
-2. **The PNG icons are not used in the UI.** `public/icons/` holds all 40 icon
+2. **Scheduled Operators' hero needed three attempts.** Its source crop
+   (`photos_raw/scheduled/scheduled_hero_aircraft_gate.png`, 403×514) has the
+   mockup's heading text baked in at the left AND the whole white
+   "DGCA EXPERTISE / COMPLIANCE ASSURED / TRUSTED PARTNER" card baked in from
+   y≈221. The shipped crop is `(56, 0, 403, 203)` — the clean band above the
+   card and right of the text. At 1.71:1 it also nearly matches the hero photo
+   slot, so almost no further cropping happens at render time and the aircraft
+   is not over-zoomed.
+3. **The PNG icons are not used in the UI.** `public/icons/` holds all 40 icon
    crops, but they are opaque (no alpha), 40–90 px, and carry their own
    background, so they cannot sit on a tinted circle or survive dark mode.
    Icons render as vectors instead — see `src/components/ui/Icon/registry.ts`.
    Twenty-four grid icons (Aircraft Rules, CAP 3100, …) were never in the pack
    at all.
-3. **The logo was opaque and stacked.** `polaris_logo_{light,dark}.png` were
+4. **The logo was opaque and stacked.** `polaris_logo_{light,dark}.png` were
    derived from `logo/polaris_logo.png` by keying out the white background and,
    for dark mode, flipping the ink while keeping the blue mark. The pack only
    has the vertical sidebar lockup, so the navbar needs a wide one: the mark and
    the "POLARIS" wordmark were split out (`polaris_mark_*`, `polaris_word_*`)
    and the tagline is set as live text, because its crop is ~10 px tall and
    blurs at any usable size.
-4. **Photos are low resolution.** The mockups are 941 px wide, so the largest
+5. **Every large photo is resampled, and shipped as JPEG.** The pack's crops are
+   300–500 px wide, so `next/image` could not build retina variants — it never
+   upscales a source, so CSS was stretching a 386 px file across an 835 px slot
+   (1670 device px on a 2× screen). Each photo used at size was therefore
+   resampled once to ~1400 px with LANCZOS plus a light unsharp mask and saved as
+   quality-90 progressive JPEG (`public/images/**/*.jpg`); the browser now
+   downsamples instead of upsampling, which is visibly cleaner even though no
+   real detail was added. Originals remain in `photos_raw/`. Card thumbnails,
+   the map and the two tower cutouts went through the same pass at smaller
+   targets. `logo/` stays PNG — it needs alpha.
+6. **Scheduled Operators' hero is the airliner shot, not the gate shot.** The
+   gate photo's only clean band was 347×203 and never contained a whole
+   aircraft. Merging Contact into About freed up `contact_hero_aircraft`, so the
+   hero is now re-derived from that original at `(169, 60, 486, 286)` — the left
+   inset puts the airframe left of centre so the hero's glass panel lands on the
+   wing and skyline instead of the nose.
+7. **Photos are low resolution.** The mockups are 941 px wide, so the largest
    photo in the pack is 427 px after cropping and the card thumbnails are
    77–119 px. They upscale on desktop and look soft. Replacing them with
    full-resolution originals is the single biggest visual win available.

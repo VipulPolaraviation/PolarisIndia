@@ -7,7 +7,7 @@ export const services: ServiceSummary[] = [
     title: "Scheduled Operators",
     href: "/scheduled-operators",
     icon: "calendar",
-    image: "/images/thumbs/scheduled_operator_thumb.png",
+    image: "/images/thumbs/scheduled_operator_thumb.jpg",
     excerpt: "DGCA compliance for scheduled air transport operations.",
   },
   {
@@ -15,7 +15,7 @@ export const services: ServiceSummary[] = [
     title: "Non Scheduled Operators",
     href: "/nsop",
     icon: "users",
-    image: "/images/thumbs/nsop_thumb.png",
+    image: "/images/thumbs/nsop_thumb.jpg",
     excerpt: "Regulatory guidance and operational support for NSOP holders.",
   },
   {
@@ -23,7 +23,7 @@ export const services: ServiceSummary[] = [
     title: "Freighter Operations",
     href: "/freighter-operations",
     icon: "box",
-    image: "/images/thumbs/freighter_thumb.png",
+    image: "/images/thumbs/freighter_thumb.jpg",
     excerpt: "Cargo and freighter operations support end to end.",
   },
   {
@@ -31,7 +31,7 @@ export const services: ServiceSummary[] = [
     title: "Special Projects",
     href: "/special-projects",
     icon: "tools",
-    image: "/images/thumbs/special_projects_thumb.png",
+    image: "/images/thumbs/special_projects_thumb.jpg",
     excerpt: "Bespoke aviation projects and one-off approvals.",
   },
   {
@@ -39,7 +39,7 @@ export const services: ServiceSummary[] = [
     title: "ATO / GTO",
     href: "/ato-gto",
     icon: "cube",
-    image: "/images/thumbs/ato_gto_thumb.png",
+    image: "/images/thumbs/ato_gto_thumb.jpg",
     excerpt: "Aircraft and Ground Training Organisation programmes.",
   },
   {
@@ -47,7 +47,7 @@ export const services: ServiceSummary[] = [
     title: "CPL / ATPL",
     href: "/cpl-atpl",
     icon: "badge",
-    image: "/images/thumbs/cpl_atpl_thumb.png",
+    image: "/images/thumbs/cpl_atpl_thumb.jpg",
     excerpt: "Licence pathways for commercial and airline transport pilots.",
   },
 ];

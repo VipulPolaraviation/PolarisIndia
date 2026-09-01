@@ -1,3 +1,4 @@
+export { AboutJump } from "./AboutJump";
 export { AboutTeam } from "./AboutTeam";
 export { SubsidiaryBand } from "./SubsidiaryBand";
-export { OfficeAndContact } from "./OfficeAndContact";
+export { OfficeLocation } from "./OfficeLocation";

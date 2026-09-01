@@ -6,7 +6,7 @@ export const scheduledOperators: ServiceDetail = {
   title: "Scheduled Operators",
   href: "/scheduled-operators",
   icon: "calendar",
-  image: "/images/scheduled/scheduled_hero_aircraft_gate.png",
+  image: "/images/scheduled/scheduled_hero_airliner.jpg",
   excerpt: "DGCA compliance for scheduled air transport operations.",
   eyebrow: "Scheduled Operators",
   heading: ["The Best", "Compliance Solution"],
@@ -31,7 +31,7 @@ export const scheduledOperators: ServiceDetail = {
     },
   ],
   about: {
-    image: "/images/scheduled/scheduled_airport_lounge.png",
+    image: "/images/scheduled/scheduled_airport_lounge.jpg",
     imageAlt: "Airport terminal with an aircraft taking off beyond the glass",
     blocks: [
       {
@@ -67,6 +67,10 @@ export const scheduledOperators: ServiceDetail = {
     { title: "Miscellaneous", icon: "folder" },
   ],
   closing: {
-    title: ["Let's Ensure Your Operations", "Stay Compliant and Ahead."],
+    title: ["Let's Ensure Your Operations Stay Compliant and Ahead."],
+    body:
+      "Tell us what you need approved and we will map the compliance path for it.",
+    ctaLabel: "Contact Us",
+    icon: "phone-call",
   },
 };

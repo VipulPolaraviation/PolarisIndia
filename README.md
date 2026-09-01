@@ -45,8 +45,7 @@ src/
 │   ├── special-projects/       # reachable from the service cards only
 │   ├── ato-gto/
 │   ├── cpl-atpl/
-│   ├── contact-us/
-│   ├── about-us/
+│   ├── about-us/               # About + Contact merged, #contact anchor
 │   ├── api/contact/route.ts    # contact form endpoint
 │   ├── loading.tsx
 │   └── not-found.tsx
@@ -58,12 +57,12 @@ src/
 │   ├── sections/
 │   │   ├── home/               # Hero, Mission, WhyPolaris, TeamStats, …
 │   │   ├── service/            # ServicePage composes the shared service layout
-│   │   ├── contact/            # GetInTouch, LocationMap, SupportGrid
-│   │   ├── about/              # AboutTeam, SubsidiaryBand, OfficeAndContact
+│   │   ├── contact/            # GetInTouch, SupportGrid — render inside About
+│   │   ├── about/              # AboutJump, AboutTeam, SubsidiaryBand, OfficeLocation
 │   │   ├── achievements/       # Our Achievements: grid, filters, featured, steps
 │   │   ├── cpl/                # CPL/ATPL recruitment page
 │   │   ├── freighter/          # Freighter Operations template page
-│   │   └── shared/             # PageHero, CTABand, ClosingContactBar, ContactStrip
+│   │   └── shared/             # PageHero, CTABand
 │   └── forms/                  # ContactForm, NewsletterForm
 ├── config/                     # site.ts, navigation.ts, services.ts
 ├── content/                    # page copy, kept out of components
@@ -86,9 +85,11 @@ docs/reference/                 # mockups, raw photos, asset manifest, decisions
 
 | Route | Layout |
 |---|---|
-| `/`, `/contact-us`, `/about-us` | Bespoke section sets |
+| `/` | Bespoke section set |
+| `/about-us` | About **and** Contact in one page: hero, anchor row, pillars, team, subsidiary, support grid, `#contact` panel + form, office + map |
 | `/scheduled-operators`, `/nsop`, `/ato-gto`, `/special-projects` | `ServicePage` — blocks switch on what the content file declares |
 | `/our-achievements` | Hero, stats, featured project, filterable grid, delivery steps, CTA |
+| Home | Also previews the first three projects and links through to Our Achievements |
 | `/cpl-atpl` | Recruitment layout (`sections/cpl`) |
 | `/freighter-operations` | Template layout (`sections/freighter`), placeholder copy |
 
@@ -100,6 +101,46 @@ docs/reference/                 # mockups, raw photos, asset manifest, decisions
 - **Icons** go through `<Icon name="…" />` only, so the icon set swaps in one file. Names are typed in [src/types/nav.ts](src/types/nav.ts).
 - **Service pages** render `<ServicePage service={…} />`; each block (highlights, prose, programmes, grid, CTA, contact strip) appears only if the content file provides it.
 - **Routes** are referenced via `ROUTES` in [src/lib/constants.ts](src/lib/constants.ts), not string literals.
+
+## Contact Us lives inside About Us
+
+There is no `/contact-us` route. The two pages were merged, so About Us runs
+who-we-are then how-to-reach-us, with an anchor row under the hero acting as a
+table of contents.
+
+- `ROUTES.contact` is `/about-us#contact`, so every "contact us" button across
+  the site deep-links to that section. Never hard-code the path.
+- `/contact-us` still 308-redirects to `/about-us#contact`
+  ([next.config.ts](next.config.ts)), so old links and bookmarks survive.
+- Each section carries `scroll-mt-28` to clear the 80px sticky navbar, and
+  [ScrollToHash](src/components/layout/ScrollToHash.tsx) re-runs the jump once
+  webfonts land — without it, arriving from another page landed at the top,
+  because the router scrolls before the hero photo settles.
+
+## One place for contact details
+
+The phone, address and email are site chrome, so they live in
+[Footer](src/components/layout/Footer/Footer.tsx) and appear on every page from
+there. An earlier build also had a `ContactStrip` under most pages and a
+`ClosingContactBar` on Scheduled Operators, which put the same three lines on
+screen two or three times; both are deleted. Inner pages now close on the CTA
+band alone.
+
+The remaining repeats are content, not chrome, and are deliberate: the home
+page's message form, the Contact page's Get In Touch panel, and the About page's
+office card.
+
+## Images
+
+Photos live in `public/images/**` as JPEG, resampled to ~1400 px — see
+[docs/reference/README.md](docs/reference/README.md) for why. When replacing one
+with a real high-resolution original, just drop it in at the same path: nothing
+in the code assumes the current dimensions.
+
+The hero photo panels are `fill` + `object-cover` inside a diagonally clipped
+box, so composition is controlled by how the source is cropped rather than by
+`object-position` — a source narrower than its slot is scaled by width, which
+makes horizontal `object-position` a no-op.
 
 ## Motion
 

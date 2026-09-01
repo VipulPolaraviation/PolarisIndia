@@ -31,7 +31,7 @@ export function TeamStats() {
       </div>
 
       <Image
-        src="/images/home/home_airport_tower.png"
+        src="/images/home/home_airport_tower.jpg"
         alt=""
         width={154}
         height={276}

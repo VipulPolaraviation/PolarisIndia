@@ -9,7 +9,7 @@ export const nsop: ServiceDetail = {
   title: "Non Scheduled Operators",
   href: "/nsop",
   icon: "users",
-  image: "/images/nsop/nsop_hero_private_jet.png",
+  image: "/images/nsop/nsop_hero_private_jet.jpg",
   imageAlt: "Business jet on the apron at sunrise",
   excerpt: "Regulatory guidance and operational support for NSOP holders.",
   eyebrow: "NSOP",
@@ -75,6 +75,5 @@ export const nsop: ServiceDetail = {
     ctaLabel: "Contact Us",
     icon: "phone-call",
   },
-  contactStrip: true,
 };
 

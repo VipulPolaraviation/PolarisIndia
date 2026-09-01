@@ -1,12 +1,18 @@
 import type { Feature } from "@/types";
 
-/** Copy transcribed from docs/reference/page_screenshots/contact.png. */
+/**
+ * Copy transcribed from docs/reference/page_screenshots/contact.png.
+ *
+ * Contact Us is no longer its own route — these sections render inside About Us.
+ * `heading` and `hero` are kept because the mockup had them, but nothing renders
+ * them now: the merged page leads with the About hero instead.
+ */
 export const contactContent = {
   heading: "Contact Us",
   intro:
     "We're here to help you navigate DGCA regulatory compliance with expert guidance and dedicated support.",
   hero: {
-    image: "/images/contact/contact_hero_aircraft.png",
+    image: "/images/contact/contact_hero_aircraft.jpg",
     imageAlt: "Airliner on the runway at golden hour",
   },
   getInTouchTitle: "Get in touch",
@@ -18,7 +24,7 @@ export const contactContent = {
     icon: "headset",
   },
   map: {
-    image: "/images/contact/contact_map.png",
+    image: "/images/contact/contact_map.jpg",
     imageAlt: "Map showing the Polaris India office in Nizamuddin East, New Delhi",
     title: "Our Location",
   },

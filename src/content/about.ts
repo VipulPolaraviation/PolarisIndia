@@ -4,7 +4,7 @@ import type { Feature, Stat } from "@/types";
 export const aboutContent = {
   heading: "About Us",
   hero: {
-    image: "/images/about/about_hero_aircraft.png",
+    image: "/images/about/about_hero_aircraft.jpg",
     imageAlt: "Airliner lined up on the runway with the control tower behind",
   },
   intro: [
@@ -41,7 +41,7 @@ export const aboutContent = {
     title: "The Polaris Team",
     body:
       "Dedicated aviation professionals with extensive experience in DGCA regulatory compliance along with flight operations and training management. Our experts are committed to delivering personalised, effective solutions that meet the unique needs of each client. With a focus on innovation and excellence, we ensure your operations remain safe, efficient, and fully compliant.",
-    image: "/images/about/about_team_photo.png",
+    image: "/images/about/about_team_photo.jpg",
     imageAlt: "The Polaris team reviewing documents around a table",
   },
   stats: [
@@ -59,7 +59,7 @@ export const aboutContent = {
   },
   office: {
     title: "Our Office",
-    image: "/images/about/about_office_tower.png",
+    image: "/images/about/about_office_tower.jpg",
     imageAlt: "Airport control tower and terminal building",
   },
   getInTouch: {

@@ -88,6 +88,4 @@ export interface ServiceDetail extends ServiceSummary {
   whyChooseTitle?: string;
   whyChoose?: ServiceHighlight[];
   closing?: ServiceClosing;
-  /** Adds the phone / address / email strip above the footer. */
-  contactStrip?: boolean;
 }

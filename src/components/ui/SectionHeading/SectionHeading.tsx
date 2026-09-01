@@ -13,6 +13,8 @@ interface SectionHeadingProps {
   flanked?: boolean;
   icon?: IconName;
   uppercase?: boolean;
+  /** Sets an id on the heading so a section can point aria-labelledby at it. */
+  titleId?: string;
   className?: string;
 }
 
@@ -25,6 +27,7 @@ export function SectionHeading({
   flanked = false,
   icon,
   uppercase = false,
+  titleId,
   className,
 }: SectionHeadingProps) {
   const centered = align === "center";
@@ -46,6 +49,7 @@ export function SectionHeading({
       <div className={cn("flex items-center gap-4", centered && "justify-center")}>
         {flanked ? <span className="hidden h-px w-10 bg-(--accent) sm:block" /> : null}
         <h2
+          id={titleId}
           className={cn(
             "text-2xl font-bold sm:text-[28px]",
             uppercase && "uppercase tracking-tight",

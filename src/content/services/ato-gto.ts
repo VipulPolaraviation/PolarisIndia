@@ -6,7 +6,7 @@ export const atoGto: ServiceDetail = {
   title: "ATO / GTO",
   href: "/ato-gto",
   icon: "cube",
-  image: "/images/ato-gto/ato_gto_hero_business_jet.png",
+  image: "/images/ato-gto/ato_gto_hero_business_jet.jpg",
   imageAlt: "Business jet parked with the airstair down",
   excerpt: "Aircraft and Ground Training Organisation programmes.",
   eyebrow: "ATO/GTO",
@@ -39,7 +39,7 @@ export const atoGto: ServiceDetail = {
       title: "Aircraft Training Organization (ATO)",
       description:
         "Professional pilot training programs designed to build skills, confidence, and career opportunities.",
-      image: "/images/ato-gto/ato_cockpit_training.png",
+      image: "/images/ato-gto/ato_cockpit_training.jpg",
       imageAlt: "Flight deck at dusk on approach",
       items: [
         "Pilot Training Programs",
@@ -54,7 +54,7 @@ export const atoGto: ServiceDetail = {
       title: "Ground Training Organization (GTO)",
       description:
         "Comprehensive ground training programs covering essential aviation knowledge and regulations.",
-      image: "/images/ato-gto/gto_ground_training_room.png",
+      image: "/images/ato-gto/gto_ground_training_room.jpg",
       imageAlt: "Ground training classroom with simulator stations",
       items: [
         "Aviation Regulations",
@@ -102,5 +102,4 @@ export const atoGto: ServiceDetail = {
     ctaLabel: "Contact Us",
     icon: "phone-call",
   },
-  contactStrip: true,
 };

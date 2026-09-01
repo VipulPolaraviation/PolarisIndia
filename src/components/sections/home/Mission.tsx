@@ -12,7 +12,7 @@ export function Mission() {
 
         <div className="relative h-52 overflow-hidden rounded-xl lg:h-full lg:min-h-56">
           <Image
-            src="/images/home/home_mission_wing.png"
+            src="/images/home/home_mission_wing.jpg"
             alt="Aircraft wing above the clouds"
             fill
             sizes="(min-width: 1024px) 300px, 100vw"
