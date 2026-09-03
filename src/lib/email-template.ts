@@ -43,19 +43,15 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Style for one message paragraph; shared with the PHP endpoint via a build artifact. */
+export const PARAGRAPH_STYLE = `margin:0 0 12px;font-family:${FONT};font-size:14px;line-height:1.65;color:${C.body}`;
+
 /** Visitors type paragraphs; email clients collapse newlines. */
 function toParagraphs(message: string): string {
   return escapeHtml(message)
     .split(/\n{2,}/)
-    .map(
-      (block) =>
-        `<p style="margin:0 0 12px;font-family:${FONT};font-size:14px;line-height:1.65;color:${C.body}">${block.replace(
-          /\n/g,
-          "<br />",
-        )}</p>`,
-    )
-    .join("")
-    .replace(/margin:0 0 12px(?![\s\S]*margin:0 0 12px)/, "margin:0");
+    .map((block) => `<p style="${PARAGRAPH_STYLE}">${block.replace(/\n/g, "<br />")}</p>`)
+    .join("");
 }
 
 /** The three configured address lines as one tidy string. */
@@ -81,30 +77,41 @@ export interface RenderOptions {
   withLogo?: boolean;
   /** Injected so the template stays deterministic and testable. */
   receivedAt?: string;
+  /**
+   * Emit {{TOKENS}} instead of real values, and wrap the optional phone row in
+   * marker comments. Used to generate the artifact the cPanel PHP endpoint
+   * fills in, so the static host and the Node route share one design.
+   */
+  template?: boolean;
 }
 
 export function renderEnquiryEmail(payload: ContactPayload, options: RenderOptions = {}) {
-  const { withLogo = true, receivedAt } = options;
-  const name = escapeHtml(payload.name);
-  const email = escapeHtml(payload.email);
-  const phone = payload.phone ? escapeHtml(payload.phone) : null;
+  const { withLogo = true, receivedAt, template = false } = options;
+  const name = template ? "{{NAME}}" : escapeHtml(payload.name);
+  const email = template ? "{{EMAIL}}" : escapeHtml(payload.email);
+  const phone = template ? "{{PHONE}}" : payload.phone ? escapeHtml(payload.phone) : null;
+  const phoneHref = template ? "{{PHONE_HREF}}" : (phone ?? "").replace(/[^\d+]/g, "");
+  const messageHtml = template ? "{{MESSAGE_HTML}}" : toParagraphs(payload.message);
 
-  const stamp =
-    receivedAt ??
+  const stamp = template
+    ? "{{STAMP}}"
+    : receivedAt ??
     new Date().toLocaleString("en-IN", {
       dateStyle: "medium",
       timeStyle: "short",
       timeZone: "Asia/Kolkata",
     });
 
-  const subject = `Website enquiry — ${payload.name}`;
+  const subject = template ? "Website enquiry — {{NAME}}" : `Website enquiry — ${payload.name}`;
 
   // Shown as the preview line in the inbox list, before anyone opens it.
-  const preheader = escapeHtml(
-    `${payload.name} · ${payload.email}${phone ? ` · ${payload.phone}` : ""} — ${payload.message
-      .replace(/\s+/g, " ")
-      .slice(0, 110)}`,
-  );
+  const preheader = template
+    ? "{{PREHEADER}}"
+    : escapeHtml(
+        `${payload.name} · ${payload.email}${payload.phone ? ` · ${payload.phone}` : ""} — ${payload.message
+          .replace(/\s+/g, " ")
+          .slice(0, 110)}`,
+      );
 
   const brand = withLogo
     ? `<img src="cid:${LOGO_CID}" width="170" height="35" alt="${escapeHtml(
@@ -165,12 +172,17 @@ export function renderEnquiryEmail(payload: ContactPayload, options: RenderOptio
                 `<a href="mailto:${email}" style="color:${C.accent};text-decoration:none">${email}</a>`,
               )}
               ${
-                phone
-                  ? detailRow(
+                template
+                  ? `<!--PHONE_START-->${detailRow(
                       "Phone",
-                      `<a href="tel:${phone.replace(/[^\d+]/g, "")}" style="color:${C.accent};text-decoration:none">${phone}</a>`,
-                    )
-                  : ""
+                      `<a href="tel:${phoneHref}" style="color:${C.accent};text-decoration:none">${phone}</a>`,
+                    )}<!--PHONE_END-->`
+                  : phone
+                    ? detailRow(
+                        "Phone",
+                        `<a href="tel:${phoneHref}" style="color:${C.accent};text-decoration:none">${phone}</a>`,
+                      )
+                    : ""
               }
             </table>
           </td>
@@ -181,7 +193,7 @@ export function renderEnquiryEmail(payload: ContactPayload, options: RenderOptio
           <td style="padding:8px 28px 0">
             <div style="font-family:${FONT};font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:${C.muted};padding-bottom:8px">Message</div>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background-color:${C.panel};border-left:3px solid ${C.accent};border-radius:0 8px 8px 0">
-              <tr><td style="padding:16px 18px">${toParagraphs(payload.message)}</td></tr>
+              <tr><td style="padding:16px 18px">${messageHtml}</td></tr>
             </table>
           </td>
         </tr>
@@ -231,17 +243,21 @@ export function renderEnquiryEmail(payload: ContactPayload, options: RenderOptio
     `NEW ENQUIRY FROM THE WEBSITE`,
     `Received ${stamp} IST`,
     ``,
-    `From:  ${payload.name}`,
-    `Email: ${payload.email}`,
-    ...(payload.phone ? [`Phone: ${payload.phone}`] : []),
+    `From:  ${template ? "{{NAME}}" : payload.name}`,
+    `Email: ${template ? "{{EMAIL}}" : payload.email}`,
+    ...(template
+      ? ["<!--PHONE_START-->Phone: {{PHONE}}<!--PHONE_END-->"]
+      : payload.phone
+        ? [`Phone: ${payload.phone}`]
+        : []),
     ``,
     `Message:`,
-    payload.message,
+    template ? "{{MESSAGE_TEXT}}" : payload.message,
     ``,
     `--`,
     `Sent automatically by the contact form on ${siteConfig.urlLabel}.`,
     `${siteConfig.legalName}, ${fullAddress()}`,
-    `Reply to this email to reach ${payload.name} directly.`,
+    `Reply to this email to reach ${template ? "{{NAME}}" : payload.name} directly.`,
   ].join("\n");
 
   return { subject, html, text };

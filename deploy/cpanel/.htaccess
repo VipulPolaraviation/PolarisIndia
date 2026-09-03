@@ -1,0 +1,83 @@
+# Polaris India — Apache config for the statically exported site.
+# Copied into out/ by `npm run build:static`, so it lands in public_html.
+#
+# IMPORTANT: Apache inherits .htaccess into every subdirectory, and this account
+# hosts other things under public_html. Every rule below is therefore scoped so
+# it cannot touch a neighbour:
+#   - the host redirects only fire for polarisaviation.in
+#   - the .html canonicalisation only applies to top-level pages
+#   - the clean-URL rewrite only fires when a matching .html actually exists
+#   - aggressive caching lives in _next/.htaccess, not here
+# The one deliberate global is DirectoryIndex, which keeps index.php working for
+# subfolder apps while preferring this site's index.html at the root.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Canonical host: https://polarisaviation.in (no www).
+  # Host-scoped, or an http request for any other domain sharing this document
+  # root would be redirected here.
+  RewriteCond %{HTTP_HOST} ^(www\.)?polarisaviation\.in$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://polarisaviation.in%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^www\.polarisaviation\.in$ [NC]
+  RewriteRule ^ https://polarisaviation.in%{REQUEST_URI} [L,R=301]
+
+  # Canonical URLs: /about-us.html -> /about-us. Without this, a direct .html
+  # hit makes the client router see a different path than the page was
+  # prerendered for, which trips a React hydration mismatch in the footer.
+  # Restricted to single-segment top-level pages: this site's exported HTML is
+  # all at the root, so /somefolder/page.html belongs to something else.
+  RewriteCond %{HTTP_HOST} ^(www\.)?polarisaviation\.in$ [NC]
+  RewriteRule ^([^/]+)\.html$ /$1 [L,R=301]
+
+  # Clean URLs. Only fires when the .html exists, so paths belonging to other
+  # apps fall through untouched. This must come before any directory check: the
+  # export writes both about-us.html and an about-us/ directory (the latter
+  # holds Next's client-navigation payloads) and there is no index.html inside.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.*)$ $1.html [L]
+
+  # Real files (assets, the PHP endpoint, the payload .txt files) as-is.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Contact Us was merged into About Us (mirrors the app's own redirect).
+  RewriteCond %{HTTP_HOST} ^(www\.)?polarisaviation\.in$ [NC]
+  RewriteRule ^contact-us/?$ /about-us#contact [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# Never serve the secrets file, even if it is placed in the web root by mistake.
+<FilesMatch "^polaris-config\.php$">
+  Require all denied
+</FilesMatch>
+
+# Nor the generated email artifacts — they are read from disk by contact.php.
+<FilesMatch "^email-(template|paragraph|subject)\.(html|txt)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # HTML must revalidate or a redeploy is not picked up. Safe for neighbours:
+  # revalidating is the conservative default.
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

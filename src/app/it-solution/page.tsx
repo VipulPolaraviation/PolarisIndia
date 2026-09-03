@@ -12,7 +12,7 @@ import { achievementsContent, publishedAchievements } from "@/content/achievemen
 import { heroImageSets } from "@/config/hero-images";
 
 export const metadata: Metadata = {
-  title: "IT Solution",
+  title: "IT Solutions",
   description: achievementsContent.intro,
 };
 

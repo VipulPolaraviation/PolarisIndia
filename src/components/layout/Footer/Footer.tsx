@@ -45,7 +45,7 @@ export function Footer({ note }: { note?: string }) {
           <ul className="space-y-3 text-[13px] text-(--text)">
             <li className="flex gap-2.5">
               <Icon name="phone" size={16} className="mt-0.5 text-(--accent)" />
-              <a href={`tel:${siteConfig.phoneHref}`} className="transition-colors hover:text-(--accent)">
+              <a href={"tel:" + siteConfig.phoneHref} className="transition-colors hover:text-(--accent)">
                 {siteConfig.phone}
               </a>
             </li>
@@ -64,7 +64,7 @@ export function Footer({ note }: { note?: string }) {
             <li className="flex gap-2.5">
               <Icon name="mail" size={16} className="mt-0.5 text-(--accent)" />
               <a
-                href={`mailto:${siteConfig.email}`}
+                href={"mailto:" + siteConfig.email}
                 className="break-all transition-colors hover:text-(--accent)"
               >
                 {siteConfig.email}

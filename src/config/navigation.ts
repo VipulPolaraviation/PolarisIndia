@@ -8,7 +8,7 @@ export const mainNav: NavItem[] = [
   { label: "Freighter Operations", href: "/freighter-operations", icon: "freighter" },
   { label: "ATO/GTO", href: "/ato-gto", icon: "graduation" },
   { label: "CPL/ATPL", href: "/cpl-atpl", icon: "badge" },
-  { label: "IT Solution", href: "/it-solution", icon: "award" },
+  { label: "IT Solutions", href: "/it-solution", icon: "award" },
   { label: "About Us", href: "/about-us", icon: "info" },
   { label: "Contact Us", href: "/contact-us", icon: "mail" },
 ];

@@ -9,7 +9,13 @@
       "Bash(npm run *)",
       "Bash(ls -la ~/Downloads | grep -i polaris; echo \"---TREE---\"; find ~/Downloads/polaris_ui_asset_pack -maxdepth 3 2>&1 | head -80)",
       "Read(//Users/anuragsrivastava/Downloads/**)",
-      "Read(//Users/anuragsrivastava/Downloads/polaris_ui_asset_pack/**)"
+      "Read(//Users/anuragsrivastava/Downloads/polaris_ui_asset_pack/**)",
+      "Bash(python3 -)",
+      "Bash(npx tsx *)",
+      "Read(//tmp/gen/**)",
+      "Bash(sed -i '' 's|path.join\\(process.cwd\\(\\), process.argv\\\\[2\\\\] ?? \"out\", \"api\"\\)|path.resolve\\(process.cwd\\(\\), process.argv[2] ?? \"out\", \"api\"\\)|' scripts/generate-email-assets.ts)",
+      "Bash(rm -rf tmp)",
+      "Read(//tmp/gen/api/**)"
     ]
   }
 }

@@ -104,6 +104,18 @@ docs/reference/                 # mockups, raw photos, asset manifest, decisions
 - **Service pages** render `<ServicePage service={…} />`; each block (highlights, prose, programmes, grid, CTA, contact strip) appears only if the content file provides it.
 - **Routes** are referenced via `ROUTES` in [src/lib/constants.ts](src/lib/constants.ts), not string literals.
 
+## Deploying
+
+**Vercel** is the target — it runs this app natively, so `npm run build` is all
+that happens. Steps, the environment-variable table and the domain/DNS notes are
+in [deploy/vercel/README.md](deploy/vercel/README.md).
+
+A second, dormant build target exists for PHP-only shared hosting: it exports
+static HTML and swaps the contact form for a PHP endpoint
+(`npm run build:static`, see [deploy/cpanel/README.md](deploy/cpanel/README.md)).
+It is inert unless `BUILD_TARGET=static` is set, and is kept only as a fallback
+option.
+
 ## Contact form delivery
 
 Both forms (`ContactForm`, and `NewsletterForm` on Freighter Operations) POST to
