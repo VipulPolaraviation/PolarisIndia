@@ -20,8 +20,8 @@ export function Container({
     <Tag
       {...rest}
       className={cn(
-        "mx-auto w-full px-5 sm:px-8",
-        width === "wide" ? "max-w-295" : "max-w-3xl",
+        "mx-auto w-full min-w-0 px-5 sm:px-8 2xl:px-10",
+        width === "wide" ? "max-w-295 2xl:max-w-7xl" : "max-w-3xl",
         className,
       )}
     >

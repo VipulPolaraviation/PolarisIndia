@@ -51,7 +51,7 @@ export function SectionHeading({
         <h2
           id={titleId}
           className={cn(
-            "text-2xl font-bold sm:text-[28px]",
+            "text-[clamp(1.5rem,4vw,2rem)] leading-tight font-bold",
             uppercase && "uppercase tracking-tight",
           )}
         >

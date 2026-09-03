@@ -46,7 +46,7 @@ export const freighterContent: FreighterContent = {
   intro:
     "We are going all the way to meet our customers' demands, pushing the boundaries to connect and simplify their supply chain.",
   ctaLabel: "Button", // TODO: real label
-  ctaHref: "/about-us#contact",
+  ctaHref: "/contact-us",
   hero: {
     image: "/images/freighter/freighter_hero_cargo_aircraft.jpg",
     imageAlt: "Freighter aircraft loading cargo pallets through the nose door",
@@ -56,7 +56,7 @@ export const freighterContent: FreighterContent = {
     // TODO: replace lorem ipsum with the real freighter operations description
     body: "Paragraph. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id suscipit ex. Suspendisse rhoncus laoreet purus quis elementum. Phasellus sed efficitur dolor, eu ultrices sapien. Quisquam fringilla sit amet dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisl nunc, et molestie ipsum iaculis sit amet.",
     ctaLabel: "Button", // TODO: real label
-    ctaHref: "/about-us#contact",
+    ctaHref: "/contact-us",
     image: "/images/freighter/freighter_about_aircraft.jpg",
     imageAlt: "Cargo pallets beside a freighter at sunset",
   },

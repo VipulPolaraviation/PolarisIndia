@@ -10,7 +10,7 @@ export function FeaturedAchievement({ item }: { item: Achievement }) {
         as={Reveal}
         tone="band"
         flat
-        className="grid gap-8 p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-10"
+        className="grid gap-7 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:p-10"
       >
         <div>
           <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-(--accent) uppercase">

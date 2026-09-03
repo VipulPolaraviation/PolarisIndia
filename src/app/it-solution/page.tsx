@@ -9,9 +9,10 @@ import { Container } from "@/components/ui";
 import { StatCard } from "@/components/common/StatCard";
 import { Stagger } from "@/components/motion";
 import { achievementsContent, publishedAchievements } from "@/content/achievements";
+import { heroImageSets } from "@/config/hero-images";
 
 export const metadata: Metadata = {
-  title: "Our Achievements",
+  title: "IT Solution",
   description: achievementsContent.intro,
 };
 
@@ -25,6 +26,7 @@ export default function OurAchievementsPage() {
         paragraphs={[achievementsContent.intro]}
         image={achievementsContent.hero.image}
         imageAlt={achievementsContent.hero.imageAlt}
+        images={heroImageSets.achievements}
         titleId="achievements-title"
       />
 

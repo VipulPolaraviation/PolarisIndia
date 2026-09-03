@@ -1,11 +1,11 @@
-import Image from "next/image";
-import { Button, Icon } from "@/components/ui";
+import { Button, HeroCarousel, Icon } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { heroImageSets } from "@/config/hero-images";
 import { cplAtplContent } from "@/content/services";
 
 /** Big two-line wordmark on the left, cockpit photo cut diagonally on the right. */
 export function CplHero() {
-  const { heading, subheading, intro, ctaLabel, ctaHref, hero } = cplAtplContent;
+  const { heading, subheading, intro, ctaLabel, ctaHref } = cplAtplContent;
 
   return (
     <section
@@ -18,19 +18,15 @@ export function CplHero() {
         amount={0}
         className="absolute inset-y-0 right-0 hidden w-[58%] md:block [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]"
       >
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          priority
+        <HeroCarousel
+          images={heroImageSets["cpl-atpl"]}
           sizes="60vw"
-          className="object-cover"
         />
       </Reveal>
 
-      <div className="relative mx-auto max-w-295 px-5 py-16 sm:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-16 lg:py-24 2xl:max-w-7xl 2xl:px-10 2xl:py-28">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[420px]">
-          <h1 id="cpl-title" className="text-5xl leading-[1.02] font-extrabold sm:text-6xl">
+          <h1 id="cpl-title" className="text-[clamp(2.75rem,9vw,4.5rem)] leading-[1.02] font-extrabold">
             {heading.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -57,7 +53,7 @@ export function CplHero() {
       </div>
 
       <div className="relative h-56 md:hidden">
-        <Image src={hero.image} alt="" fill sizes="100vw" className="object-cover" />
+        <HeroCarousel images={heroImageSets["cpl-atpl"]} sizes="100vw" />
       </div>
     </section>
   );

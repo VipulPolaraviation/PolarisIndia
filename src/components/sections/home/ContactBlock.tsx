@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 export function ContactBlock() {
   return (
     <Container as="section" aria-labelledby="contact-title" className="pb-4">
-      <Card as={Reveal} className="grid gap-8 p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-8">
+      <Card as={Reveal} className="grid gap-8 p-5 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-8">
         <div className="space-y-6">
           <InfoRow icon="phone" label="Call us">
             <a href={`tel:${siteConfig.phoneHref}`} className="hover:text-(--accent)">
@@ -17,10 +17,18 @@ export function ContactBlock() {
           </InfoRow>
 
           <InfoRow icon="location" label="Find us">
-            <p>{siteConfig.address.line1}</p>
-            <p>
-              {siteConfig.address.line2} {siteConfig.address.line3}
-            </p>
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="block transition-colors hover:text-(--accent)"
+              aria-label="Open the Polaris India office location in Google Maps"
+            >
+              <p>{siteConfig.address.line1}</p>
+              <p>
+                {siteConfig.address.line2} {siteConfig.address.line3}
+              </p>
+            </a>
           </InfoRow>
 
           <InfoRow icon="mail" label="email us">

@@ -7,7 +7,14 @@
    Design tokens. Values sampled from docs/reference/page_screenshots.
    --------------------------------------------------------------- */
 @theme {
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid UI copy stays compact on phones and gains breathing room on large
+     displays without requiring a different class in every component. */
+  --text-xs: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);
 
   --color-brand-50: #f4f8fe;
   --color-brand-100: #e9f1fe;
@@ -104,7 +111,11 @@
     background-color: var(--page);
     color: var(--text);
     font-family: var(--font-sans);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -112,8 +123,28 @@
   h3,
   h4 {
     color: var(--heading);
+    font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  [role="button"] {
+    font-family: var(--font-display);
+  }
+
+  header nav a {
+    font-family: var(--font-display);
   }
 
   a {
@@ -123,6 +154,14 @@
   ::selection {
     background: var(--accent);
     color: #fff;
+  }
+}
+
+@layer utilities {
+  /* The previous 13px default made important card and section copy feel
+     compressed. Keep the same hierarchy while using a readable 14px floor. */
+  .text-\[13px\] {
+    font-size: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
   }
 }
 

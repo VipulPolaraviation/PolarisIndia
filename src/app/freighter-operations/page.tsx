@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import {
-  FreighterAbout,
-  FreighterContact,
-  FreighterFeatures,
-  FreighterHero,
-  FreighterQuote,
-} from "@/components/sections/freighter";
+import { FreighterHero } from "@/components/sections/freighter";
+import { ContactBlock } from "@/components/sections/home";
 
 export const metadata: Metadata = {
   title: "Freighter Operations",
@@ -16,10 +11,7 @@ export default function FreighterOperationsPage() {
   return (
     <>
       <FreighterHero />
-      <FreighterAbout />
-      <FreighterFeatures />
-      <FreighterQuote />
-      <FreighterContact />
+      <ContactBlock />
     </>
   );
 }

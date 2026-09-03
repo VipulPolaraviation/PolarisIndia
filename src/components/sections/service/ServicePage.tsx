@@ -9,7 +9,7 @@ import { WhyChoose } from "./WhyChoose";
 
 /**
  * Composes a service page from whichever blocks the content file declares, so
- * Scheduled Operators, NSOP, ATO/GTO and Special Projects share one layout.
+ * Scheduled Operators, NSOP and ATO/GTO share one layout.
  *
  * Every page closes on the CTA band alone. The phone/address/email strip that
  * used to sit under it is gone — those details live in the footer now, and

@@ -7,7 +7,7 @@ import type { ServiceClosing } from "@/types";
 export function CTABand({ closing }: { closing: ServiceClosing }) {
   return (
     <Container as="section" className="py-8">
-      <Card as={Reveal} tone="band" flat className="flex flex-col gap-6 p-7 lg:flex-row lg:items-center">
+      <Card as={Reveal} tone="band" flat className="flex flex-col gap-6 p-5 sm:p-7 lg:flex-row lg:items-center">
         <IconBadge name={closing.icon ?? "phone-call"} tone="outline" size="lg" />
 
         <div className="flex-1">

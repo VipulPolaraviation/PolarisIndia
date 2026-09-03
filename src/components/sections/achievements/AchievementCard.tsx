@@ -6,7 +6,7 @@ import type { Achievement } from "@/types";
  * One project tile: category, title, summary, metrics, tags and an optional link.
  *
  * `linkHref` overrides the entry's own link, which the home page preview uses to
- * send every card through to the full Our Achievements page.
+ * send every card through to the full IT Solution page.
  */
 export function AchievementCard({
   item,

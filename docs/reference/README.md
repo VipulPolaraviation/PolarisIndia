@@ -33,14 +33,28 @@ the site actually uses.
    Icons render as vectors instead — see `src/components/ui/Icon/registry.ts`.
    Twenty-four grid icons (Aircraft Rules, CAP 3100, …) were never in the pack
    at all.
-4. **The logo was opaque and stacked.** `polaris_logo_{light,dark}.png` were
+4. **The logo now comes from the client's own brand PDF, not the mockups.**
+   `AAI ATLAS by Polaris Aviation.pdf` carries the official lockup as an
+   embedded 923×270 JPEG; it was extracted to
+   `brand/polaris_aviation_lockup_source.jpg` and keyed to transparency for
+   `public/logo/polaris_lockup_{light,dark}.png`. The dark variant recolours
+   everything right of the arrow to near-white — keying on hue instead left the
+   starburst's dark aperture ring as a smudge on dark backgrounds. Crop is to the
+   artwork, not the alpha bbox: the starburst's halo spans the full frame height,
+   so an auto-trim left ~36% empty and made the wordmark render small.
+   `polaris_badge.png` and the app icons (`src/app/icon.png`, `apple-icon.png`,
+   `favicon.ico`) are composed from the arrow mark on a white disc with a
+   hairline ring, matching the circular badge the client supplied.
+   The earlier mockup-derived files (`polaris_logo*`, `polaris_word*`) are gone.
+
+5. **(superseded) The logo was opaque and stacked.** `polaris_logo_{light,dark}.png` were
    derived from `logo/polaris_logo.png` by keying out the white background and,
    for dark mode, flipping the ink while keeping the blue mark. The pack only
    has the vertical sidebar lockup, so the navbar needs a wide one: the mark and
    the "POLARIS" wordmark were split out (`polaris_mark_*`, `polaris_word_*`)
    and the tagline is set as live text, because its crop is ~10 px tall and
    blurs at any usable size.
-5. **Every large photo is resampled, and shipped as JPEG.** The pack's crops are
+6. **Every large photo is resampled, and shipped as JPEG.** The pack's crops are
    300–500 px wide, so `next/image` could not build retina variants — it never
    upscales a source, so CSS was stretching a 386 px file across an 835 px slot
    (1670 device px on a 2× screen). Each photo used at size was therefore
@@ -50,13 +64,13 @@ the site actually uses.
    real detail was added. Originals remain in `photos_raw/`. Card thumbnails,
    the map and the two tower cutouts went through the same pass at smaller
    targets. `logo/` stays PNG — it needs alpha.
-6. **Scheduled Operators' hero is the airliner shot, not the gate shot.** The
+7. **Scheduled Operators' hero is the airliner shot, not the gate shot.** The
    gate photo's only clean band was 347×203 and never contained a whole
    aircraft. Merging Contact into About freed up `contact_hero_aircraft`, so the
    hero is now re-derived from that original at `(169, 60, 486, 286)` — the left
    inset puts the airframe left of centre so the hero's glass panel lands on the
    wing and skyline instead of the nose.
-7. **Photos are low resolution.** The mockups are 941 px wide, so the largest
+8. **Photos are low resolution.** The mockups are 941 px wide, so the largest
    photo in the pack is 427 px after cropping and the card thumbnails are
    77–119 px. They upscale on desktop and look soft. Replacing them with
    full-resolution originals is the single biggest visual win available.

@@ -3,18 +3,11 @@ export const ROUTES = {
   scheduledOperators: "/scheduled-operators",
   nsop: "/nsop",
   freighterOperations: "/freighter-operations",
-  specialProjects: "/special-projects",
   atoGto: "/ato-gto",
   cplAtpl: "/cpl-atpl",
-  achievements: "/our-achievements",
+  achievements: "/it-solution",
   about: "/about-us",
-  /**
-   * Contact Us was merged into About Us; every "contact us" button deep-links
-   * to that page's contact section. /contact-us still redirects there, see
-   * next.config.ts.
-   */
-  contact: "/about-us#contact",
-  /** Anchor id on the About page's contact section. */
+  contact: "/contact-us",
   contactAnchor: "contact",
 } as const;
 

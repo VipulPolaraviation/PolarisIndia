@@ -15,12 +15,12 @@ import { siteConfig } from "@/config/site";
  */
 export function Footer({ note }: { note?: string }) {
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-(--border) bg-(--page-alt) px-5 py-12 sm:px-8">
+    <footer className="relative mt-12 overflow-hidden border-t border-(--border) bg-(--page-alt) px-5 py-10 sm:mt-16 sm:px-8 sm:py-12">
       <DotGrid corner="top-right" size="size-28" />
 
-      <div className="mx-auto grid max-w-295 gap-10 lg:grid-cols-[1.1fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-295 gap-9 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.2fr] 2xl:max-w-7xl">
         <div className="space-y-4">
-          <Logo width={150} />
+          <Logo width={250} />
           <p className="max-w-xs text-[13px] leading-relaxed text-(--text)">
             Delivering expert consultancy services for DGCA compliance, safe operations, and
             aviation excellence.
@@ -51,9 +51,15 @@ export function Footer({ note }: { note?: string }) {
             </li>
             <li className="flex gap-2.5">
               <Icon name="location" size={16} className="mt-0.5 text-(--accent)" />
-              <span>
+              <a
+                href={siteConfig.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-(--accent)"
+                aria-label="Open the Polaris India office location in Google Maps"
+              >
                 {siteConfig.address.line1} {siteConfig.address.line2} {siteConfig.address.line3}
-              </span>
+              </a>
             </li>
             <li className="flex gap-2.5">
               <Icon name="mail" size={16} className="mt-0.5 text-(--accent)" />
@@ -68,9 +74,9 @@ export function Footer({ note }: { note?: string }) {
         </div>
       </div>
 
-      <Divider className="mx-auto my-8 max-w-295" />
+      <Divider className="mx-auto my-8 max-w-295 2xl:max-w-7xl" />
 
-      <div className="mx-auto max-w-295 space-y-1.5 text-center text-[13px] text-(--text-muted)">
+      <div className="mx-auto max-w-295 space-y-1.5 text-center text-[13px] text-(--text-muted) 2xl:max-w-7xl">
         <p>
           Copyright © {siteConfig.copyrightYear} {siteConfig.legalName}. All rights reserved.
         </p>

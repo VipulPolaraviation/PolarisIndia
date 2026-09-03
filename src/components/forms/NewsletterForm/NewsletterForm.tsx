@@ -6,9 +6,7 @@ import { CONTACT_ENDPOINT } from "@/lib/constants";
 import { validateContact, type ValidationErrors } from "@/lib/validators";
 import type { ContactPayload } from "@/types";
 
-interface Values extends ContactPayload {
-  phone: string;
-}
+type Values = Required<Pick<ContactPayload, "name" | "email" | "phone" | "message">>;
 
 const EMPTY: Values = { name: "", email: "", phone: "", message: "" };
 
@@ -27,6 +25,8 @@ export function NewsletterForm({
   const [accepted, setAccepted] = useState(false);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [failure, setFailure] = useState<string | null>(null);
+  const [botField, setBotField] = useState("");
 
   const update = (field: keyof Values, value: string) =>
     setValues((current) => ({ ...current, [field]: value }));
@@ -38,23 +38,57 @@ export function NewsletterForm({
     if (Object.keys(nextErrors).length > 0 || !accepted) return;
 
     setStatus("sending");
+    setFailure(null);
     try {
       const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, botField }),
       });
-      if (!response.ok) throw new Error("Request failed");
+
+      const body = (await response.json().catch(() => ({}))) as {
+        errors?: ValidationErrors;
+        error?: string;
+      };
+
+      if (response.status === 422 && body.errors) {
+        setErrors(body.errors);
+        setStatus("idle");
+        return;
+      }
+
+      if (!response.ok) {
+        // The route sends a visitor-safe sentence; anything else is a fallback.
+        setFailure(body.error ?? "We could not send your message. Please try again.");
+        setStatus("error");
+        return;
+      }
+
       setValues(EMPTY);
       setAccepted(false);
       setStatus("sent");
     } catch {
+      setFailure("Network error — please check your connection and try again.");
       setStatus("error");
     }
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form onSubmit={onSubmit} noValidate className="relative space-y-4">
+      {/* Honeypot: hidden from people, tempting to bots. Submissions that fill
+          it in are accepted and discarded server-side. */}
+      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="fr-bot">Leave this field empty</label>
+        <input
+          id="fr-bot"
+          name="botField"
+          tabIndex={-1}
+          autoComplete="off"
+          value={botField}
+          onChange={(event) => setBotField(event.target.value)}
+        />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Input
           id="fr-email"
@@ -113,7 +147,7 @@ export function NewsletterForm({
       ) : null}
       {status === "error" ? (
         <p role="alert" className="text-xs text-red-500">
-          Something went wrong. Please try again.
+          {failure}
         </p>
       ) : null}
     </form>

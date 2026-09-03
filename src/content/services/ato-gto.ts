@@ -34,6 +34,33 @@ export const atoGto: ServiceDetail = {
       icon: "trending-up",
     },
   ],
+  about: {
+    icon: "graduation-cap",
+    blocks: [
+      {
+        heading: "Approved Training Organisations",
+        paragraphs: [
+          "Approved Training Organisations (ATOs) play a crucial role in the aviation sector, providing certified training programs for pilots, and other aviation professionals.",
+          "Under the Directorate General of Civil Aviation (DGCA), ATOs in India are regulated to ensure that they meet the highest standards of aviation training.",
+          "These organisations must adhere to strict guidelines regarding curriculum, facilities, instructors, and safety measures. ATOs are granted approval by the DGCA after a thorough evaluation process, ensuring that their training programs are aligned with national and international aviation standards.",
+          "The DGCA regularly audits ATOs to maintain the quality and integrity of aviation training, which is essential for the safety and efficiency of civil aviation in India.",
+        ],
+      },
+      {
+        heading: "How Polaris India Supports ATOs",
+        paragraphs: [
+          "By leveraging Polaris India’s expertise in DGCA regulations and strategic consulting, ATOs can ensure they not only meet all necessary compliance requirements but also position themselves for long-term success and growth in the Indian aviation market.",
+          "Polaris India can play a significant role in supporting Approved Training Organizations (ATOs) in India with regulatory compliance and strategic consulting by offering a range of specialized services.",
+        ],
+      },
+    ],
+    footnote: {
+      before: "For more information, visit ",
+      linkLabel: "www.dgca.gov.in",
+      linkHref: "https://www.dgca.gov.in",
+      after: ".",
+    },
+  },
   programmes: [
     {
       title: "Aircraft Training Organization (ATO)",
@@ -94,7 +121,20 @@ export const atoGto: ServiceDetail = {
       icon: "building",
     },
   ],
-  offerings: [],
+  gridTitle: "We'll Help Manage Your Business",
+  gridIcon: "clipboard-check",
+  gridColumns: 4,
+  offerings: [
+    { title: "Aircraft Rules", icon: "scale" },
+    { title: "Civil Aviation Requirements", icon: "clipboard-check" },
+    { title: "AIP / AIC / Circulars", icon: "document" },
+    { title: "CAP 7100", icon: "book-check" },
+    { title: "Personnel Approvals / Training", icon: "user-check" },
+    { title: "FSTD Approvals", icon: "badge-check" },
+    { title: "Continuing Compliance", icon: "shield-check" },
+    { title: "SQMS", icon: "clipboard-list" },
+    { title: "Miscellaneous", icon: "folder" },
+  ],
   closing: {
     title: ["Ready to Start Your Aviation Career?"],
     body:

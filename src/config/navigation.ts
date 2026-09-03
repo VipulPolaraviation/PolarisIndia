@@ -1,9 +1,6 @@
 import type { NavItem } from "@/types";
 
-/**
- * Nav order follows the reference design. Contact Us is absent on purpose:
- * it was merged into About Us, which now carries the contact section.
- */
+/** Primary navigation shared by the desktop row, mobile sheet and footer. */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Scheduled Operators", href: "/scheduled-operators", icon: "plane-takeoff" },
@@ -11,13 +8,11 @@ export const mainNav: NavItem[] = [
   { label: "Freighter Operations", href: "/freighter-operations", icon: "freighter" },
   { label: "ATO/GTO", href: "/ato-gto", icon: "graduation" },
   { label: "CPL/ATPL", href: "/cpl-atpl", icon: "badge" },
-  { label: "Our Achievements", href: "/our-achievements", icon: "award" },
+  { label: "IT Solution", href: "/it-solution", icon: "award" },
   { label: "About Us", href: "/about-us", icon: "info" },
+  { label: "Contact Us", href: "/contact-us", icon: "mail" },
 ];
 
-/** Reachable from the service cards, not from the sidebar. */
-export const secondaryNav: NavItem[] = [
-  { label: "Special Projects", href: "/special-projects", icon: "tools" },
-];
+export const secondaryNav: NavItem[] = [];
 
 export const footerNav: NavItem[] = [...mainNav, ...secondaryNav];

@@ -3,9 +3,7 @@ import type { Feature } from "@/types";
 /**
  * Copy transcribed from docs/reference/page_screenshots/contact.png.
  *
- * Contact Us is no longer its own route — these sections render inside About Us.
- * `heading` and `hero` are kept because the mockup had them, but nothing renders
- * them now: the merged page leads with the About hero instead.
+ * Contact page content transcribed from the supplied reference design.
  */
 export const contactContent = {
   heading: "Contact Us",

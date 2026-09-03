@@ -19,6 +19,8 @@ export function ContactForm({
   const [values, setValues] = useState<ContactPayload>(EMPTY);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [failure, setFailure] = useState<string | null>(null);
+  const [botField, setBotField] = useState("");
 
   const update = (field: keyof ContactPayload, value: string) =>
     setValues((current) => ({ ...current, [field]: value }));
@@ -30,22 +32,56 @@ export function ContactForm({
     if (Object.keys(nextErrors).length > 0) return;
 
     setStatus("sending");
+    setFailure(null);
     try {
       const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, botField }),
       });
-      if (!response.ok) throw new Error("Request failed");
+
+      const body = (await response.json().catch(() => ({}))) as {
+        errors?: ValidationErrors;
+        error?: string;
+      };
+
+      if (response.status === 422 && body.errors) {
+        setErrors(body.errors);
+        setStatus("idle");
+        return;
+      }
+
+      if (!response.ok) {
+        // The route sends a visitor-safe sentence; anything else is a fallback.
+        setFailure(body.error ?? "We could not send your message. Please try again.");
+        setStatus("error");
+        return;
+      }
+
       setValues(EMPTY);
       setStatus("sent");
     } catch {
+      setFailure("Network error — please check your connection and try again.");
       setStatus("error");
     }
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className={cn("space-y-4", className)}>
+    <form onSubmit={onSubmit} noValidate className={cn("relative space-y-4", className)}>
+      {/* Honeypot: hidden from people, tempting to bots. Submissions that fill
+          it in are accepted and discarded server-side. */}
+      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-bot">Leave this field empty</label>
+        <input
+          id="contact-bot"
+          name="botField"
+          tabIndex={-1}
+          autoComplete="off"
+          value={botField}
+          onChange={(event) => setBotField(event.target.value)}
+        />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Input
           id="contact-email"
@@ -92,7 +128,7 @@ export function ContactForm({
       ) : null}
       {status === "error" ? (
         <p role="alert" className="text-xs text-red-500">
-          Something went wrong. Please try again.
+          {failure}
         </p>
       ) : null}
     </form>

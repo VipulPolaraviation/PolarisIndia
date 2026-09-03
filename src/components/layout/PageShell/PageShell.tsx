@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { FooterAuto } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { Chatbot } from "@/components/layout/Chatbot";
 
 /** Navbar + content + footer frame shared by every route. */
 export function PageShell({ children }: { children: ReactNode }) {
@@ -9,6 +10,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <FooterAuto />
+      <Chatbot />
     </div>
   );
 }

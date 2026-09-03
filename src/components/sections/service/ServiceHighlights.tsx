@@ -17,7 +17,7 @@ export function ServiceHighlights({
   if (variant === "panel") {
     return (
       <Container as="section" aria-label="Highlights" className="py-10">
-        <Card as={Reveal} className="grid gap-8 p-7 md:grid-cols-3 md:gap-0 md:divide-x md:divide-(--border)">
+        <Card as={Reveal} className="grid gap-7 p-5 sm:p-7 md:grid-cols-3 md:gap-0 md:divide-x md:divide-(--border)">
           {highlights.map((highlight) => (
             <div key={highlight.title} className="md:px-7 md:first:pl-0 md:last:pr-0">
               <IconBadge name={highlight.icon} tone="solid" />

@@ -10,14 +10,13 @@ import { NavRow } from "./NavRow";
  * Height is fixed at 80px on purpose. An earlier version shrank the bar on
  * scroll, which animated a sticky element's height on every scroll event,
  * forced the whole header to be a client component, and desynced the mobile
- * sheet's offset. The logo is 44px, keeping the 55% logo-to-bar ratio measured
- * off the supplied navbar mockups (nsop.png, cpl_atpl.png).
+ * sheet's offset. The logo scales from 40px on phones to 48px on desktops.
  */
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-(--border) bg-(--page)/90 backdrop-blur-md">
-      <div className="mx-auto flex h-20 w-full items-center gap-4 pr-4 pl-5 sm:pr-6 sm:pl-6 lg:gap-6 lg:pl-8 xl:pl-10 2xl:max-w-[1800px]">
-        <Logo variant="inline" height={44} />
+      <div className="mx-auto flex h-18 w-full min-w-0 items-center gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 xl:px-10 2xl:max-w-[1800px]">
+        <Logo variant="inline" height={48} />
 
         <NavRow className="hidden min-w-0 flex-1 lg:flex" />
 

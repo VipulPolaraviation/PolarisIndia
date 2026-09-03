@@ -32,6 +32,8 @@ export interface Feature {
 export interface ContactPayload {
   name: string;
   email: string;
+  /** Freighter Operations' form collects this; the enquiry email includes it. */
+  phone?: string;
   message: string;
 }
 

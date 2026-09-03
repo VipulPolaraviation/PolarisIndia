@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import { FeatureCard } from "@/components/common/FeatureCard";
 import { ScrollToHash } from "@/components/layout";
-import { AboutJump, AboutTeam, OfficeLocation, SubsidiaryBand } from "@/components/sections/about";
-import { GetInTouch, SupportGrid } from "@/components/sections/contact";
+import { AboutJump, AboutTeam } from "@/components/sections/about";
 import { PageHero } from "@/components/sections/shared";
 import { Reveal, Stagger } from "@/components/motion";
 import { Container, SectionHeading } from "@/components/ui";
 import { aboutContent } from "@/content/about";
-import { contactContent } from "@/content/contact";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${aboutContent.intro[0]} ${contactContent.intro}`,
+  description: aboutContent.intro[0],
   alternates: { canonical: "/about-us" },
 };
 
-/**
- * About Us and Contact Us are one page: who Polaris India is, then how to reach
- * them. /contact-us redirects here to #contact (see next.config.ts), and the
- * anchor row under the hero keeps the longer page navigable.
- */
+/** Company profile, differentiators and team. */
 export default function AboutPage() {
   return (
     <>
@@ -52,11 +46,6 @@ export default function AboutPage() {
       </Container>
 
       <AboutTeam />
-      <SubsidiaryBand />
-
-      <SupportGrid />
-      <GetInTouch />
-      <OfficeLocation />
     </>
   );
 }

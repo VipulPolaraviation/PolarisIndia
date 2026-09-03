@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { Button, Card, Divider, Icon, IconBadge } from "@/components/ui";
+import { Button, Card, Divider, HeroCarousel, Icon, IconBadge } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { heroImageSets } from "@/config/hero-images";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { ServiceDetail } from "@/types";
@@ -12,6 +12,10 @@ import type { ServiceDetail } from "@/types";
  */
 export function ServiceHero({ service }: { service: ServiceDetail }) {
   const accentFrom = service.accentFrom ?? (service.accentLast ? service.heading.length - 1 : -1);
+  const heroImages =
+    service.slug === "scheduled-operators" || service.slug === "nsop" || service.slug === "ato-gto"
+      ? heroImageSets[service.slug]
+      : [{ src: service.image, alt: service.imageAlt ?? service.title }];
 
   return (
     <section
@@ -24,18 +28,15 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
         amount={0}
         className="absolute inset-y-0 right-0 hidden w-[58%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
       >
-        <Image
-          src={service.image}
-          alt={service.imageAlt ?? service.title}
-          fill
-          priority
+        <HeroCarousel
+          images={heroImages}
           sizes="(min-width: 1024px) 60vw, 100vw"
-          className="object-cover object-center"
+          imageClassName="object-center"
         />
         <div className="absolute inset-0 bg-linear-to-r from-(--hero-from) from-0% via-(--hero-from)/35 via-20% to-transparent to-42%" />
       </Reveal>
 
-      <div className="relative mx-auto grid max-w-295 gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:py-16">
+      <div className="relative mx-auto grid max-w-295 gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:py-16 2xl:max-w-7xl 2xl:px-10 2xl:py-20">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[460px]">
           {service.eyebrow ? (
             <p className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-(--accent) uppercase">
@@ -44,7 +45,7 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
             </p>
           ) : null}
 
-          <h1 id="service-title" className="text-3xl leading-tight font-bold sm:text-[42px]">
+          <h1 id="service-title" className="text-[clamp(2rem,6vw,3rem)] leading-[1.12] font-bold">
             {service.heading.map((line, index) => (
               <span
                 key={line}
@@ -99,13 +100,7 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
       <span aria-hidden className="absolute inset-x-0 bottom-0 hidden h-[3px] bg-(--accent) md:block" />
 
       <div className="relative h-48 md:hidden">
-        <Image
-          src={service.image}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
+        <HeroCarousel images={heroImages} sizes="100vw" />
       </div>
     </section>
   );

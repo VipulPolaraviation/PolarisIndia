@@ -12,7 +12,7 @@ export function WhyChoose({
 }) {
   return (
     <Container as="section" aria-labelledby="why-choose" className="py-8">
-      <Card as={Reveal} className="p-7 lg:p-9">
+      <Card as={Reveal} className="p-5 sm:p-7 lg:p-9">
         <h2 id="why-choose" className="text-center text-xl font-bold sm:text-2xl">
           {title}
         </h2>

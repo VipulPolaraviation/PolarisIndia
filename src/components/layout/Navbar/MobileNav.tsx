@@ -29,11 +29,11 @@ export function MobileNav() {
             type="button"
             aria-label="Close navigation"
             onClick={() => setOpen(false)}
-            className="fixed inset-x-0 top-20 bottom-0 z-40 bg-(--heading)/30 backdrop-blur-sm"
+            className="fixed inset-x-0 top-18 bottom-0 z-40 bg-(--heading)/30 backdrop-blur-sm sm:top-20"
           />
           <nav
             aria-label="Main"
-            className="fixed inset-x-0 top-20 z-50 max-h-[75dvh] overflow-y-auto border-b border-(--border) bg-(--page) px-4 py-3 shadow-float motion-safe:animate-[sheet_240ms_cubic-bezier(0.22,1,0.36,1)]"
+            className="fixed inset-x-0 top-18 z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-(--border) bg-(--page) px-3 py-3 shadow-float motion-safe:animate-[sheet_240ms_cubic-bezier(0.22,1,0.36,1)] sm:top-20 sm:max-h-[75dvh] sm:px-4"
           >
             <div className="flex flex-col gap-0.5">
               {[...mainNav, ...secondaryNav].map((item) => (

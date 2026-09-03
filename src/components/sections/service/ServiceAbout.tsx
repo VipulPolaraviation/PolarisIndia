@@ -43,8 +43,8 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
   if (about.icon) {
     return (
       <Container as="section" aria-label="About this service" className="py-8">
-        <Card className="grid gap-7 p-7 lg:grid-cols-[140px_1fr] lg:gap-10 lg:p-9">
-          <IconBadge name={about.icon} size="lg" className="size-28 self-start" />
+        <Card className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[140px_1fr] lg:gap-10 lg:p-9">
+          <IconBadge name={about.icon} size="lg" className="size-20 self-start sm:size-24 lg:size-28" />
           {prose}
         </Card>
       </Container>

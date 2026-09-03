@@ -27,14 +27,6 @@ export const services: ServiceSummary[] = [
     excerpt: "Cargo and freighter operations support end to end.",
   },
   {
-    slug: "special-projects",
-    title: "Special Projects",
-    href: "/special-projects",
-    icon: "tools",
-    image: "/images/thumbs/special_projects_thumb.jpg",
-    excerpt: "Bespoke aviation projects and one-off approvals.",
-  },
-  {
     slug: "ato-gto",
     title: "ATO / GTO",
     href: "/ato-gto",

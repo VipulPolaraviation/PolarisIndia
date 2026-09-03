@@ -17,7 +17,9 @@ npm run lint
   hidden-scrollbar scroll rail, scroll-reveal motion system, and a data-driven
   achievements page (project list still to be filled in).
 - [ ] M3 — Real copy and photography for Freighter Operations and Special Projects; confirm the contact details.
-- [ ] M4 — Contact form delivery (SMTP/CRM), SEO, analytics.
+- [x] **M4a — Contact form delivery via Resend.** Needs a `RESEND_API_KEY` in
+  `.env.local` before it actually sends; see below.
+- [ ] M4b — SEO metadata sweep, analytics.
 
 ## Design system
 
@@ -76,7 +78,7 @@ src/
 public/
 ├── images/
 │   ├── home/ thumbs/ scheduled/ nsop/ freighter/ ato-gto/ cpl-atpl/ contact/ about/
-├── logo/                       # full lockup + split mark/wordmark, light + dark
+├── logo/                       # official lockup + mark + circular badge, light + dark
 └── icons/                      # archived PNG icon crops (unused, see docs)
 docs/reference/                 # mockups, raw photos, asset manifest, decisions
 ```
@@ -101,6 +103,58 @@ docs/reference/                 # mockups, raw photos, asset manifest, decisions
 - **Icons** go through `<Icon name="…" />` only, so the icon set swaps in one file. Names are typed in [src/types/nav.ts](src/types/nav.ts).
 - **Service pages** render `<ServicePage service={…} />`; each block (highlights, prose, programmes, grid, CTA, contact strip) appears only if the content file provides it.
 - **Routes** are referenced via `ROUTES` in [src/lib/constants.ts](src/lib/constants.ts), not string literals.
+
+## Contact form delivery
+
+Both forms (`ContactForm`, and `NewsletterForm` on Freighter Operations) POST to
+`/api/contact`, which validates and then sends the enquiry through
+[Resend](https://resend.com) via [src/lib/email.ts](src/lib/email.ts).
+
+**Setup** — copy [.env.example](.env.example) to `.env.local` and fill in:
+
+| Variable | Notes |
+|---|---|
+| `RESEND_API_KEY` | Required. From https://resend.com/api-keys. Without it the route answers `503` and the form says delivery is not configured — it never claims a false success. |
+| `CONTACT_TO_EMAIL` | Where enquiries land. Falls back to `siteConfig.email`. |
+| `CONTACT_FROM_EMAIL` | Blank uses Resend's shared `onboarding@resend.dev`, which **only delivers to the address that owns the Resend account** — fine for testing. For production, verify `polarisaviation.in` at https://resend.com/domains and set e.g. `Polaris India <website@polarisaviation.in>`. |
+
+Restart `next dev` after editing `.env.local`.
+
+**The email itself** — [email-template.ts](src/lib/email-template.ts) renders a
+styled HTML enquiry plus a matching `text/plain` alternative.
+
+Email HTML is not web HTML, so the rules there are deliberately different from
+the rest of this codebase: table layout, every style inline, no CSS variables,
+no flexbox/grid, no `rem`, and nothing load-bearing in a `<style>` block —
+Outlook on Windows renders through Word and Gmail is unreliable about `<style>`.
+`border-radius` is decorative only. Poppins cannot load in Gmail or Outlook, so
+the stack leads with the geometric-sans faces those platforms do have.
+
+The Polaris lockup travels as an **inline `cid:` attachment**
+(`public/logo/polaris_lockup_email.png`, 28 KB) rather than an `<img>` URL,
+because the site is not deployed yet and `data:` URIs are blocked by Gmail and
+Outlook. If that file cannot be read the template falls back to a type-set
+wordmark, so a packaging quirk can never stop an enquiry sending —
+`outputFileTracingIncludes` in [next.config.ts](next.config.ts) keeps it in the
+function bundle.
+
+Preview it while developing at **`/api/dev/email-preview`** (404s in
+production); `?logo=0` shows the no-logo fallback, and `?name=`/`?message=` etc.
+override the sample data.
+
+**Behaviour**
+
+- `replyTo` is the visitor's address, so replying in the inbox goes to them.
+- Response codes: `422` field errors (rendered per field), `503` unconfigured,
+  `502` provider failure, `400` malformed body. The provider's own error text is
+  logged server-side only — the browser gets a neutral sentence.
+- A honeypot field (`botField`) is hidden off-screen with `tabIndex={-1}`;
+  submissions that fill it get a `200` and are discarded, so bots do not retry.
+- Messages over 5,000 characters are rejected.
+
+Not included: rate limiting (add it at the edge/host level), an auto-reply to
+the sender, and storing submissions anywhere. Nothing is persisted — if the
+Resend call fails, the enquiry is lost.
 
 ## Contact Us lives inside About Us
 
@@ -129,6 +183,22 @@ band alone.
 The remaining repeats are content, not chrome, and are deliberate: the home
 page's message form, the Contact page's Get In Touch panel, and the About page's
 office card.
+
+## Brand
+
+The logo is the official Polaris Aviation lockup, extracted from the client's
+brand PDF — see [docs/reference/README.md](docs/reference/README.md). Render it
+only through [Logo](src/components/layout/Logo/Logo.tsx): `variant="inline"`
+(navbar, sized by height) or `variant="stacked"` (footer, adds the tagline).
+Light and dark variants are swapped by CSS, so nothing needs to know the theme.
+
+App icons come from the same artwork via Next's file conventions —
+`src/app/icon.png`, `apple-icon.png`, `favicon.ico`. Replacing them means
+replacing those three files.
+
+Note: the wordmark reads **POLARIS AVIATION** while `siteConfig.name` is still
+"Polaris India" (page titles, metadata). That is deliberate — see the open
+question in the milestone notes.
 
 ## Images
 

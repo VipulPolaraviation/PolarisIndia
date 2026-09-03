@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { HeroCarousel } from "@/components/ui";
+import type { HeroImageItem } from "@/config/hero-images";
 import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +13,7 @@ export function PageHero({
   paragraphs,
   image,
   imageAlt,
+  images,
   titleId = "page-title",
   size = "md",
 }: {
@@ -18,6 +21,7 @@ export function PageHero({
   paragraphs: string[];
   image: string;
   imageAlt: string;
+  images?: readonly HeroImageItem[];
   titleId?: string;
   size?: "md" | "lg";
 }) {
@@ -32,25 +36,22 @@ export function PageHero({
         amount={0}
         className="absolute inset-y-0 right-0 hidden w-[55%] md:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]"
       >
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          priority
-          sizes="60vw"
-          className="object-cover"
-        />
+        {images ? (
+          <HeroCarousel images={images} sizes="60vw" />
+        ) : (
+          <Image src={image} alt={imageAlt} fill priority sizes="60vw" className="object-cover" />
+        )}
       </Reveal>
 
       <div
         className={cn(
-          "relative mx-auto max-w-295 px-5 sm:px-8",
-          size === "lg" ? "py-16 lg:py-24" : "py-12 lg:py-16",
+          "relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-7xl 2xl:px-10",
+          size === "lg" ? "py-12 sm:py-16 lg:py-24 2xl:py-28" : "py-10 sm:py-12 lg:py-16 2xl:py-20",
         )}
       >
         <Reveal effect="up" duration={800} amount={0} className="max-w-[420px]">
           <span className="short-rule mb-4" />
-          <h1 id={titleId} className="text-4xl font-bold sm:text-5xl">
+          <h1 id={titleId} className="text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.1] font-bold">
             {title}
           </h1>
           <div className="mt-5 space-y-4">
@@ -64,7 +65,11 @@ export function PageHero({
       </div>
 
       <div className="relative h-48 md:hidden">
-        <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+        {images ? (
+          <HeroCarousel images={images} sizes="100vw" />
+        ) : (
+          <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+        )}
       </div>
     </section>
   );

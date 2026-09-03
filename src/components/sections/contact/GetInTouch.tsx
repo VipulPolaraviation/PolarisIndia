@@ -15,7 +15,7 @@ export function GetInTouch() {
   return (
     <Container as="section" id="contact" aria-labelledby="get-in-touch" className="scroll-mt-28 py-10">
       <Stagger className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" step={130}>
-        <Card className="p-7">
+        <Card className="p-5 sm:p-7">
           <h2 id="get-in-touch" className="text-lg font-bold tracking-tight uppercase">
             {getInTouchTitle}
           </h2>
@@ -28,9 +28,17 @@ export function GetInTouch() {
             </InfoRow>
             <Divider />
             <InfoRow icon="location" label="FIND US">
-              <p className="font-normal">{siteConfig.address.line1}</p>
-              <p className="font-normal">{siteConfig.address.line2}</p>
-              <p className="font-normal">{siteConfig.address.line3}</p>
+              <a
+                href={siteConfig.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block font-normal transition-colors hover:text-(--accent)"
+                aria-label="Open the Polaris India office location in Google Maps"
+              >
+                <p>{siteConfig.address.line1}</p>
+                <p>{siteConfig.address.line2}</p>
+                <p>{siteConfig.address.line3}</p>
+              </a>
             </InfoRow>
             <Divider />
             <InfoRow icon="mail" label="email us">
@@ -49,7 +57,7 @@ export function GetInTouch() {
           </Card>
         </Card>
 
-        <Card className="p-7">
+        <Card className="p-5 sm:p-7">
           <h2 className="text-xl font-bold tracking-tight uppercase">{formTitle}</h2>
           <span className="short-rule mt-3" />
           <ContactForm className="mt-6" messageRows={7} />

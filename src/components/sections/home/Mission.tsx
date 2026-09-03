@@ -6,8 +6,8 @@ import { homeContent } from "@/content/home";
 /** White card that rides up over the hero, photo left, mission copy right. */
 export function Mission() {
   return (
-    <section aria-labelledby="mission-title" className="relative z-10 -mt-8 px-5 sm:px-8 lg:-mt-12">
-      <Card as={Reveal} className="relative mx-auto grid max-w-295 gap-8 overflow-hidden p-6 lg:grid-cols-[300px_1fr] lg:p-8">
+    <section aria-labelledby="mission-title" className="px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+      <Card as={Reveal} className="relative mx-auto grid max-w-295 gap-6 overflow-hidden p-5 sm:gap-8 sm:p-6 lg:grid-cols-[300px_1fr] lg:p-8 2xl:max-w-7xl">
         <DotGrid corner="top-right" size="size-28" />
 
         <div className="relative h-52 overflow-hidden rounded-xl lg:h-full lg:min-h-56">

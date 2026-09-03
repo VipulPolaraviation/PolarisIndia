@@ -3,44 +3,58 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
-
 /**
- * The pack ships one opaque, vertically stacked logo crop. The pieces were
- * separated out of it — mark, "POLARIS" wordmark, tagline — so the navbar can
- * set them in the wide arrangement the mockup uses, while the footer keeps the
- * original stacked lockup.
+ * The official Polaris Aviation lockup — arrow mark, starburst and wordmark.
+ *
+ * Extracted from the brand PDF (docs/reference/brand/) and keyed to
+ * transparency, so it sits on any background. Two variants: the light one keeps
+ * the original near-black wordmark, the dark one flips the wordmark and
+ * starburst to near-white while the arrow stays brand blue.
+ *
+ * `inline` is the wide lockup used in the navbar, sized by height so it always
+ * fits the bar. `stacked` puts the tagline beneath it, for the footer.
  */
-function Part({
-  name,
+const LOCKUP = { width: 898, height: 183 } as const;
+const alt = `${siteConfig.legalName}`;
+
+function Lockup({
   height,
+  responsive = false,
   className,
 }: {
-  name: "mark" | "word";
   height: number;
+  responsive?: boolean;
   className?: string;
 }) {
-  const box = { mark: [387, 144], word: [387, 90] }[name];
+  const sizing = responsive ? "h-10 sm:h-11 lg:h-12" : "w-auto";
 
   return (
     <>
       <Image
-        src={`/logo/polaris_${name}_light.png`}
-        alt=""
-        width={box[0]}
-        height={box[1]}
+        src="/logo/polaris_lockup_light.png"
+        alt={alt}
+        width={LOCKUP.width}
+        height={LOCKUP.height}
         priority
-        style={{ height }}
-        className={cn("w-auto dark:hidden", className)}
+        style={responsive ? undefined : { height }}
+        className={cn(
+          "w-auto contrast-125 saturate-125 drop-shadow-[0_1px_1px_rgb(8_18_40_/_0.12)] dark:hidden",
+          sizing,
+          className,
+        )}
       />
       <Image
-        src={`/logo/polaris_${name}_dark.png`}
+        src="/logo/polaris_lockup_dark.png"
         alt=""
-        width={box[0]}
-        height={box[1]}
+        width={LOCKUP.width}
+        height={LOCKUP.height}
         priority
-        style={{ height }}
-        className={cn("hidden w-auto dark:block", className)}
+        style={responsive ? undefined : { height }}
+        className={cn(
+          "hidden w-auto contrast-125 saturate-125 drop-shadow-[0_1px_1px_rgb(255_255_255_/_0.08)] dark:block",
+          sizing,
+          className,
+        )}
       />
     </>
   );
@@ -48,14 +62,14 @@ function Part({
 
 export function Logo({
   variant = "stacked",
-  height = 40,
-  width = 150,
+  height = 44,
+  width = 190,
   className,
 }: {
   variant?: "stacked" | "inline";
-  /** Mark height for the inline variant. */
+  /** Lockup height for the inline variant. */
   height?: number;
-  /** Overall width for the stacked variant. */
+  /** Lockup width for the stacked variant. */
   width?: number;
   className?: string;
 }) {
@@ -64,17 +78,9 @@ export function Logo({
       <Link
         href="/"
         aria-label={`${siteConfig.name} home`}
-        className={cn("inline-flex shrink-0 items-center gap-2.5", className)}
+        className={cn("inline-flex shrink-0 items-center", className)}
       >
-        <span className="sr-only">{alt}</span>
-        <Part name="mark" height={height} />
-        <span className="flex flex-col gap-0.5">
-          <Part name="word" height={height * 0.52} />
-          {/* Set as text: the pack's tagline crop is ~10px tall and blurs when scaled. */}
-          <span className="text-[8px] font-medium tracking-[0.16em] text-(--heading) italic">
-            {siteConfig.tagline.toUpperCase()}
-          </span>
-        </span>
+        <Lockup height={height} responsive />
       </Link>
     );
   }
@@ -83,24 +89,12 @@ export function Logo({
     <Link
       href="/"
       aria-label={`${siteConfig.name} home`}
-      className={cn("inline-flex shrink-0 items-center", className)}
+      className={cn("inline-flex shrink-0 flex-col items-start gap-1.5", className)}
     >
-      <Image
-        src="/logo/polaris_logo_light.png"
-        alt={alt}
-        width={129}
-        height={112}
-        style={{ width }}
-        className="h-auto dark:hidden"
-      />
-      <Image
-        src="/logo/polaris_logo_dark.png"
-        alt=""
-        width={129}
-        height={112}
-        style={{ width }}
-        className="hidden h-auto dark:block"
-      />
+      <Lockup height={Math.round((width / LOCKUP.width) * LOCKUP.height)} />
+      <span className="pl-0.5 text-[10px] font-semibold tracking-[0.2em] text-(--text) uppercase">
+        {siteConfig.tagline}
+      </span>
     </Link>
   );
 }

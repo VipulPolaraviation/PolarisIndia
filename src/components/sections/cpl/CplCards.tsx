@@ -7,8 +7,8 @@ export function CplCards() {
     <Container as="section" aria-label="Why join Polaris" className="py-12">
       <Stagger className="grid gap-6 md:grid-cols-2" step={140}>
         {cplAtplContent.cards.map((card) => (
-          <Card key={card.title.join(" ")} interactive className="flex gap-6 p-7">
-            <IconBadge name={card.icon} size="lg" className="size-20 shrink-0" />
+          <Card key={card.title.join(" ")} interactive className="flex flex-col gap-5 p-5 sm:flex-row sm:gap-6 sm:p-7">
+            <IconBadge name={card.icon} size="lg" className="size-16 shrink-0 sm:size-20" />
             <div>
               <h2 className="text-xl leading-snug font-bold text-(--accent)">
                 {card.title.map((line) => (

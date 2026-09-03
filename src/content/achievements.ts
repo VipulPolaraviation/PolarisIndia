@@ -19,7 +19,7 @@ import type { Achievement, Feature, ServiceClosing, Stat } from "@/types";
  * clicking through would land on a GitHub 404.
  */
 export const achievementsContent = {
-  heading: "Our Achievements",
+  heading: "IT Solution",
   intro:
     "A record of the work we have delivered — regulatory approvals secured, operations brought into compliance, and the systems we have built to keep them there.",
   hero: {

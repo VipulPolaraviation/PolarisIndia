@@ -17,14 +17,14 @@ export function StatCard({
   return (
     <Card
       className={cn(
-        "flex h-full gap-4 p-6",
+        "flex h-full gap-4 p-5 sm:p-6",
         centered ? "flex-col items-center text-center" : "flex-row items-center",
         className,
       )}
     >
       <IconBadge name={stat.icon} size="lg" />
       <div>
-        <p className="text-3xl font-bold text-(--heading)">
+        <p className="text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold text-(--heading)">
           <CountUp value={stat.value} />
         </p>
         <p className="mt-1 max-w-40 text-[13px] leading-snug text-(--text)">{stat.label}</p>

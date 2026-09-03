@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/ui/Icon/registry";
 
-/** One delivered project or milestone shown on Our Achievements. */
+/** One delivered project or milestone shown on IT Solution. */
 export interface Achievement {
   slug: string;
   title: string;

@@ -3,15 +3,10 @@ import { Container } from "@/components/ui";
 const links = [
   { href: "#why", label: "Why Polaris" },
   { href: "#team", label: "Our team" },
-  { href: "#support", label: "How we help" },
-  { href: "#contact", label: "Contact" },
-  { href: "#location", label: "Find us" },
 ];
 
 /**
- * Anchor row under the hero. About Us absorbed the Contact page, so the page is
- * long — this gives it a table of contents instead of making people scroll to
- * find the enquiry form.
+ * Compact anchor row for the main About Us sections.
  */
 export function AboutJump() {
   return (
