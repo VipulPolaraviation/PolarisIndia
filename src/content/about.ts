@@ -9,7 +9,7 @@ export const aboutContent = {
   },
   intro: [
     "At  Polaris Aviation , our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations.",
-    "We are dedicated to helping you maintain the highest standards of safety and compliance, fostering growth and innovation in your aviation endeavours.",
+    "We are dedicated to helping you maintain the highest standards of safety and compliance fostering growth and innovation in your aviation endeavours.",
   ],
   features: [
     {

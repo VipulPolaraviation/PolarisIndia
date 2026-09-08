@@ -171,7 +171,7 @@ export const achievementsContent = {
        * disclaimer belongs on the page too, not just in the repo.
        */
       slug: "dgca-docs",
-      title: "Polaris CO-Pilot RAG Application",
+      title: "Polaris Co-Pilot RAG Application",
       summary:
         "A research assistant over Indian civil aviation regulation. It collects the DGCA portal's publications — Civil Aviation Requirements, Aeronautical Information Circulars, circulars, manuals and procedures, and the Aircraft Rules 1937 — keeps every superseded version, and answers questions against that corpus with citations down to the document and page, so an answer can be checked against the source PDF it came from. Saved conversations, filters and document history sit in a browser workspace, with an optional WhatsApp channel for the same cited answers. It is a Polaris project, not an official DGCA service.",
       category: "Regulatory Research",

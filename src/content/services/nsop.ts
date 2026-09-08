@@ -67,7 +67,9 @@ export const nsop: ServiceDetail = {
     { title: "Continuing Airworthiness", icon: "wrench" },
     { title: "Manuals Compliance", icon: "book-check" },
     { title: "Flight Safety and SMS", icon: "shield-check" },
-    { title: "Special Operations", icon: "helicopter" },
+    // prev: { title: "Special Operations", icon: "helicopter" },
+    // NSOP carries CAP 3300; Scheduled Operators keeps its own CAP 3100 card.
+    { title: "CAP 3300 Compliance", icon: "shield-check" },
     { title: "Personnel Approvals and Training", icon: "user-check" },
     { title: "Operational Readiness and Execution", icon: "clipboard-list" },
     { title: "Miscellaneous", icon: "ellipsis" },
