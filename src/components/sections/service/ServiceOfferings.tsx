@@ -40,7 +40,9 @@ export function ServiceOfferings({
             className="flex flex-col items-center gap-3 px-4 py-6 text-center"
           >
             <Icon name={offering.icon} size={28} className="text-(--accent)" />
-            <h3 className="text-[13px] leading-snug font-semibold">{offering.title}</h3>
+            {/* prev: className="text-[13px] leading-snug font-semibold" — kept at the
+                label size, not the h3 size: this grid runs up to six columns. */}
+            <h3 className="text-sm leading-snug font-semibold">{offering.title}</h3>
             <span className="short-rule mt-1 w-7" />
           </Card>
         ))}

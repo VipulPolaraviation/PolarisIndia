@@ -20,7 +20,8 @@ export function FreighterHero() {
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-(--text)">{intro}</p>
+          {/* prev: className="mt-5 max-w-sm text-sm leading-relaxed text-(--text)" */}
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-(--text)">{intro}</p>
           <div className="mt-8">
             <Button href={ctaHref}>{ctaLabel}</Button>
           </div>

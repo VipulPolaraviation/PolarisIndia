@@ -34,7 +34,8 @@ export function AchievementGrid({ items }: { items: Achievement[] }) {
               aria-selected={active === category}
               onClick={() => setActive(category)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-[13px] font-medium transition-colors",
+                // prev: "rounded-full border px-4 py-1.5 text-[13px] font-medium transition-colors",
+                "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
                 active === category
                   ? "border-(--accent) bg-(--accent) text-white"
                   : "border-(--border) bg-(--card) text-(--heading) hover:border-(--accent)/40 hover:text-(--accent)",

@@ -25,7 +25,9 @@ export interface CplAtplContent {
 
 export const cplAtplContent: CplAtplContent = {
   heading: ["Polaris", "Aviation"],
-  subheading: "Join the Polaris Family!!",
+  // prev: "Join the Polaris Family!!" — double exclamation reads as amateur on a
+  // page aimed at professional licence candidates.
+  subheading: "Join the Polaris Family",
   intro: {
     before: "Visit us at ",
     linkLabel: siteConfig.urlLabel,
@@ -55,7 +57,7 @@ export const cplAtplContent: CplAtplContent = {
   banner: {
     title: ["Take Off Towards", "a Brighter Future"],
     body:
-      "Polaris Aviation is committed to nurturing talent and building the next generation of skilled, confident and competent pilots.",
+      " Polaris Aviation  is committed to nurturing talent and building the next generation of skilled, confident and competent pilots.",
     image: "/images/cpl-atpl/cpl_atpl_future_pilot.jpg",
     imageAlt: "Pilot watching an aircraft climb away",
   },

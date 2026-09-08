@@ -23,7 +23,7 @@ return [
     //
     // For launch, verify polarisaviation.in at https://resend.com/domains and
     // then set something like:
-    //   'from' => 'Polaris India <website@polarisaviation.in>',
+    //   'from' => ' Polaris Aviation <website@polarisaviation.in>',
     'from' => '',
 
     // Optional. Defaults to public_html/api/polaris_lockup_email.png, which the

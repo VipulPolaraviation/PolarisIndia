@@ -23,12 +23,13 @@ export const contactContent = {
   },
   map: {
     image: "/images/contact/contact_map.jpg",
-    imageAlt: "Map showing the Polaris India office in Nizamuddin East, New Delhi",
+    imageAlt: "Map showing the  Polaris Aviation office in Nizamuddin East, New Delhi",
     title: "Our Location",
   },
   supportTitle: "We're here to support you",
+  // prev: "From inquiries to partnerships, ..." — UK English elsewhere on the site.
   supportSubtitle:
-    "From inquiries to partnerships, our team ensures you receive the right solutions, every time.",
+    "From enquiries to partnerships, our team ensures you receive the right solutions, every time.",
   support: [
     {
       title: "Expert Consultation",
@@ -37,7 +38,8 @@ export const contactContent = {
     },
     {
       title: "Tailored Solutions",
-      description: "We provide customized solutions to meet your unique aviation needs.",
+      // prev: "We provide customized solutions to meet your unique aviation needs."
+      description: "We provide customised solutions to meet your unique aviation needs.",
       icon: "target",
     },
     {

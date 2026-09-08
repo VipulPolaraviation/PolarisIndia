@@ -1,4 +1,5 @@
 import Image from "next/image";
+// prev: import { BackToHome } from "@/components/layout/BackToHome";  — removed with the button.
 import { HeroCarousel } from "@/components/ui";
 import type { HeroImageItem } from "@/config/hero-images";
 import { Reveal } from "@/components/motion";
@@ -50,13 +51,17 @@ export function PageHero({
         )}
       >
         <Reveal effect="up" duration={800} amount={0} className="max-w-[420px]">
+          {/* prev: <BackToHome /> — the "Back to Home" button, removed on request. */}
           <span className="short-rule mb-4" />
           <h1 id={titleId} className="text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.1] font-bold">
             {title}
           </h1>
-          <div className="mt-5 space-y-4">
+          {/* prev: this wrapper always rendered. Guarded now, so a hero with no
+              lede (IT Solutions) does not leave an empty mt-5 spacer. */}
+          <div className={paragraphs.length > 0 ? "mt-5 space-y-4" : undefined}>
             {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)} className="text-sm leading-relaxed text-(--text)">
+              /* prev: className="text-sm leading-relaxed text-(--text)" */
+              <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-(--text)">
                 {paragraph}
               </p>
             ))}

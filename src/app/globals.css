@@ -157,13 +157,17 @@
   }
 }
 
+/* PREVIOUS — the override that rewrote the arbitrary `text-[13px]` class.
+   Its value was identical to --text-sm, so the class rendered exactly like
+   `text-sm` while claiming to be 13px. Call sites now use `text-sm` (UI
+   labels) or `text-base` (body prose) directly, so the override is unused.
+
 @layer utilities {
-  /* The previous 13px default made important card and section copy feel
-     compressed. Keep the same hierarchy while using a readable 14px floor. */
   .text-\[13px\] {
     font-size: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
   }
 }
+*/
 
 @layer components {
   /* Faint dotted grid used as decoration in the corners of cards. */

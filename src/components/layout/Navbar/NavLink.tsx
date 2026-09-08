@@ -56,7 +56,8 @@ export function NavLink({
       data-active={isActive ? "true" : undefined}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group/nav relative shrink-0 rounded-full px-4 py-2.5 text-[13px] font-medium whitespace-nowrap",
+        // prev: "... px-4 py-2.5 text-[13px] font-medium whitespace-nowrap"
+        "group/nav relative shrink-0 rounded-full px-4 py-2.5 text-sm font-medium whitespace-nowrap",
         "transition-[color,background-color] duration-200",
         // Inset ring: an outside focus ring would be clipped by the scroller.
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent)",

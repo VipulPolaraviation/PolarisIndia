@@ -65,7 +65,7 @@ if ($config['to'] === '') {
 }
 if ($config['from'] === '') {
     // Resend's shared sender: only delivers to the account owner's address.
-    $config['from'] = 'Polaris India <onboarding@resend.dev>';
+    $config['from'] = ' Polaris Aviation <onboarding@resend.dev>';
 }
 
 /** Accept JSON (what the site sends) or a normal form post. */

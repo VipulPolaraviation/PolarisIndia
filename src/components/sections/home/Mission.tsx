@@ -27,7 +27,8 @@ export function Mission() {
               Our Mission
             </h2>
           </div>
-          <p className="mt-5 max-w-2xl text-[13px] leading-relaxed text-(--text)">
+          {/* prev: className="mt-5 max-w-2xl text-[13px] leading-relaxed text-(--text)" */}
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-(--text)">
             {homeContent.mission}
           </p>
         </div>

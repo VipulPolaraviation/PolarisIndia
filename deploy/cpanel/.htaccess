@@ -1,4 +1,4 @@
-# Polaris India — Apache config for the statically exported site.
+#  Polaris Aviation — Apache config for the statically exported site.
 # Copied into out/ by `npm run build:static`, so it lands in public_html.
 #
 # IMPORTANT: Apache inherits .htaccess into every subdirectory, and this account

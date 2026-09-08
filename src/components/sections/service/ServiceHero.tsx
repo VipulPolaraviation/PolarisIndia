@@ -2,6 +2,7 @@ import { Button, Card, Divider, HeroCarousel, Icon, IconBadge } from "@/componen
 import { Reveal } from "@/components/motion";
 import { heroImageSets } from "@/config/hero-images";
 import { ROUTES } from "@/lib/constants";
+// prev: import { BackToHome } from "@/components/layout/BackToHome";  — removed with the button.
 import { cn } from "@/lib/utils";
 import type { ServiceDetail } from "@/types";
 
@@ -38,12 +39,21 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
 
       <div className="relative mx-auto grid max-w-295 gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:py-16 2xl:max-w-7xl 2xl:px-10 2xl:py-20">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[460px]">
+          {/* prev: <BackToHome /> — the "Back to Home" button, removed on request. */}
+
+          {/* PREVIOUS — the hero eyebrow: service icon + the page name in small
+              accent caps ("SCHEDULED OPERATORS", "NSOP", "ATO/GTO"), sitting
+              directly above the h1 that already says the same thing. Removed on
+              request from every service hero. `eyebrow` and `icon` stay on the
+              content objects — they are read elsewhere — so restoring is a paste:
+
           {service.eyebrow ? (
             <p className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-(--accent) uppercase">
               {service.icon ? <IconBadge name={service.icon} size="sm" className="size-8" /> : null}
               {service.eyebrow}
             </p>
           ) : null}
+          */}
 
           <h1 id="service-title" className="text-[clamp(2rem,6vw,3rem)] leading-[1.12] font-bold">
             {service.heading.map((line, index) => (
@@ -58,11 +68,13 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
 
           <span className="short-rule mt-5" />
 
-          <p className="mt-6 text-sm leading-relaxed text-(--text)">{service.intro}</p>
+          {/* prev: className="mt-6 text-sm leading-relaxed text-(--text)" */}
+          <p className="mt-6 text-base leading-relaxed text-(--text)">{service.intro}</p>
 
           <div className="mt-8">
             <Button href={ROUTES.contact} iconRight={<Icon name="send" size={15} />}>
-              contact us
+              {/* prev: contact us — every other CTA on the site is title case. */}
+              Contact Us
             </Button>
           </div>
         </Reveal>
@@ -81,10 +93,13 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
                   <div className="flex gap-4">
                     <IconBadge name={highlight.icon} tone="solid" size="sm" />
                     <div className="min-w-0">
-                      <h2 className="text-[12px] font-bold tracking-[0.08em] text-(--accent) uppercase">
+                      {/* prev: className="text-[12px] font-bold tracking-[0.08em] ..." —
+                          now matches the other uppercase eyebrows (text-xs). */}
+                      <h2 className="text-xs font-bold tracking-[0.08em] text-(--accent) uppercase">
                         {highlight.title}
                       </h2>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-(--text)">
+                      {/* prev: text-[13px] — kept at label size: this panel overlays the hero. */}
+                      <p className="mt-1.5 text-sm leading-relaxed text-(--text)">
                         {highlight.description}
                       </p>
                     </div>

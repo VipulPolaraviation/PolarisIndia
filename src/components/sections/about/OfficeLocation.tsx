@@ -2,7 +2,7 @@ import { Reveal } from "@/components/motion";
 import { Card, Container, Icon } from "@/components/ui";
 import { siteConfig } from "@/config/site";
 
-/** Live Google map centered on the configured Polaris India office. */
+/** Live Google map centered on the configured  Polaris Aviation office. */
 export function OfficeLocation() {
   const address = `${siteConfig.address.line1} ${siteConfig.address.line2} ${siteConfig.address.line3}`;
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
@@ -38,7 +38,7 @@ export function OfficeLocation() {
         </div>
 
         <iframe
-          title="Polaris India office location"
+          title=" Polaris Aviation office location"
           src={mapSrc}
           width="100%"
           height="460"

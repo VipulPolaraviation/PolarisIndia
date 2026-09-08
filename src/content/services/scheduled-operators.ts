@@ -10,8 +10,10 @@ export const scheduledOperators: ServiceDetail = {
   excerpt: "DGCA compliance for scheduled air transport operations.",
   eyebrow: "Scheduled Operators",
   heading: ["The Best", "Compliance Solution"],
+  // prev: "As a consultancy specializing in DGCA regulatory compliance,  Polaris Aviation can help you navigate through the intricacies of information and regulations available on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set forth by the DGCA. If you have any specific questions or need further information about DGCA regulations, feel free to ask!"
+  // Fixed: UK spelling, and dropped the "feel free to ask!" chat sign-off.
   intro:
-    "As a consultancy specializing in DGCA regulatory compliance, Polaris India can help you navigate through the intricacies of information and regulations available on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set forth by the DGCA. If you have any specific questions or need further information about DGCA regulations, feel free to ask!",
+    "As a consultancy specialising in DGCA regulatory compliance,  Polaris Aviation can help you navigate the intricacies of the information and regulations published on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set out by the DGCA.",
   highlightsOverHero: true,
   highlights: [
     {

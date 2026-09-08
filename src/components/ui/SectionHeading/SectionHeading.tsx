@@ -64,7 +64,8 @@ export function SectionHeading({
       {rule ? <span className={cn("short-rule mt-3", centered && "mx-auto")} /> : null}
 
       {subtitle ? (
-        <p className={cn("mt-3 text-sm text-(--text)", centered && "mx-auto max-w-2xl")}>
+        /* prev: cn("mt-3 text-sm text-(--text)", centered && "mx-auto max-w-2xl") */
+        <p className={cn("mt-3 text-base text-(--text)", centered && "mx-auto max-w-2xl")}>
           {subtitle}
         </p>
       ) : null}

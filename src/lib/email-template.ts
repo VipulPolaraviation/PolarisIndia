@@ -117,7 +117,7 @@ export function renderEnquiryEmail(payload: ContactPayload, options: RenderOptio
     ? `<img src="cid:${LOGO_CID}" width="170" height="35" alt="${escapeHtml(
         siteConfig.legalName,
       )}" style="display:block;border:0;outline:none;text-decoration:none;height:35px;width:170px" />`
-    : `<div style="font-family:${FONT};font-size:19px;font-weight:700;letter-spacing:0.06em;color:#ffffff;text-transform:uppercase">Polaris Aviation</div>`;
+    : `<div style="font-family:${FONT};font-size:19px;font-weight:700;letter-spacing:0.06em;color:#ffffff;text-transform:uppercase"> Polaris Aviation </div>`;
 
   const html = `<!doctype html>
 <html lang="en">

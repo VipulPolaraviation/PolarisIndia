@@ -8,7 +8,7 @@ import { ROUTES } from "@/lib/constants";
 const PREVIEW_COUNT = 3;
 
 /**
- * Landing-page window onto IT Solution: the first few delivered systems,
+ * Landing-page window onto IT SOLUTIONS: the first few delivered systems,
  * every card linking through to the full page.
  */
 export function ProjectsPreview() {
@@ -24,7 +24,7 @@ export function ProjectsPreview() {
       <Container className="relative">
         <Reveal>
           <SectionHeading
-            eyebrow="IT Solution"
+            eyebrow="IT SOLUTIONS"
             title="Systems we have delivered"
             subtitle="Beyond consultancy, we build the software that keeps compliance running — rostering, duty-limit checking, training and examination platforms."
           />
@@ -50,7 +50,7 @@ export function ProjectsPreview() {
           >
             {remaining > 0
               ? `See all ${publishedAchievements.length} projects`
-              : "See our IT solutions"}
+              : "See our IT SOLUTIONS"}
           </Button>
         </Reveal>
       </Container>

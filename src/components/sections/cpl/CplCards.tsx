@@ -17,7 +17,8 @@ export function CplCards() {
                   </span>
                 ))}
               </h2>
-              <p className="mt-3 text-[13px] leading-relaxed text-(--text)">{card.description}</p>
+              {/* prev: className="mt-3 text-[13px] leading-relaxed text-(--text)" */}
+              <p className="mt-3 text-base leading-relaxed text-(--text)">{card.description}</p>
             </div>
           </Card>
         ))}

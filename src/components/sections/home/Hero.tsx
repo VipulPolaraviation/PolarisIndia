@@ -41,12 +41,11 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 text-sm leading-relaxed text-(--text)">{homeContent.heroIntro}</p>
+          {/* prev: className="mt-6 text-sm leading-relaxed text-(--text)" */}
+          <p className="mt-6 text-base leading-relaxed text-(--text)">{homeContent.heroIntro}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={ROUTES.scheduledOperators} iconRight={<Icon name="arrow-right" size={16} />}>
-              Explore Our Services
-            </Button>
+           
             <Button
               href={ROUTES.contact}
               variant="outline"

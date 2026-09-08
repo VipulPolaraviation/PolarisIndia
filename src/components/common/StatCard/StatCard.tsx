@@ -27,7 +27,8 @@ export function StatCard({
         <p className="text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold text-(--heading)">
           <CountUp value={stat.value} />
         </p>
-        <p className="mt-1 max-w-40 text-[13px] leading-snug text-(--text)">{stat.label}</p>
+        {/* prev: className="mt-1 max-w-40 text-[13px] leading-snug text-(--text)" */}
+        <p className="mt-1 max-w-40 text-sm leading-snug text-(--text)">{stat.label}</p>
       </div>
     </Card>
   );

@@ -24,7 +24,8 @@ export function FreighterAbout() {
             {about.title}
           </h2>
           <span className="short-rule mt-3" />
-          <p className="mt-5 text-[13px] leading-relaxed text-(--text)">{about.body}</p>
+          {/* prev: className="mt-5 text-[13px] leading-relaxed text-(--text)" */}
+          <p className="mt-5 text-base leading-relaxed text-(--text)">{about.body}</p>
           <div className="mt-7">
             <Button href={about.ctaHref}>{about.ctaLabel}</Button>
           </div>

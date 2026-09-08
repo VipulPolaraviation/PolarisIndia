@@ -2,7 +2,7 @@ import { Card, Container, IconBadge } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { aboutContent } from "@/content/about";
 
-/** Pale band explaining the Polaris India / Polaris Aviation relationship. */
+/** Pale band explaining the  Polaris Aviation /  Polaris Aviation  relationship. */
 export function SubsidiaryBand() {
   const { subsidiary } = aboutContent;
 

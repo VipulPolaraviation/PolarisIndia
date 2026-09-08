@@ -29,7 +29,8 @@ export function ExpandableCopy({
 
   return (
     <div className={cn("flex flex-1 flex-col", className)}>
-      <p className="text-[13px] leading-relaxed text-(--text)">{lead}</p>
+      {/* prev: className="text-[13px] leading-relaxed text-(--text)" */}
+      <p className="text-base leading-relaxed text-(--text)">{lead}</p>
 
       {rest.length > 0 ? (
         <>
@@ -42,7 +43,8 @@ export function ExpandableCopy({
           >
             <div className="space-y-3 overflow-hidden">
               {rest.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="text-[13px] leading-relaxed text-(--text)">
+                /* prev: className="text-[13px] leading-relaxed text-(--text)" */
+                <p key={paragraph.slice(0, 24)} className="text-base leading-relaxed text-(--text)">
                   {paragraph}
                 </p>
               ))}
@@ -54,7 +56,9 @@ export function ExpandableCopy({
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={id}
-            className="mt-3 inline-flex w-fit items-center gap-1.5 text-[12px] font-semibold text-(--accent) transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
+            /* prev: "... gap-1.5 text-[12px] font-semibold ..." — a control this small
+               was the least legible thing on the card. */
+            className="mt-3 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-(--accent) transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
           >
             {open ? collapsedLabel : label}
             <Icon

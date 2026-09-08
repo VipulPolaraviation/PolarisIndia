@@ -35,7 +35,9 @@ export function Chatbot() {
       {
         id: id + 1,
         role: "assistant",
-        text: "Thanks for your message. This preview assistant is frontend-only; please use Contact Us for a response from our team.",
+        // prev: "Thanks for your message. This preview assistant is frontend-only; please use Contact Us for a response from our team."
+        // "frontend-only" is internal language; visitors do not know what it means.
+        text: "Thanks for your message. This assistant cannot reach our consultants directly — please send it through the Contact Us page and a member of the team will reply.",
       },
     ]);
     setInput("");
@@ -55,7 +57,9 @@ export function Chatbot() {
               </span>
               <div>
                 <h2 className="text-sm font-semibold text-white">Polaris Assistant</h2>
-                <p className="text-[11px] text-white/70">Frontend preview</p>
+                {/* prev: className="text-[11px] text-white/70">Frontend preview
+                    — build label shown to visitors; size also below the 12px floor. */}
+                <p className="text-xs text-white/70">Ask a question</p>
               </div>
             </div>
             <button

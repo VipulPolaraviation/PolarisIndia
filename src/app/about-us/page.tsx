@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { FeatureCard } from "@/components/common/FeatureCard";
 import { ScrollToHash } from "@/components/layout";
-import { AboutJump, AboutTeam } from "@/components/sections/about";
+// prev: import { AboutJump, AboutTeam } from "@/components/sections/about";
+// AboutJump was the "Why Polaris / Our team" anchor tabs.
+import { AboutTeam } from "@/components/sections/about";
 import { PageHero } from "@/components/sections/shared";
 import { Reveal, Stagger } from "@/components/motion";
 import { Container, SectionHeading } from "@/components/ui";
@@ -27,14 +29,14 @@ export default function AboutPage() {
         titleId="about-title"
       />
 
-      <AboutJump />
+      {/* prev: <AboutJump /> — the "Why Polaris" / "Our team" jump tabs. The
+          #why and #team ids below stay, so any existing deep link still works. */}
 
       <Container as="section" id="why" aria-labelledby="why-title" className="scroll-mt-28 py-10">
         <Reveal>
           <SectionHeading
             titleId="why-title"
             title="What sets us apart"
-            subtitle="The four things clients tell us make the difference on a DGCA submission."
           />
         </Reveal>
 

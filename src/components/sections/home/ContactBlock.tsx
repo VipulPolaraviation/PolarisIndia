@@ -22,7 +22,7 @@ export function ContactBlock() {
               target="_blank"
               rel="noreferrer"
               className="block transition-colors hover:text-(--accent)"
-              aria-label="Open the Polaris India office location in Google Maps"
+              aria-label="Open the  Polaris Aviation office location in Google Maps"
             >
               <p>{siteConfig.address.line1}</p>
               <p>

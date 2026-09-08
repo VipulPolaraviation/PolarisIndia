@@ -122,12 +122,12 @@ export function ContactForm({
       </Button>
 
       {status === "sent" ? (
-        <p role="status" className="text-xs text-(--accent)">
+        /* prev: text-xs */ <p role="status" className="text-sm text-(--accent)">
           Thanks — your message has been sent.
         </p>
       ) : null}
       {status === "error" ? (
-        <p role="alert" className="text-xs text-red-500">
+        /* prev: text-xs; colour unchanged */ <p role="alert" className="text-sm text-red-500">
           {failure}
         </p>
       ) : null}

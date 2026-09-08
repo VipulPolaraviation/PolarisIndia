@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { StatCard } from "@/components/common/StatCard";
-import { Reveal, Stagger } from "@/components/motion";
+// prev: import { StatCard } from "@/components/common/StatCard";
+// prev: import { Reveal, Stagger } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { Container } from "@/components/ui";
 import { aboutContent } from "@/content/about";
 
-/** Team copy beside the team photo, with the three stat cards underneath. */
+/** Team copy beside the team photo. The stat cards that sat underneath are gone. */
 export function AboutTeam() {
-  const { team, stats } = aboutContent;
+  // prev: const { team, stats } = aboutContent;  — `stats` fed the removed cards.
+  const { team } = aboutContent;
 
   return (
     <Container as="section" id="team" aria-labelledby="about-team" className="scroll-mt-28 py-10">
@@ -16,7 +18,8 @@ export function AboutTeam() {
             {team.title}
           </h2>
           <span className="short-rule mt-3" />
-          <p className="mt-5 text-[13px] leading-relaxed text-(--text)">{team.body}</p>
+          {/* prev: className="mt-5 text-[13px] leading-relaxed text-(--text)" */}
+          <p className="mt-5 text-base leading-relaxed text-(--text)">{team.body}</p>
         </Reveal>
 
         <Reveal effect="left" className="relative h-60 overflow-hidden rounded-card sm:h-72">
@@ -30,11 +33,16 @@ export function AboutTeam() {
         </Reveal>
       </div>
 
+      {/* PREVIOUS — the three stat cards (5+ professionals / 80+ years /
+          40,000+ hours), removed on request. `aboutContent.stats` is untouched,
+          so restoring is a paste:
+
       <Stagger className="mt-8 grid gap-5 sm:grid-cols-3" step={110}>
         {stats.map((stat) => (
           <StatCard key={stat.label} stat={stat} align="left" />
         ))}
       </Stagger>
+      */}
     </Container>
   );
 }

@@ -16,7 +16,8 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
             <h2 className="text-base font-semibold text-(--accent)">{block.heading}</h2>
           ) : null}
           {block.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} className="text-[13px] leading-relaxed text-(--text)">
+            /* prev: className="text-[13px] leading-relaxed text-(--text)" */
+            <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-(--text)">
               {paragraph}
             </p>
           ))}
@@ -24,7 +25,8 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
       ))}
 
       {about.footnote ? (
-        <p className="text-[13px] leading-relaxed text-(--text)">
+        /* prev: className="text-[13px] leading-relaxed text-(--text)" */
+        <p className="text-base leading-relaxed text-(--text)">
           {about.footnote.before}
           <a
             href={about.footnote.linkHref}
@@ -65,7 +67,9 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
             />
           </div>
         ) : null}
-        <div className="lg:text-justify">{prose}</div>
+        {/* prev: className="lg:text-justify" — justified text has no hyphenation in
+            browsers, so long DGCA paragraphs opened rivers of white space. */}
+        <div>{prose}</div>
       </div>
     </Container>
   );

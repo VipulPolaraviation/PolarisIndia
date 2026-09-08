@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
+// prev: import { AchievementsBoard, ApproachSteps, FeaturedAchievement } from "...";
+// ApproachSteps ("How we deliver") removed on request.
 import {
   AchievementsBoard,
-  ApproachSteps,
   FeaturedAchievement,
 } from "@/components/sections/achievements";
 import { CTABand, PageHero } from "@/components/sections/shared";
-import { Container } from "@/components/ui";
-import { StatCard } from "@/components/common/StatCard";
-import { Stagger } from "@/components/motion";
+// prev: Container, StatCard and Stagger were imported here for the stat row.
 import { achievementsContent, publishedAchievements } from "@/content/achievements";
 import { heroImageSets } from "@/config/hero-images";
 
 export const metadata: Metadata = {
-  title: "IT Solutions",
+  title: "IT SOLUTIONS",
   description: achievementsContent.intro,
 };
 
@@ -23,12 +22,19 @@ export default function OurAchievementsPage() {
     <>
       <PageHero
         title={achievementsContent.heading}
-        paragraphs={[achievementsContent.intro]}
+        /* prev: paragraphs={[achievementsContent.intro]} — the "A record of the
+           work we have delivered…" lede, removed on request. The string stays
+           in the content file because `metadata.description` still uses it. */
+        paragraphs={[]}
         image={achievementsContent.hero.image}
         imageAlt={achievementsContent.hero.imageAlt}
         images={heroImageSets.achievements}
         titleId="achievements-title"
       />
+
+      {/* PREVIOUS — the "By the numbers" stat cards (80+ years / 40,000+ hours /
+          5+ professionals), removed on request. `achievementsContent.stats` is
+          untouched, so restoring is a paste:
 
       <Container as="section" aria-label="By the numbers" className="py-10">
         <Stagger className="grid gap-5 sm:grid-cols-3" step={110}>
@@ -37,13 +43,14 @@ export default function OurAchievementsPage() {
           ))}
         </Stagger>
       </Container>
+      */}
 
       {featured.map((item) => (
         <FeaturedAchievement key={item.slug} item={item} />
       ))}
 
       <AchievementsBoard />
-      <ApproachSteps />
+      {/* prev: <ApproachSteps /> — the "How we deliver" four-step row. */}
 
       <CTABand closing={achievementsContent.closing} />
     </>

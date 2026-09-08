@@ -34,7 +34,7 @@ the site actually uses.
    Twenty-four grid icons (Aircraft Rules, CAP 3100, …) were never in the pack
    at all.
 4. **The logo now comes from the client's own brand PDF, not the mockups.**
-   `AAI ATLAS by Polaris Aviation.pdf` carries the official lockup as an
+   `AAI ATLAS by  Polaris Aviation .pdf` carries the official lockup as an
    embedded 923×270 JPEG; it was extracted to
    `brand/polaris_aviation_lockup_source.jpg` and keyed to transparency for
    `public/logo/polaris_lockup_{light,dark}.png`. The dark variant recolours
@@ -100,7 +100,7 @@ The live site is the source of truth. Where the mockups disagree:
 | Address | Gate No. 6, **D-29**, Block D, **Nizamuddin East**, New Delhi-110013 | D-23 · "Naurangidass, Rana Delhi" (home) · "Naurangidas Rara" (scheduled) · "Narainaidas, Rana Delhi" (ATO/GTO) · "Nanalramgari East" (about) |
 | Phone | **+91 - 9811775737** — confirmed on the live site ("Call us +91- 9811775737"). An earlier build shipped 9811775337 from the Contact Us mockup; that was wrong. | 9811775337 (Contact Us, Scheduled Operators mockups) |
 | Email | sameer.sahni@polarisaviation.in | sameershahi@ (home) · sameer.shahi@ (scheduled) · sameersahni@ (ATO/GTO) |
-| Legal name | Polaris Aviation Private Limited | "Polaris **Aviaion** Private Limited" (home footer typo) |
+| Legal name |  Polaris Aviation  Private Limited | "Polaris **Aviaion** Private Limited" (home footer typo) |
 
 Other deliberate deviations:
 

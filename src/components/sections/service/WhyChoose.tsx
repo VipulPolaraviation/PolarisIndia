@@ -24,8 +24,11 @@ export function WhyChoose({
               className="flex flex-col items-center text-center lg:px-5 lg:first:pl-0 lg:last:pr-0"
             >
               <IconBadge name={item.icon} />
-              <h3 className="mt-4 text-[13px] font-semibold">{item.title}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-(--text)">{item.description}</p>
+              {/* prev: <h3 className="mt-4 text-[13px] font-semibold"> — a card heading
+                  must not sit below its own body copy in the scale. */}
+              <h3 className="mt-4 text-base font-semibold">{item.title}</h3>
+              {/* prev: className="mt-2 text-[13px] leading-relaxed text-(--text)" */}
+              <p className="mt-2 text-base leading-relaxed text-(--text)">{item.description}</p>
             </div>
           ))}
         </div>

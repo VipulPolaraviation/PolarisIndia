@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
- * The official Polaris Aviation lockup — arrow mark, starburst and wordmark.
+ * The official  Polaris Aviation  lockup — arrow mark, starburst and wordmark.
  *
  * Extracted from the brand PDF (docs/reference/brand/) and keyed to
  * transparency, so it sits on any background. Two variants: the light one keeps

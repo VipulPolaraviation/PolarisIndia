@@ -33,7 +33,7 @@ export function GetInTouch() {
                 target="_blank"
                 rel="noreferrer"
                 className="block font-normal transition-colors hover:text-(--accent)"
-                aria-label="Open the Polaris India office location in Google Maps"
+                aria-label="Open the  Polaris Aviation office location in Google Maps"
               >
                 <p>{siteConfig.address.line1}</p>
                 <p>{siteConfig.address.line2}</p>
@@ -51,8 +51,10 @@ export function GetInTouch() {
           <Card tone="alt" className="mt-7 flex gap-4 p-4">
             <IconBadge name={assurance.icon} size="sm" />
             <div>
-              <h3 className="text-[13px] font-semibold">{assurance.title}</h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-(--text)">{assurance.body}</p>
+              {/* prev: <h3 className="text-[13px] font-semibold"> */}
+              <h3 className="text-base font-semibold">{assurance.title}</h3>
+              {/* prev: className="mt-1 text-[12px] leading-relaxed text-(--text)" */}
+              <p className="mt-1 text-sm leading-relaxed text-(--text)">{assurance.body}</p>
             </div>
           </Card>
         </Card>

@@ -19,7 +19,7 @@ import type { ContactPayload } from "@/types";
 
 /** Resend's shared sender. Works with no DNS set-up, but only delivers to the
  *  address that owns the Resend account — fine for testing, not for launch. */
-const DEFAULT_FROM = "Polaris India <onboarding@resend.dev>";
+const DEFAULT_FROM = " Polaris Aviation <onboarding@resend.dev>";
 
 /** Small dark-ink lockup, inlined so the header shows the real logo. */
 const LOGO_PATH = path.join(process.cwd(), "public", "logo", "polaris_lockup_email.png");

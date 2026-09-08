@@ -24,7 +24,7 @@ and *Preview*.
 |---|---|---|
 | `RESEND_API_KEY` | `re_…` | From resend.com/api-keys. Required, or the form returns 503. Mark it as a **secret**. |
 | `CONTACT_TO_EMAIL` | `contact@polarisaviation.in` | Where enquiries land. |
-| `CONTACT_FROM_EMAIL` | *(leave unset for now)* | Unset falls back to Resend's shared sender, which only delivers to the address that owns the Resend account. Set it to `Polaris India <website@polarisaviation.in>` once the domain is verified at resend.com/domains. |
+| `CONTACT_FROM_EMAIL` | *(leave unset for now)* | Unset falls back to Resend's shared sender, which only delivers to the address that owns the Resend account. Set it to ` Polaris Aviation <website@polarisaviation.in>` once the domain is verified at resend.com/domains. |
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | your Maps embed key | Optional; the office map falls back to a keyless embed without it. **Restrict the key by HTTP referrer** in Google Cloud — anything `NEXT_PUBLIC_*` is visible in the browser bundle. |
 | `NEXT_PUBLIC_SITE_URL` | `https://polarisaviation.in` | Only needed if the canonical host differs from `siteConfig.url`. See the note below. |
 

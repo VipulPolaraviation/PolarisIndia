@@ -57,7 +57,8 @@ export function FeatureCard({
       <div className={cn(row ? "min-w-0" : "flex flex-1 flex-col gap-4", !row && align === "center" && "items-center")}>
         <h3
           className={cn(
-            "text-sm font-semibold",
+            // prev: "text-sm font-semibold" — card heading was smaller than its own body copy.
+            "text-base font-semibold",
             uppercaseTitle && "tracking-[0.03em] uppercase",
           )}
         >
@@ -66,7 +67,8 @@ export function FeatureCard({
         {expandable && feature.paragraphs && feature.paragraphs.length > 1 ? (
           <ExpandableCopy paragraphs={[...feature.paragraphs]} className={row ? "mt-2" : undefined} />
         ) : (
-          <p className={cn("text-[13px] leading-relaxed text-(--text)", row && "mt-2")}>
+          /* prev: cn("text-[13px] leading-relaxed text-(--text)", row && "mt-2") */
+          <p className={cn("text-base leading-relaxed text-(--text)", row && "mt-2")}>
             {feature.description}
           </p>
         )}

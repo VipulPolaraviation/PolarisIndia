@@ -1,4 +1,4 @@
-# Polaris India
+#  Polaris Aviation 
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4.
 
@@ -128,7 +128,7 @@ Both forms (`ContactForm`, and `NewsletterForm` on Freighter Operations) POST to
 |---|---|
 | `RESEND_API_KEY` | Required. From https://resend.com/api-keys. Without it the route answers `503` and the form says delivery is not configured — it never claims a false success. |
 | `CONTACT_TO_EMAIL` | Where enquiries land. Falls back to `siteConfig.email`. |
-| `CONTACT_FROM_EMAIL` | Blank uses Resend's shared `onboarding@resend.dev`, which **only delivers to the address that owns the Resend account** — fine for testing. For production, verify `polarisaviation.in` at https://resend.com/domains and set e.g. `Polaris India <website@polarisaviation.in>`. |
+| `CONTACT_FROM_EMAIL` | Blank uses Resend's shared `onboarding@resend.dev`, which **only delivers to the address that owns the Resend account** — fine for testing. For production, verify `polarisaviation.in` at https://resend.com/domains and set e.g. ` Polaris Aviation <website@polarisaviation.in>`. |
 
 Restart `next dev` after editing `.env.local`.
 
@@ -198,7 +198,7 @@ office card.
 
 ## Brand
 
-The logo is the official Polaris Aviation lockup, extracted from the client's
+The logo is the official  Polaris Aviation  lockup, extracted from the client's
 brand PDF — see [docs/reference/README.md](docs/reference/README.md). Render it
 only through [Logo](src/components/layout/Logo/Logo.tsx): `variant="inline"`
 (navbar, sized by height) or `variant="stacked"` (footer, adds the tagline).
@@ -208,7 +208,7 @@ App icons come from the same artwork via Next's file conventions —
 `src/app/icon.png`, `apple-icon.png`, `favicon.ico`. Replacing them means
 replacing those three files.
 
-Note: the wordmark reads **POLARIS AVIATION** while `siteConfig.name` is still
+Note: the wordmark reads ** Polaris Aviation ** while `siteConfig.name` is still
 "Polaris India" (page titles, metadata). That is deliberate — see the open
 question in the milestone notes.
 

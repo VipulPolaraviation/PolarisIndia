@@ -2,11 +2,11 @@
  * Contact details verified against the live site (polarisindia.org, fetched
  * 2026-08-26), which settles the disagreements between the mockups:
  * "Call us +91- 9811775737", sameer.sahni@polarisaviation.in, D-29 Nizamuddin
- * East, and "Polaris Aviation Private Limited".
+ * East, and " Polaris Aviation  Private Limited".
  */
 export const siteConfig = {
   name: "Polaris India",
-  legalName: "Polaris Aviation Private Limited",
+  legalName: " Polaris Aviation  Private Limited",
   tagline: "Forward, Always.",
   headline: "If it flies, we can help you!",
   description:
@@ -25,9 +25,15 @@ export const siteConfig = {
     line2: "Arab Ki Sarai, Nizamuddin East,",
     line3: "New Delhi-110013",
   },
-  copyrightYear: 2024,
+  // prev: copyrightYear: 2024 — the footer was showing a two-year-old notice.
+  // Still a hardcoded value: make it `new Date().getFullYear()` when you are
+  // ready for a code change rather than a copy change.
+  copyrightYear: 2026,
+  // prev: "All rights reserved. No part of these pages, either text or image may be used for any purpose."
+  // The footer already prints "All rights reserved." on the line above, so the
+  // phrase appeared twice in a row. Also added the missing comma after "image".
   legalLine:
-    "All rights reserved. No part of these pages, either text or image may be used for any purpose.",
+    "No part of these pages, either text or image, may be used for any purpose without written permission.",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

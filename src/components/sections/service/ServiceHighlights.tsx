@@ -21,8 +21,10 @@ export function ServiceHighlights({
           {highlights.map((highlight) => (
             <div key={highlight.title} className="md:px-7 md:first:pl-0 md:last:pr-0">
               <IconBadge name={highlight.icon} tone="solid" />
-              <h3 className="mt-4 text-sm font-semibold">{highlight.title}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-(--text)">
+              {/* prev: <h3 className="mt-4 text-sm font-semibold"> */}
+              <h3 className="mt-4 text-base font-semibold">{highlight.title}</h3>
+              {/* prev: className="mt-2 text-[13px] leading-relaxed text-(--text)" */}
+              <p className="mt-2 text-base leading-relaxed text-(--text)">
                 {highlight.description}
               </p>
             </div>

@@ -19,7 +19,7 @@ export function FreighterContact() {
           <ul className="mt-7 space-y-5">
             <li className="flex items-start gap-3">
               <IconBadge name="location" tone="solid" size="sm" />
-              <div className="text-[13px] text-(--heading)">
+              <div /* prev: text-[13px] */ className="text-sm text-(--heading)">
                 {contact.address.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -27,7 +27,7 @@ export function FreighterContact() {
             </li>
             <li className="flex items-start gap-3">
               <IconBadge name="clock" tone="solid" size="sm" />
-              <div className="text-[13px] text-(--heading)">
+              <div /* prev: text-[13px] */ className="text-sm text-(--heading)">
                 {contact.hours.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -37,7 +37,7 @@ export function FreighterContact() {
               <IconBadge name="mail" tone="solid" size="sm" />
               <a
                 href={`mailto:${contact.email}`}
-                className="text-[13px] text-(--heading) hover:text-(--accent)"
+                /* prev: text-[13px] */ className="text-sm text-(--heading) hover:text-(--accent)"
               >
                 {contact.email}
               </a>

@@ -125,7 +125,8 @@ export function NewsletterForm({
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <label className="flex items-center gap-2.5 text-[13px] text-(--text)">
+        {/* prev: className="flex items-center gap-2.5 text-[13px] text-(--text)" */}
+        <label className="flex items-center gap-2.5 text-sm text-(--text)">
           <input
             type="checkbox"
             checked={accepted}
@@ -141,12 +142,12 @@ export function NewsletterForm({
       </div>
 
       {status === "sent" ? (
-        <p role="status" className="text-xs text-(--accent)">
+        /* prev: text-xs */ <p role="status" className="text-sm text-(--accent)">
           Thanks — your message has been sent.
         </p>
       ) : null}
       {status === "error" ? (
-        <p role="alert" className="text-xs text-red-500">
+        /* prev: text-xs; colour unchanged */ <p role="alert" className="text-sm text-red-500">
           {failure}
         </p>
       ) : null}

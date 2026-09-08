@@ -1,5 +1,6 @@
 import { Button, HeroCarousel, Icon } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+// prev: import { BackToHome } from "@/components/layout/BackToHome";  — removed with the button.
 import { heroImageSets } from "@/config/hero-images";
 import { cplAtplContent } from "@/content/services";
 
@@ -26,6 +27,8 @@ export function CplHero() {
 
       <div className="relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-16 lg:py-24 2xl:max-w-7xl 2xl:px-10 2xl:py-28">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[420px]">
+          {/* prev: <BackToHome /> — the "Back to Home" button, removed on request. */}
+
           <h1 id="cpl-title" className="text-[clamp(2.75rem,9vw,4.5rem)] leading-[1.02] font-extrabold">
             {heading.map((line) => (
               <span key={line} className="block">
@@ -36,7 +39,8 @@ export function CplHero() {
 
           <p className="mt-6 text-2xl font-bold text-(--accent) sm:text-[28px]">{subheading}</p>
 
-          <p className="mt-4 text-sm text-(--text)">
+          {/* prev: className="mt-4 text-sm text-(--text)" */}
+          <p className="mt-4 text-base text-(--text)">
             {intro.before}
             <a href={intro.linkHref} className="font-medium text-(--accent) hover:underline">
               {intro.linkLabel}

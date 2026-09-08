@@ -22,13 +22,15 @@ export function ServiceProgrammes({ programmes }: { programmes: ServiceProgramme
 
             <div className="px-2 pt-5 pb-2">
               <h2 className="text-base font-semibold text-(--accent)">{programme.title}</h2>
-              <p className="mt-3 text-[13px] leading-relaxed text-(--text)">
+              {/* prev: className="mt-3 text-[13px] leading-relaxed text-(--text)" */}
+              <p className="mt-3 text-base leading-relaxed text-(--text)">
                 {programme.description}
               </p>
 
               <ul className="mt-5 space-y-2.5">
                 {programme.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-[13px] font-medium">
+                  /* prev: className="flex items-center gap-2.5 text-[13px] font-medium" */
+                  <li key={item} className="flex items-center gap-2.5 text-sm font-medium">
                     <Icon name="check" size={16} className="text-(--accent)" />
                     {item}
                   </li>

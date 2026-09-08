@@ -16,7 +16,8 @@ export function CplBanner() {
             <span className="block">{banner.title[0]}</span>
             <span className="block text-(--accent)">{banner.title[1]}</span>
           </h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-(--text)">{banner.body}</p>
+          {/* prev: className="mt-5 max-w-md text-sm leading-relaxed text-(--text)" */}
+          <p className="mt-5 max-w-md text-base leading-relaxed text-(--text)">{banner.body}</p>
         </div>
 
         <div className="relative h-64 lg:h-auto">

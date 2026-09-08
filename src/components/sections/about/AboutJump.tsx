@@ -16,7 +16,8 @@ export function AboutJump() {
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-flex items-center rounded-full border border-(--border) bg-(--card) px-3.5 py-2 text-[13px] font-medium text-(--heading) transition-colors hover:border-(--accent)/40 hover:bg-(--nav-hover-bg) hover:text-(--accent)"
+              /* prev: "... px-3.5 py-2 text-[13px] font-medium ..." */
+              className="inline-flex items-center rounded-full border border-(--border) bg-(--card) px-3.5 py-2 text-sm font-medium text-(--heading) transition-colors hover:border-(--accent)/40 hover:bg-(--nav-hover-bg) hover:text-(--accent)"
             >
               {link.label}
             </a>

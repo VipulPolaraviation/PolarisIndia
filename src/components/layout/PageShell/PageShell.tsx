@@ -8,6 +8,8 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-(--page)">
       <Navbar />
+      {/* prev: <BackToHome /> was mounted here, above {children}. It now lives
+          inside each hero instead — see BackToHome. */}
       <main className="flex-1">{children}</main>
       <FooterAuto />
       <Chatbot />

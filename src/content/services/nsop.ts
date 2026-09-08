@@ -1,7 +1,7 @@
 import type { ServiceDetail } from "@/types";
 
 const nsopComplianceBody =
-  "Non Scheduled Operators (NSOPs) play a vital role in connecting people and businesses with flexible, on-demand air services. To operate successfully, NSOPs must maintain strong DGCA compliance across operational approvals, documentation, aircraft and crew standards, safety management, and continuing airworthiness. At Polaris India, we help NSOPs build and sustain compliant, efficient and safe operations—so you can focus on delivering exceptional service.";
+  "Non Scheduled Operators (NSOPs) play a vital role in connecting people and businesses with flexible, on-demand air services. To operate successfully, NSOPs must maintain strong DGCA compliance across operational approvals, documentation, aircraft and crew standards, safety management, and continuing airworthiness. At  Polaris Aviation , we help NSOPs build and sustain compliant, efficient and safe operations—so you can focus on delivering exceptional service.";
 
 /** Copy transcribed from docs/reference/page_screenshots/nsop.png. */
 export const nsop: ServiceDetail = {
@@ -42,8 +42,12 @@ export const nsop: ServiceDetail = {
     blocks: [
       {
         heading: "Expert Guidance. Confident Operations.",
+        // prev: "As a consultancy specializing in DGCA regulatory compliance,  Polaris Aviation can help you navigate through the intracasies of information and regulations available on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set forth by the DGCA. If you have any specific questions or need further information about DGCA regulations, feel free to ask!"
+        // Fixed: "intracasies" → "intricacies"; "specializing" → "specialising" (the
+        // site is otherwise UK English); dropped the closing "feel free to ask!",
+        // which is chat-reply phrasing rather than page copy.
         paragraphs: [
-          "As a consultancy specializing in DGCA regulatory compliance, Polaris India can help you navigate through the intracasies of information and regulations available on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set forth by the DGCA. If you have any specific questions or need further information about DGCA regulations, feel free to ask!",
+          "As a consultancy specialising in DGCA regulatory compliance,  Polaris Aviation can help you navigate the intricacies of the information and regulations published on the DGCA website. We provide expert guidance on interpreting regulations, preparing documentation, and ensuring that your operations align with the latest requirements and best practices set out by the DGCA.",
         ],
       },
       {

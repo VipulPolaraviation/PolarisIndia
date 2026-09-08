@@ -11,14 +11,16 @@ export function CplWebsiteBand() {
         <DotGrid corner="top-left" size="size-24" />
         <IconBadge name="globe" size="lg" className="size-20 shrink-0" />
         <div>
-          <p className="text-sm text-(--text)">{websiteBand.before}</p>
+          {/* prev: className="text-sm text-(--text)" */}
+          <p className="text-base text-(--text)">{websiteBand.before}</p>
           <a
             href={websiteBand.linkHref}
             className="text-xl font-bold text-(--accent) hover:underline sm:text-2xl"
           >
             {websiteBand.linkLabel}
           </a>
-          <p className="text-sm text-(--text)">{websiteBand.after}</p>
+          {/* prev: className="text-sm text-(--text)" */}
+          <p className="text-base text-(--text)">{websiteBand.after}</p>
         </div>
       </Card>
     </Container>

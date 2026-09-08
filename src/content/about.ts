@@ -8,7 +8,7 @@ export const aboutContent = {
     imageAlt: "Airliner lined up on the runway with the control tower behind",
   },
   intro: [
-    "At Polaris India, our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations.",
+    "At  Polaris Aviation , our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations.",
     "We are dedicated to helping you maintain the highest standards of safety and compliance, fostering growth and innovation in your aviation endeavours.",
   ],
   features: [
@@ -52,9 +52,9 @@ export const aboutContent = {
   subsidiary: {
     icon: "building",
     lines: [
-      "Polaris India is a subsidiary of Polaris Aviation Pvt Ltd.",
-      "While Polaris Aviation deals with all things aviation,",
-      "Polaris India is the hospitality, retail and travel arm.",
+      " Polaris Aviation is a subsidiary of  Polaris Aviation  Pvt Ltd.",
+      "While  Polaris Aviation  deals with all things aviation,",
+      " Polaris Aviation is the hospitality, retail and travel arm.",
     ],
   },
   office: {

@@ -13,7 +13,8 @@ export function CTABand({ closing }: { closing: ServiceClosing }) {
         <div className="flex-1">
           <h2 className="text-lg font-bold">{closing.title.join(" ")}</h2>
           {closing.body ? (
-            <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-(--text)">
+            /* prev: className="mt-2 max-w-xl text-[13px] leading-relaxed text-(--text)" */
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-(--text)">
               {closing.body}
             </p>
           ) : null}

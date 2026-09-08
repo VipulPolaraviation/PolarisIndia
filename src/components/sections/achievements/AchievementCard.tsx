@@ -6,7 +6,7 @@ import type { Achievement } from "@/types";
  * One project tile: category, title, summary, metrics, tags and an optional link.
  *
  * `linkHref` overrides the entry's own link, which the home page preview uses to
- * send every card through to the full IT Solution page.
+ * send every card through to the full IT SOLUTIONS page.
  */
 export function AchievementCard({
   item,
@@ -20,26 +20,31 @@ export function AchievementCard({
   /** Trims long summaries so a preview row keeps even card heights. */
   clamp?: boolean;
 }) {
+  // Typography pass: every `text-[11px]` in this file became `text-xs`. 11px is
+  // below the 12px floor the rest of the site uses for labels.
   const href = linkHref ?? item.href;
   return (
     <Card interactive className="flex h-full flex-col gap-4 p-6">
       <div className="flex items-start justify-between gap-4">
         <IconBadge name={item.icon ?? "badge-check"} />
         {item.year ? (
-          <span className="rounded-full border border-(--border) px-2.5 py-1 text-[11px] font-medium text-(--text-muted)">
+          <span className="rounded-full border border-(--border) px-2.5 py-1 text-xs font-medium text-(--text-muted)">
             {item.year}
           </span>
         ) : null}
       </div>
 
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-(--accent) uppercase">
+        <p className="text-xs font-semibold tracking-[0.12em] text-(--accent) uppercase">
           {item.category}
         </p>
-        <h3 className="mt-1.5 text-base leading-snug font-semibold">{item.title}</h3>
+        {/* prev: className="mt-1.5 text-base leading-snug font-semibold" — the card
+            body is now text-base too, so the title moves up one step. */}
+        <h3 className="mt-1.5 text-lg leading-snug font-semibold">{item.title}</h3>
       </div>
 
-      <p className={cn("text-[13px] leading-relaxed text-(--text)", clamp && "line-clamp-4")}>
+      {/* prev: cn("text-[13px] leading-relaxed text-(--text)", clamp && "line-clamp-4") */}
+      <p className={cn("text-base leading-relaxed text-(--text)", clamp && "line-clamp-4")}>
         {item.summary}
       </p>
 
@@ -47,32 +52,39 @@ export function AchievementCard({
         <dl className="grid grid-cols-2 gap-3 border-t border-(--border) pt-4">
           {item.metrics.map((metric) => (
             <div key={metric.label}>
-              <dt className="text-[11px] text-(--text-muted)">{metric.label}</dt>
+              <dt className="text-xs text-(--text-muted)">{metric.label}</dt>
               <dd className="text-sm font-semibold text-(--heading)">{metric.value}</dd>
             </div>
           ))}
         </dl>
       ) : null}
 
+      {/* PREVIOUS — the tag pills ("Crew Rostering", "DGCA FDTL", …), removed on
+          request. `item.tags` is still populated in the content file, so putting
+          this block back restores them.
+
       {item.tags.length > 0 ? (
         <ul className="mt-auto flex flex-wrap gap-1.5">
           {item.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-md bg-(--tint) px-2 py-1 text-[11px] font-medium text-(--accent)"
+              className="rounded-md bg-(--tint) px-2 py-1 text-xs font-medium text-(--accent)"
             >
               {tag}
             </li>
           ))}
         </ul>
       ) : null}
+      */}
 
       {href ? (
         <Button
           href={href}
           variant="ghost"
           size="sm"
-          className="-ml-3 self-start"
+          /* prev: "-ml-3 self-start" — the removed tag list carried the `mt-auto`
+             that pinned this row to the bottom, so it moves here. */
+          className="-ml-3 mt-auto self-start"
           iconRight={<Icon name="arrow-up-right" size={14} />}
         >
           {linkLabel}
