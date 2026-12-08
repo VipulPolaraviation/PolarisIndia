@@ -1,0 +1,62 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StackAndCdn",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:*",
+        "cloudfront:*",
+        "apigateway:*",
+        "acm:*",
+        "route53:*",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Buckets",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::polaris-aviation-site-*",
+        "arn:aws:s3:::polaris-aviation-site-*/*",
+        "arn:aws:s3:::cf-templates-*",
+        "arn:aws:s3:::cf-templates-*/*"
+      ]
+    },
+    {
+      "Sid": "ContactFn",
+      "Effect": "Allow",
+      "Action": "lambda:*",
+      "Resource": "arn:aws:lambda:*:*:function:polaris-aviation-*"
+    },
+    {
+      "Sid": "FnRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:PassRole",
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies",
+        "iam:TagRole"
+      ],
+      "Resource": "arn:aws:iam::*:role/polaris-aviation-*"
+    },
+    {
+      "Sid": "OwnKeys",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateAccessKey",
+        "iam:ListAccessKeys",
+        "iam:DeleteAccessKey",
+        "iam:GetUser"
+      ],
+      "Resource": "arn:aws:iam::*:user/${aws:username}"
+    }
+  ]
+}

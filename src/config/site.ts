@@ -5,7 +5,11 @@
  * East, and " Polaris Aviation  Private Limited".
  */
 export const siteConfig = {
-  name: "Polaris India",
+  // The trading name, matching legalName below — "Polaris Aviation", not
+  // "Polaris India". This is the single source for the browser title, the
+  // "%s | ..." title template, og:site_name, the logo's aria-label and the
+  // enquiry email subject, so it must not drift from the registered company.
+  name: "Polaris Aviation",
   legalName: " Polaris Aviation  Private Limited",
   tagline: "Forward, Always.",
   headline: "If it flies, we can help you!",
@@ -34,6 +38,27 @@ export const siteConfig = {
   // phrase appeared twice in a row. Also added the missing comma after "image".
   legalLine:
     "No part of these pages, either text or image, may be used for any purpose without written permission.",
+
+  /**
+   * Official profiles, shown as the footer icon row and published as `sameAs`
+   * in the business structured data.
+   *
+   * `sameAs` is the part that matters for search: it is how Google ties this
+   * website to the company's other profiles and tells it apart from the
+   * similarly-named US firm "Polaris Aviation Solutions", which currently owns
+   * the plain "Polaris Aviation" query.
+   *
+   * TO ADD ONE: paste the profile URL below. An empty string renders no icon
+   * and publishes no claim, so a half-finished profile never ships as a dead
+   * link. Nothing else needs changing — the footer row and the structured data
+   * both read this object.
+   */
+  social: {
+    linkedin: "https://www.linkedin.com/company/polaris-aviation-pvt-ltd/",
+    facebook: "",
+    x: "",
+    instagram: "",
+  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;

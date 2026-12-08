@@ -20,6 +20,13 @@
 # production
 /build
 
+# lambda bundle + zip, produced by scripts/build-lambda.mjs
+/dist/
+
+# only exists mid-run while scripts/build-s3.mjs or build-static.mjs has the
+# api/ directory parked; a leftover here means a build was interrupted
+/.api-parked/
+
 # misc
 .DS_Store
 *.pem
@@ -41,3 +48,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /polaris-site.zip
+
+# stale static export from an earlier cPanel build; deploy/ec2/deploy.sh
+# already excludes it. Regenerate with `npm run build:static` if ever needed.
+/polaris-site/

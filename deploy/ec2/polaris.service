@@ -1,0 +1,43 @@
+[Unit]
+Description=Polaris Aviation website (Next.js)
+Documentation=https://polarisaviation.in
+After=network.target
+
+[Service]
+Type=simple
+User=polaris
+Group=polaris
+WorkingDirectory=/var/www/polaris
+
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Secrets (RESEND_API_KEY etc.) live here, not in this unit file, so they stay
+# out of git. Created by deploy.sh from .env.example on first deploy. The `-`
+# prefix keeps a missing file from blocking startup — `next start` also reads
+# .env.production out of WorkingDirectory itself, so this is belt-and-braces.
+EnvironmentFile=-/var/www/polaris/.env.production
+
+# Bind to loopback only — nginx is the sole public entry point, so the Node
+# process must not be reachable on the instance's own network interfaces.
+#
+# `-H` MUST be passed as a flag. Next 16 documents `-p/--port` as
+# "(default: 3000, env: PORT)" but `-H/--hostname` as only "(default: 0.0.0.0)"
+# — there is no HOSTNAME env var equivalent, so setting one is silently ignored
+# and the server binds to every interface.
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1
+Restart=always
+RestartSec=5
+
+# The build output and the Node process never need to write outside these.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polaris
+
+[Install]
+WantedBy=multi-user.target

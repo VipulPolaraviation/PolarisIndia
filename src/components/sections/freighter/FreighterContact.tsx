@@ -1,52 +1,36 @@
-import { NewsletterForm } from "@/components/forms";
-import { Card, Container, IconBadge } from "@/components/ui";
-import { Reveal } from "@/components/motion";
-import { freighterContent } from "@/content/services";
+import { Icon } from "@/components/ui/Icon";
+import { Button, Container } from "@/components/ui";
+import { freighterContent } from "@/content/services/freighter-operations";
 
+/**
+ * Closing contact band: circular icon, copy, and the CTA.
+ *
+ * Wraps below 768px, where the design gives the button its own full-width row
+ * rather than letting it squeeze beside the text.
+ */
 export function FreighterContact() {
   const { contact } = freighterContent;
 
   return (
-    <Container as="section" aria-labelledby="freighter-contact" className="py-8">
-      <Card as={Reveal} className="grid gap-9 p-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:p-9">
-        <div>
-          <h2 id="freighter-contact" className="text-2xl font-bold">
-            {contact.title}
-          </h2>
-          <span className="short-rule mt-3" />
-          <p className="mt-4 text-sm text-(--text)">{contact.subtitle}</p>
+    <Container as="section" aria-label="Contact Polaris Aviation" className="pt-5 pb-9 md:pb-14">
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-(--band) p-6 md:flex-nowrap md:gap-6 md:p-7">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-(--border) bg-(--card) text-(--accent) md:h-16 md:w-16">
+            <Icon name={contact.icon} size={28} />
+          </span>
 
-          <ul className="mt-7 space-y-5">
-            <li className="flex items-start gap-3">
-              <IconBadge name="location" tone="solid" size="sm" />
-              <div /* prev: text-[13px] */ className="text-sm text-(--heading)">
-                {contact.address.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <IconBadge name="clock" tone="solid" size="sm" />
-              <div /* prev: text-[13px] */ className="text-sm text-(--heading)">
-                {contact.hours.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <IconBadge name="mail" tone="solid" size="sm" />
-              <a
-                href={`mailto:${contact.email}`}
-                /* prev: text-[13px] */ className="text-sm text-(--heading) hover:text-(--accent)"
-              >
-                {contact.email}
-              </a>
-            </li>
-          </ul>
+          <div className="flex-1 basis-[calc(100%-4rem)] md:basis-auto">
+            <h2 className="text-lg font-bold">{contact.title}</h2>
+            <p className="mt-2 mb-0 text-base leading-relaxed text-(--text)">{contact.body}</p>
+          </div>
+
+          <Button
+            href={contact.ctaHref}
+            className="w-full justify-between md:w-auto md:min-w-45"
+            iconRight={<Icon name="send" size={16} />}
+          >
+            {contact.ctaLabel}
+          </Button>
         </div>
-
-        <NewsletterForm submitLabel={contact.submitLabel} termsLabel={contact.termsLabel} />
-      </Card>
     </Container>
   );
 }

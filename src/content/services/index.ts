@@ -13,5 +13,5 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 export const getServiceDetail = (slug: string): ServiceDetail | undefined => serviceDetails[slug];
 
 export { scheduledOperators, nsop, atoGto };
-export { cplAtplContent } from "./cpl-atpl";
+// prev: export { cplAtplContent } from "./cpl-atpl";  — file deleted with the route.
 export { freighterContent } from "./freighter-operations";

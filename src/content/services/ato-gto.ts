@@ -6,18 +6,20 @@ export const atoGto: ServiceDetail = {
   title: "ATO / GTO",
   href: "/ato-gto",
   icon: "cube",
-  image: "/images/ato-gto/ato_gto_hero_business_jet.jpg",
-  imageAlt: "Business jet parked with the airstair down",
+  image: "/images/ato-gto/ato_gto_hero_airstair.webp",
+  imageAlt: "Aircraft on stand with the airstair down and ground crew at work",
   excerpt: "Aircraft and Ground Training Organisation programmes.",
   eyebrow: "ATO/GTO",
-  // prev: heading: ["Aircraft Training &", "Ground Training", "Organization"]
-  // The excerpt one line above already said "Organisation"; the page title said
-  // "Organization". DGCA's own term is "Organisation", so both now match.
-  heading: ["Aircraft Training &", "Ground Training", "Organisation"],
-  accentFrom: 2,
+  // prev: ["Aircraft Training &", "Ground Training", "Organization"], then
+  // ["Aircraft Training &", "Ground Training", "Organisation"]. Neither is the
+  // DGCA's term: it approves an "Approved Training Organisation" (ATO), so the
+  // hero now says that. `accentFrom: 1` puts the accent colour on the second
+  // line, matching the two-line headings on the other service pages.
+  heading: ["Approved Training", "Organisations"],
+  accentFrom: 1,
   // prev: "Comprehensive training programmes and operational support for aviation professionals and organizations, ensuring safety, compliance, and excellence in aviation operations."
   intro:
-    "Comprehensive training programmes and operational support for aviation professionals and organisations, ensuring safety, compliance, and excellence in aviation operations.",
+    "Comprehensive training programmes and operational support for aviation professionals and organisations  ensuring safety, compliance, and excellence in aviation operations.",
   /*
    * PREVIOUS — the highlights panel that rendered directly under the ATO/GTO
    * hero (Expert Instructors / Global Standards / Career Advancement), removed
@@ -83,8 +85,8 @@ export const atoGto: ServiceDetail = {
       title: "Aircraft Training Organisation (ATO)",
       description:
         "Professional pilot training programmes designed to build skills, confidence, and career opportunities.",
-      image: "/images/ato-gto/ato_cockpit_training.jpg",
-      imageAlt: "Flight deck at dusk on approach",
+      image: "/images/ato-gto/ato_cockpit_training.webp",
+      imageAlt: "Pilot at the controls of a light aircraft with the instrument panel in view",
       items: [
         // prev: "Pilot Training Programs"
         "Pilot Training Programmes",
@@ -100,8 +102,8 @@ export const atoGto: ServiceDetail = {
       title: "Ground Training Organisation (GTO)",
       description:
         "Comprehensive ground training programmes covering essential aviation knowledge and regulations.",
-      image: "/images/ato-gto/gto_ground_training_room.jpg",
-      imageAlt: "Ground training classroom with simulator stations",
+      image: "/images/ato-gto/gto_ground_training_room.webp",
+      imageAlt: "Ground training classroom with trainees facing a presentation screen",
       items: [
         "Aviation Regulations",
         "Navigation & Meteorology",

@@ -1,46 +1,34 @@
 import type { Metadata } from "next";
-// prev: import { BackToHome } from "@/components/layout/BackToHome";  — removed with the button.
-import { Container } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
+import {
+  FreighterAbout,
+  FreighterContact,
+  FreighterHero,
+  FreighterServices,
+} from "@/components/sections/freighter";
 
 /**
- * Placeholder page.
+ * Freighter Operations.
  *
- * The hero and contact block were removed on request — this route shows nothing
- * but "Coming Soon" until the real freighter copy is ready.
- *
- * PREVIOUS PAGE BODY:
- *
- * import { FreighterHero } from "@/components/sections/freighter";
- * import { ContactBlock } from "@/components/sections/home";
- *
- * export default function FreighterOperationsPage() {
- *   return (
- *     <>
- *       <FreighterHero />
- *       <ContactBlock />
- *     </>
- *   );
- * }
+ * Replaces the "Coming Soon" placeholder with the prepared page. `robots` no
+ * longer carries `index: false` — that was there only while the route was a
+ * stub, and the supplied package likewise ships a noindex tag to be removed on
+ * approval.
  */
-
-export const metadata: Metadata = {
-  title: "Freighter Operations",
-  description: "Cargo and freighter operations support — coming soon.",
-  // Nothing to index while the page is a placeholder.
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/freighter-operations",
+  title: "Freighter & Air Cargo Compliance",
+  description:
+    "DGCA regulatory consultancy for air cargo operators — initial NOC, air operator certification, freighter configuration and dangerous goods compliance.",
+});
 
 export default function FreighterOperationsPage() {
   return (
-    <Container
-      as="section"
-      aria-labelledby="freighter-title"
-      className="flex min-h-[50vh] flex-col items-center justify-center py-20 text-center"
-    >
-      {/* prev: <BackToHome className="mb-8" /> — removed on request. */}
-      <h1 id="freighter-title" className="text-[clamp(2rem,6vw,3rem)] font-bold">
-        Coming Soon
-      </h1>
-    </Container>
+    <>
+      <FreighterHero />
+      <FreighterAbout />
+      <FreighterServices />
+      <FreighterContact />
+    </>
   );
 }

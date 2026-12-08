@@ -10,8 +10,8 @@ export const contactContent = {
   intro:
     "We're here to help you navigate DGCA regulatory compliance with expert guidance and dedicated support.",
   hero: {
-    image: "/images/contact/contact_hero_aircraft.jpg",
-    imageAlt: "Airliner on the runway at golden hour",
+    image: "/images/contact/contact_hero_aircraft.webp",
+    imageAlt: "SpiceJet Boeing 737 taxiing on the runway",
   },
   getInTouchTitle: "Get in touch",
   formTitle: "Leave us a message!",

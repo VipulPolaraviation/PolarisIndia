@@ -7,7 +7,7 @@ export const services: ServiceSummary[] = [
     title: "Scheduled Operators",
     href: "/scheduled-operators",
     icon: "calendar",
-    image: "/images/thumbs/scheduled_operator_thumb.jpg",
+    image: "/images/thumbs/scheduled_operator_thumb.webp",
     excerpt: "DGCA compliance for scheduled air transport operations.",
   },
   {
@@ -15,7 +15,7 @@ export const services: ServiceSummary[] = [
     title: "Non Scheduled Operators",
     href: "/nsop",
     icon: "users",
-    image: "/images/thumbs/nsop_thumb.jpg",
+    image: "/images/thumbs/nsop_thumb.webp",
     excerpt: "Regulatory guidance and operational support for NSOP holders.",
   },
   {
@@ -23,7 +23,7 @@ export const services: ServiceSummary[] = [
     title: "Freighter Operations",
     href: "/freighter-operations",
     icon: "box",
-    image: "/images/thumbs/freighter_thumb.jpg",
+    image: "/images/thumbs/freighter_thumb.webp",
     excerpt: "Cargo and freighter operations support end to end.",
   },
   {
@@ -31,17 +31,12 @@ export const services: ServiceSummary[] = [
     title: "ATO / GTO",
     href: "/ato-gto",
     icon: "cube",
-    image: "/images/thumbs/ato_gto_thumb.jpg",
+    image: "/images/thumbs/ato_gto_thumb.webp",
     excerpt: "Aircraft and Ground Training Organisation programmes.",
   },
-  {
-    slug: "cpl-atpl",
-    title: "CPL / ATPL",
-    href: "/cpl-atpl",
-    icon: "badge",
-    image: "/images/thumbs/cpl_atpl_thumb.jpg",
-    excerpt: "Licence pathways for commercial and airline transport pilots.",
-  },
+  // prev: the CPL / ATPL card — "Licence pathways for commercial and airline
+  // transport pilots.", thumb /images/thumbs/cpl_atpl_thumb.jpg. Removed with
+  // the route; the thumbnail image was deleted too.
 ];
 
 export const getService = (slug: string): ServiceSummary | undefined =>

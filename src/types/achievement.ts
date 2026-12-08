@@ -14,6 +14,20 @@ export interface Achievement {
   tags: string[];
   /** Outward link — repository, case study or press item. */
   href?: string;
+  /**
+   * One line under the title, in the accent colour.
+   *
+   * Setting this AND `href` switches the card to the linked variant: the whole
+   * surface becomes clickable through a stretched link on the title, with an ↗
+   * badge and an "Explore" footer. Gating on both is deliberate — an entry that
+   * only has `href` keeps the plain "View details" button, so adding a link to
+   * one of the other projects does not silently restyle its card.
+   */
+  tagline?: string;
+  /** Short labels under the summary on the linked variant, e.g. the libraries. */
+  chips?: string[];
+  /** Footer label on the linked variant. Defaults to "Explore". */
+  exploreLabel?: string;
   /** Optional headline numbers for the card. */
   metrics?: { label: string; value: string }[];
   icon?: IconName;

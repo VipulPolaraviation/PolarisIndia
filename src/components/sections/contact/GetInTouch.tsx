@@ -15,7 +15,11 @@ export function GetInTouch() {
   return (
     <Container as="section" id="contact" aria-labelledby="get-in-touch" className="scroll-mt-28 py-10">
       <Stagger className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" step={130}>
-        <Card className="p-5 sm:p-7">
+        {/* h-full on both cards: Stagger wraps each child in a full-height
+            Reveal, so the two wrappers already match, but a Card sizes to its
+            own content inside one. That left the form card 61px short of the
+            details card, so the two panels ended at different heights. */}
+        <Card className="h-full p-5 sm:p-7">
           <h2 id="get-in-touch" className="text-lg font-bold tracking-tight uppercase">
             {getInTouchTitle}
           </h2>
@@ -59,7 +63,7 @@ export function GetInTouch() {
           </Card>
         </Card>
 
-        <Card className="p-5 sm:p-7">
+        <Card className="h-full p-5 sm:p-7">
           <h2 className="text-xl font-bold tracking-tight uppercase">{formTitle}</h2>
           <span className="short-rule mt-3" />
           <ContactForm className="mt-6" messageRows={7} />

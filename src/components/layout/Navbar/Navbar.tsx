@@ -15,7 +15,7 @@ import { NavRow } from "./NavRow";
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-(--border) bg-(--page)/90 backdrop-blur-md">
-      <div className="mx-auto flex h-18 w-full min-w-0 items-center gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 xl:px-10 2xl:max-w-[1800px]">
+      <div className="mx-auto flex h-18 w-full min-w-0 items-center gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 xl:px-10 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px]">
         <Logo variant="inline" height={48} />
 
         <NavRow className="hidden min-w-0 flex-1 lg:flex" />

@@ -11,7 +11,7 @@ import type { Feature, Stat } from "@/types";
  */
 export const homeContent = {
   heroIntro:
-    "The expertise of our aviation professionals enables us to deliver top-notch services to clients. Navigating the complex world of aviation regulations can be challenging. At  Polaris Aviation , we are committed to guiding you through the intricacies of DGCA regulatory compliance with expert consultancy services tailored to your needs.",
+    "The expertise of our aviation professionals enables us to deliver top-notch services to clients. Navigating the complex world of aviation regulations can be challenging. At Polaris Aviation we are committed to guiding you through the intricacies of DGCA regulatory compliance with expert consultancy services tailored to your needs.",
   mission:
     "At  Polaris Aviation , our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations. We are dedicated to helping you maintain the highest standards of safety and compliance, fostering growth and innovation in your aviation endeavours.",
   // prev: "Dedicated aviation professionals with extensive experience in DGCA regulatory compliance, along with 40+ operations and training management. Our experts are committed to delivering personalized solutions to meet the unique needs of each client. With a focus on precision and dedication, we ensure your operations remain safe, efficient, and fully compliant."

@@ -4,7 +4,7 @@ export const ROUTES = {
   nsop: "/nsop",
   freighterOperations: "/freighter-operations",
   atoGto: "/ato-gto",
-  cplAtpl: "/cpl-atpl",
+  // prev: cplAtpl: "/cpl-atpl",  — route removed.
   achievements: "/it-solution",
   about: "/about-us",
   contact: "/contact-us",

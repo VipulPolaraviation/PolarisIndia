@@ -10,3 +10,4 @@ export { Input } from "./Input";
 export { SectionHeading } from "./SectionHeading";
 export { Textarea } from "./Textarea";
 export { HeroCarousel } from "./HeroCarousel";
+export { DraggableCard } from "./DraggableCard";

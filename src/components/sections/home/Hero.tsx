@@ -26,7 +26,7 @@ export function Hero() {
         />
       </Reveal>
 
-      <div className="relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-14 lg:py-20 2xl:max-w-7xl 2xl:px-10 2xl:py-24">
+      <div className="relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-14 lg:py-20 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10 2xl:py-24">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[430px]">
           <h1
             id="hero-title"

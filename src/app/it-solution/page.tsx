@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 // prev: import { AchievementsBoard, ApproachSteps, FeaturedAchievement } from "...";
 // ApproachSteps ("How we deliver") removed on request.
 import {
@@ -10,10 +11,12 @@ import { CTABand, PageHero } from "@/components/sections/shared";
 import { achievementsContent, publishedAchievements } from "@/content/achievements";
 import { heroImageSets } from "@/config/hero-images";
 
-export const metadata: Metadata = {
-  title: "IT SOLUTIONS",
-  description: achievementsContent.intro,
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/it-solution",
+  title: "Aviation Compliance Software",
+  description:
+    "Aviation compliance software built by Polaris Aviation — crew rostering, ATC resource management, radiotelephony training and regulatory research tools.",
+});
 
 export default function OurAchievementsPage() {
   const featured = publishedAchievements.filter((item) => item.featured);

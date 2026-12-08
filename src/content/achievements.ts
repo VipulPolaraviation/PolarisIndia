@@ -23,8 +23,10 @@ export const achievementsContent = {
   intro:
     "A record of the work we have delivered — regulatory approvals secured, operations brought into compliance, and the systems we have built to keep them there.",
   hero: {
-    image: "/images/about/about_hero_aircraft.jpg",
-    imageAlt: "Airliner lined up on the runway with the control tower behind",
+    // prev: /images/about/about_hero_aircraft.jpg — shared with the About Us
+    // hero. Kept in step with heroImageSets.achievements[0].
+    image: "/images/it-solutions/it_solution_hero_flightdeck.webp",
+    imageAlt: "Modern glass flight deck with primary flight and navigation displays",
   },
   stats: [
     { value: "80+", label: "years of collective aviation experience", icon: "clock" },
@@ -171,13 +173,23 @@ export const achievementsContent = {
        * disclaimer belongs on the page too, not just in the repo.
        */
       slug: "dgca-docs",
-      title: "Polaris Co-Pilot RAG Application",
+      /*
+       * Nov 2026: renamed from "Polaris Co-Pilot RAG Application" and widened
+       * from DGCA-only to all five libraries, when the product page at
+       * /it-solution/polaris-co-pilot was added. `href` + `tagline` together
+       * switch AchievementCard to its linked variant, so the whole card opens
+       * that page. `slug` still maps to Polaris-Aviation/dgca-docs.
+       */
+      title: "Polaris Co-Pilot",
+      tagline: "The only Co-Pilot you’ll ever need.",
       summary:
-        "A research assistant over Indian civil aviation regulation. It collects the DGCA portal's publications — Civil Aviation Requirements, Aeronautical Information Circulars, circulars, manuals and procedures, and the Aircraft Rules 1937 — keeps every superseded version, and answers questions against that corpus with citations down to the document and page, so an answer can be checked against the source PDF it came from. Saved conversations, filters and document history sit in a browser workspace, with an optional WhatsApp channel for the same cited answers. It is a Polaris project, not an official DGCA service.",
+        "A research assistant for aviation regulation. Ask in plain language and get answers from DGCA, ICAO, FAA, EASA and AAI publications, with every point cited to its document and page so it can be checked against the source. Aircraft AD and type-certificate lookups, saved conversations and an optional WhatsApp channel are built in. It is a Polaris project, not an official service of any authority.",
       category: "Regulatory Research",
       tags: ["CAR / AIC Corpus", "Versioned Archive", "Cited Answers", "WhatsApp Channel"],
+      chips: ["DGCA", "ICAO", "FAA", "EASA", "AAI"],
       icon: "book-check",
-      // href: "https://github.com/Polaris-Aviation/dgca-docs",  // private: 404 for visitors
+      href: "/it-solution/polaris-co-pilot",
+      exploreLabel: "Explore Co-Pilot",
     },
     {
       /*

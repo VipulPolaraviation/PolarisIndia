@@ -1,0 +1,419 @@
+AWSTemplateFormatVersion: "2010-09-09"
+
+Description: >
+  Polaris Aviation website — static hosting on S3 behind CloudFront, with the
+  contact form on a Lambda Function URL. Designed to sit inside the AWS
+  perpetual free tiers: CloudFront 1 TB egress + 10M requests/month, CloudFront
+  Functions 2M invocations/month, Lambda 1M requests/month. The only charge at
+  this site's volume is S3 storage for ~6 MB, which is a fraction of a cent.
+
+  Deliberately NOT used, because each would introduce a real monthly cost:
+    - API Gateway ($1.00/M requests, no perpetual free tier) — a Lambda
+      Function URL fronted by CloudFront does the same job for free.
+    - Lambda@Edge (billed from request #1) — a CloudFront Function handles the
+      clean-URL rewriting inside the free 2M/month.
+    - Route 53 ($0.50/month per hosted zone) — DNS stays where it already is.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: polaris-aviation
+    Description: Prefix for resource names.
+    AllowedPattern: "[a-z0-9-]+"
+
+  ResendApiKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: >
+      Resend API key for the contact form. Leave blank to deploy without email
+      (the form then returns "Email delivery is not configured yet"), and set it
+      later in the Lambda's environment variables.
+
+  ContactToEmail:
+    Type: String
+    Default: ""
+    Description: Where enquiries are delivered. Blank uses siteConfig.email.
+
+  ContactFromEmail:
+    Type: String
+    Default: ""
+    Description: >
+      Verified sender, e.g. "Polaris Aviation <website@polarisaviation.in>".
+      Blank uses Resend's shared onboarding@resend.dev, which only delivers to
+      the address owning the Resend account — fine for testing, not for launch.
+
+  DomainName:
+    Type: String
+    Default: polarisaviation.in
+    Description: >
+      Apex domain. Only used when AcmCertificateArn is also supplied; the
+      distribution is given both this and www.<this> as aliases.
+
+  AcmCertificateArn:
+    Type: String
+    Default: ""
+    Description: >
+      Leave BLANK for the first deploy. The site then serves on its own
+      *.cloudfront.net address with a valid certificate and needs no DNS access.
+      Once you can edit DNS, request a certificate in us-east-1 (CloudFront only
+      accepts certificates from that region, whatever region this stack is in),
+      validate it, and re-run the stack with its ARN here to attach the real
+      domain.
+
+Conditions:
+  # An empty Aliases list and an empty certificate ARN are both invalid, so the
+  # custom-domain wiring is only emitted once a certificate actually exists.
+  HasCertificate: !Not [!Equals [!Ref AcmCertificateArn, ""]]
+
+Resources:
+  # ----------------------------------------------------------------- S3 origin
+  # Private bucket. No public access, no website endpoint — CloudFront reaches
+  # it through Origin Access Control, so the objects are unreachable except
+  # through the distribution.
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "${ProjectName}-site-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Suspended
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                "AWS:SourceArn": !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+  # -------------------------------------------------------------- contact form
+  ContactFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      # CloudWatch Logs only. The function talks to Resend over HTTPS and needs
+      # no AWS permissions of its own.
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  ContactFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${ProjectName}-contact"
+      Role: !GetAtt ContactFunctionRole.Arn
+      Runtime: nodejs22.x
+      Handler: index.handler
+      # 256 MB is well inside the 400,000 GB-second monthly free tier at this
+      # volume, and avoids the cold-start penalty of the 128 MB floor.
+      MemorySize: 256
+      Timeout: 15
+      Environment:
+        Variables:
+          RESEND_API_KEY: !Ref ResendApiKey
+          CONTACT_TO_EMAIL: !Ref ContactToEmail
+          CONTACT_FROM_EMAIL: !Ref ContactFromEmail
+          NODE_OPTIONS: "--enable-source-maps"
+          # Must match the x-origin-secret header on the CloudFront origin
+          # below. Both read the same StackId UUID, so they cannot drift.
+          ORIGIN_SECRET: !Select [2, !Split ["/", !Ref "AWS::StackId"]]
+      Code:
+        # Placeholder only. deploy.sh replaces this with dist/lambda/contact.zip
+        # immediately after the stack is created. CloudFormation cannot inline a
+        # bundle this size, and referencing an S3 object would need a bucket to
+        # exist before the stack does.
+        ZipFile: |
+          exports.handler = async () => ({
+            statusCode: 503,
+            headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+            body: JSON.stringify({ error: "Contact function not yet deployed." }),
+          });
+
+  # An HTTP API in front of the function, rather than a Lambda function URL.
+  #
+  # Two attempts with function URLs both failed in this account:
+  #   1. AuthType AWS_IAM + CloudFront OAC. Cannot work for a form POST at all:
+  #      AWS documents that "if you use PUT or POST methods with your Lambda
+  #      function URL, your user must provide a signed payload to CloudFront —
+  #      Lambda doesn't support unsigned payloads", i.e. the visitor's browser
+  #      would have to SigV4-sign the body.
+  #   2. AuthType NONE + a public resource policy. Configured exactly as the
+  #      console produces it (Principal "*", condition FunctionUrlAuthType
+  #      NONE, AuthType confirmed NONE via the API) and invocations were still
+  #      refused with Lambda's own 403, tested from inside ap-south-1 on a
+  #      clean network path. Most likely an Organization SCP forbidding public
+  #      function URLs; not confirmable from this account, which cannot read
+  #      organizations:DescribeOrganization.
+  #
+  # HTTP API sidesteps both. It costs $1.00 per million requests with no
+  # perpetual free tier, which at contact-form volume (hundreds per month) is
+  # a small fraction of a cent — the one deliberate exception to the
+  # everything-free rule in this stack, made because the free options do not
+  # work here.
+  ContactApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub "${ProjectName}-contact-api"
+      ProtocolType: HTTP
+
+  ContactApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ContactApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ContactFunction.Arn
+      # Format 2.0 delivers the same event shape a function URL does —
+      # requestContext.http.method, headers, body, isBase64Encoded — so
+      # lambda/contact/handler.ts needs no changes.
+      PayloadFormatVersion: "2.0"
+      IntegrationMethod: POST
+
+  ContactApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ContactApi
+      # Catch-all so the path arrives at the function untouched, exactly as it
+      # did through the function URL.
+      RouteKey: "ANY /{proxy+}"
+      Target: !Sub "integrations/${ContactApiIntegration}"
+
+  ContactApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref ContactApi
+      # $default means the invoke URL carries no stage prefix, so CloudFront can
+      # forward /api/contact through unchanged.
+      StageName: $default
+      AutoDeploy: true
+
+  ContactApiPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt ContactFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ContactApi}/*"
+
+  # ---------------------------------------------------------- origin access
+  S3OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${ProjectName}-s3-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # ------------------------------------------------------------- clean URLs
+  UrlRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${ProjectName}-url-rewrite"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Redirects the apex to www, and maps /about-us to /about-us.html.
+        Runtime: cloudfront-js-2.0
+      # Keep in step with deploy/aws-static/cloudfront-function.js, which is the
+      # readable copy and where the unit tests point.
+      FunctionCode: !Sub |
+        var RETIRED = {
+          "/faq.html": "/contact-us",
+          "/home.html": "/",
+          "/services.html": "/",
+          "/career.html": "/contact-us",
+          "/careers.html": "/contact-us",
+          "/testimonials.html": "/about-us",
+          "/index.html": "/",
+          "/about.html": "/about-us",
+          "/contact.html": "/contact-us",
+          "/courses.html": "/ato-gto",
+          "/gallery.html": "/about-us"
+        };
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          var retired = RETIRED[uri.toLowerCase()];
+          if (retired) {
+            return {
+              statusCode: 301,
+              statusDescription: "Moved Permanently",
+              headers: { location: { value: "https://www.${DomainName}" + retired } }
+            };
+          }
+          var host = request.headers.host && request.headers.host.value;
+          if (host === "${DomainName}") {
+            var qs = "";
+            if (request.querystring) {
+              var parts = [];
+              for (var k in request.querystring) {
+                parts.push(k + "=" + request.querystring[k].value);
+              }
+              if (parts.length) qs = "?" + parts.join("&");
+            }
+            return {
+              statusCode: 301,
+              statusDescription: "Moved Permanently",
+              headers: { location: { value: "https://www.${DomainName}" + uri + qs } },
+            };
+          }
+          if (uri.match(/\.[a-zA-Z0-9]+$/)) { return request; }
+          if (uri.indexOf("/api/") === 0) { return request; }
+          if (uri === "/" || uri === "") { request.uri = "/index.html"; return request; }
+          if (uri.endsWith("/")) { uri = uri.slice(0, -1); }
+          request.uri = uri + ".html";
+          return request;
+        }
+
+  SecurityHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${ProjectName}-security-headers"
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: SAMEORIGIN
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+          StrictTransportSecurity:
+            # 6 months, and deliberately without includeSubDomains/preload —
+            # those are hard to walk back if a subdomain ever needs plain HTTP.
+            AccessControlMaxAgeSec: 15768000
+            Override: true
+
+  # ---------------------------------------------------------- distribution
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${ProjectName} website"
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        # PriceClass_200 includes the Indian edge locations, which is where this
+        # site's visitors are, while excluding the most expensive regions.
+        PriceClass: PriceClass_200
+
+        Origins:
+          - Id: s3-site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt S3OriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+
+          - Id: lambda-contact
+            DomainName: !Sub "${ContactApi}.execute-api.${AWS::Region}.amazonaws.com"
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+            # The API endpoint is public, so this shared secret is what stops it
+            # being used directly. CloudFront overwrites any header of the same
+            # name sent by a viewer, so a client cannot forge it, and the
+            # function returns 403 without it — see lambda/contact/handler.ts.
+            #
+            # The value is the stack's own UUID (the third "/"-separated segment
+            # of StackId). Stable across stack updates, unique per stack, and
+            # never written into the repository.
+            OriginCustomHeaders:
+              - HeaderName: x-origin-secret
+                HeaderValue: !Select [2, !Split ["/", !Ref "AWS::StackId"]]
+
+        DefaultCacheBehavior:
+          TargetOriginId: s3-site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD, OPTIONS]
+          # Managed-CachingOptimized
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt UrlRewriteFunction.FunctionMetadata.FunctionARN
+
+        CacheBehaviors:
+          - PathPattern: /api/contact
+            TargetOriginId: lambda-contact
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            # Managed-CachingDisabled: a form POST must never be cached.
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            # Managed-AllViewerExceptHostHeader. Required for a Lambda Function
+            # URL origin: SigV4 signs the origin's own host, so forwarding the
+            # viewer's Host header would break the signature.
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+
+        # Until a certificate exists the distribution serves on its own
+        # *.cloudfront.net name with CloudFront's certificate, which needs no
+        # DNS access at all.
+        Aliases: !If [HasCertificate, [!Ref DomainName, !Sub "www.${DomainName}"], !Ref "AWS::NoValue"]
+        ViewerCertificate: !If
+          - HasCertificate
+          - AcmCertificateArn: !Ref AcmCertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+
+Outputs:
+  DistributionDomain:
+    Description: Live URL — works immediately, no DNS required.
+    Value: !Sub "https://${Distribution.DomainName}"
+
+  DistributionId:
+    Description: Needed by deploy.sh for cache invalidation.
+    Value: !Ref Distribution
+
+  BucketName:
+    Description: Needed by deploy.sh for the upload.
+    Value: !Ref SiteBucket
+
+  ContactFunctionName:
+    Description: Needed by deploy.sh to push the real function code.
+    Value: !Ref ContactFunction
+
+  DnsTarget:
+    Description: >
+      Point www (and the apex, via Cloudflare CNAME flattening) at this once a
+      certificate is attached.
+    Value: !GetAtt Distribution.DomainName

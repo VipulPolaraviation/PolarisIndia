@@ -7,7 +7,9 @@ export const mainNav: NavItem[] = [
   { label: "NSOP", href: "/nsop", icon: "target" },
   { label: "Freighter Operations", href: "/freighter-operations", icon: "freighter" },
   { label: "ATO/GTO", href: "/ato-gto", icon: "graduation" },
-  { label: "CPL/ATPL", href: "/cpl-atpl", icon: "badge" },
+  // prev: { label: "CPL/ATPL", href: "/cpl-atpl", icon: "badge" },
+  // Route removed entirely, so the tab goes with it — this list drives the
+  // desktop row, the mobile sheet and the footer links alike.
   { label: "IT SOLUTIONS", href: "/it-solution", icon: "award" },
   { label: "About Us", href: "/about-us", icon: "info" },
   { label: "Contact Us", href: "/contact-us", icon: "mail" },

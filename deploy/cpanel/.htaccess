@@ -14,6 +14,15 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html index.php
 
+# The export writes BOTH about-us.html and an about-us/ directory (the latter
+# holds Next's client-navigation payloads). Apache's mod_dir sees the directory
+# first and 301s /about-us -> /about-us/ before the clean-URL rewrite below can
+# serve about-us.html — and that directory has no index, so the request dies.
+# Turning DirectorySlash off lets the rewrite win. The slash redirect that
+# neighbouring apps rely on is restored at the bottom of the rewrite block, for
+# directories that actually have an index.
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -46,9 +55,23 @@ DirectoryIndex index.html index.php
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # Contact Us was merged into About Us (mirrors the app's own redirect).
-  RewriteCond %{HTTP_HOST} ^(www\.)?polarisaviation\.in$ [NC]
-  RewriteRule ^contact-us/?$ /about-us#contact [L,R=301]
+  # Put back the trailing-slash redirect that DirectorySlash Off removed, but
+  # only for directories that actually have an index — i.e. a neighbouring app
+  # in public_html, never this site's payload directories. Runs after the
+  # clean-URL rule above, so this site's own pages have already won.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.php -f [OR]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+  # PREVIOUS — a 301 from /contact-us to /about-us#contact, left over from when
+  # the two pages were merged. Contact Us is a real page again: it is in the
+  # main nav, it exports to contact-us.html, and /about-us has no #contact
+  # anchor any more. Left in, this rule would 301 the live Contact Us page away
+  # on cPanel while it works fine on Vercel.
+  #
+  # RewriteCond %{HTTP_HOST} ^(www\.)?polarisaviation\.in$ [NC]
+  # RewriteRule ^contact-us/?$ /about-us#contact [L,R=301]
 </IfModule>
 
 ErrorDocument 404 /404.html

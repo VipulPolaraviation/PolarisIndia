@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { PageShell } from "@/components/layout";
 import { siteConfig } from "@/config/site";
+import { businessJsonLd } from "@/lib/seo";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
 
@@ -28,6 +29,18 @@ const inter = Inter({
  */
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || siteConfig.url;
 
+/**
+ * Site-wide defaults only.
+ *
+ * Deliberately NO `alternates` and NO `openGraph.url` here. Next merges
+ * metadata shallowly, so a value set at this level is inherited by every page
+ * that does not override it — which is how four service pages ended up naming
+ * the homepage as their canonical, telling Google they were duplicates of it.
+ *
+ * Canonical, og:url and the share image are set per page through
+ * `pageMetadata()` in src/lib/seo.ts. The title template and the robots default
+ * stay here because they genuinely are site-wide.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -35,15 +48,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-    url: siteUrl,
-  },
-  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
@@ -55,6 +59,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* Who this business is, for search engines. Site-wide, so it is here
+            rather than on one page. The object is ours, not user input. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+        />
         {/* Without JS the reveal wrappers would never un-hide, so force them visible. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>

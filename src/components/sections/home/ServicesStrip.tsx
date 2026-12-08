@@ -8,10 +8,15 @@ export function ServicesStrip() {
     <Container
       as="section"
       aria-label="Our services"
-      className="py-12 lg:py-14 2xl:!max-w-[1600px]"
+      className="py-12 lg:py-14"
     >
+      {/* Column counts track the number of services, which is 4 since CPL/ATPL
+          was removed. It was 1/2/3/5 while there were five cards; left at 5 the
+          row filled only four fifths of the strip and every card rendered a
+          fifth narrower than intended. The 3-column step is gone too — four
+          cards across three columns strands one on a second row. */}
       <Stagger
-        className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 xl:gap-6"
+        className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6"
         step={70}
       >
         {services.map((service) => (

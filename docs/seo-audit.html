@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaris Aviation SEO Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout idea: a severity-sorted flight-check list — tiles summarise, then one
+   row per finding with its evidence and the exact fix. */
+:root {
+  color-scheme: light;
+  --ink:        #101722;
+  --ink-soft:   #4a5668;
+  --ink-faint:  #76839a;
+  --paper:      #f4f6fa;
+  --card:       #ffffff;
+  --rule:       #dde3ed;
+  --accent:     #1f5fd0;
+  --accent-dim: #e8effb;
+  --crit:       #c2334a;
+  --crit-dim:   #fdecef;
+  --warn:       #9a6008;
+  --warn-dim:   #fdf2e0;
+  --ok:         #1b7a53;
+  --ok-dim:     #e6f5ee;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #e9eef7; --ink-soft: #a9b5c8; --ink-faint: #7d8a9f;
+    --paper: #0c1118; --card: #141b26; --rule: #26303f;
+    --accent: #6ea4f5; --accent-dim: #16243c;
+    --crit: #f2889a; --crit-dim: #2d1720;
+    --warn: #e5b268; --warn-dim: #2b2114;
+    --ok: #68c79c; --ok-dim: #13271f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e9eef7; --ink-soft: #a9b5c8; --ink-faint: #7d8a9f;
+  --paper: #0c1118; --card: #141b26; --rule: #26303f;
+  --accent: #6ea4f5; --accent-dim: #16243c;
+  --crit: #f2889a; --crit-dim: #2d1720;
+  --warn: #e5b268; --warn-dim: #2b2114;
+  --ok: #68c79c; --ok-dim: #13271f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink-soft);
+  font-family: var(--body); font-size: 15.5px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1060px; margin-inline: auto; padding: 32px 20px 72px; }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); line-height: 1.1; font-weight: 700; }
+h2 { font-size: 1.22rem; font-weight: 600; }
+h3 { font-size: 1.04rem; font-weight: 600; }
+p { margin: 0; text-wrap: pretty; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--accent-dim); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
+
+/* ---- masthead ---- */
+.mast { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 26px; }
+.kicker {
+  font-family: var(--display); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+.mast p.lede { margin-top: 12px; max-width: 64ch; font-size: 1.04rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 0.82rem; color: var(--ink-faint); }
+.meta b { font-family: var(--display); font-weight: 600; color: var(--ink-soft); }
+
+/* ---- verdict ---- */
+.verdict {
+  background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--crit);
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 26px;
+}
+.verdict h2 { margin-bottom: 6px; }
+
+/* ---- tiles ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 34px; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+.tile .n { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 0.8rem; margin-top: 6px; color: var(--ink-faint); }
+.tile.c .n { color: var(--crit); } .tile.c { border-top: 3px solid var(--crit); }
+.tile.h .n { color: var(--warn); } .tile.h { border-top: 3px solid var(--warn); }
+.tile.m .n { color: var(--accent); } .tile.m { border-top: 3px solid var(--accent); }
+.tile.g .n { color: var(--ok); } .tile.g { border-top: 3px solid var(--ok); }
+
+/* ---- findings ---- */
+section { margin-bottom: 38px; }
+.sechead { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.sechead .count { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-faint); }
+
+.find { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; }
+.find > header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.sev {
+  flex: none; font-family: var(--display); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; margin-top: 2px;
+}
+.sev.c { background: var(--crit-dim); color: var(--crit); }
+.sev.h { background: var(--warn-dim); color: var(--warn); }
+.sev.m { background: var(--accent-dim); color: var(--accent); }
+.find .what { margin-bottom: 12px; }
+.block { margin-top: 12px; }
+.block > .lbl {
+  font-family: var(--display); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 5px;
+}
+pre {
+  margin: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 7px;
+  padding: 11px 13px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem;
+  line-height: 1.55; color: var(--ink);
+}
+pre .bad { color: var(--crit); }
+pre .good { color: var(--ok); }
+pre .dim { color: var(--ink-faint); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 7px; }
+th, td { text-align: left; padding: 7px 11px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--display); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); background: var(--paper); }
+tr:last-child td { border-bottom: 0; }
+td.err { color: var(--crit); font-family: var(--mono); font-size: 0.82rem; }
+td.fine { color: var(--ok); font-family: var(--mono); font-size: 0.82rem; }
+td.m { font-family: var(--mono); font-size: 0.82rem; }
+
+/* ---- good list ---- */
+.good-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.good-item { display: flex; gap: 10px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 11px 13px; font-size: 0.88rem; }
+.good-item .tick { color: var(--ok); font-weight: 700; flex: none; }
+.good-item b { font-family: var(--display); color: var(--ink); font-weight: 600; display: block; font-size: 0.9rem; }
+
+/* ---- order of work ---- */
+ol.plan { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.plan li {
+  counter-increment: s; position: relative; padding: 13px 16px 13px 54px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 9px; margin-bottom: 9px;
+}
+ol.plan li::before {
+  content: counter(s); position: absolute; left: 15px; top: 13px;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-family: var(--display); font-weight: 700; font-size: 0.82rem;
+  display: grid; place-items: center;
+}
+ol.plan b { font-family: var(--display); color: var(--ink); }
+.effort { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+
+footer.note { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.84rem; color: var(--ink-faint); }
+a { color: var(--accent); }
+@media (max-width: 560px) { .find { padding: 15px 14px; } th, td { padding: 6px 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="mast">
+  <div class="kicker">Technical SEO Audit</div>
+  <h1>polarisaviation.in</h1>
+  <p class="lede">The site is fast, secure and cleanly built. What is holding it back is metadata: four pages are actively telling Google not to index them, and search engines have no map of the site at all.</p>
+  <div class="meta">
+    <span><b>Audited</b> 3 Dec 2026</span>
+    <span><b>Pages</b> 9 live routes</span>
+    <span><b>Method</b> built output + live headers + index check</span>
+  </div>
+</div>
+
+<div class="verdict">
+  <h2>The one thing to fix first</h2>
+  <p><code>/scheduled-operators</code>, <code>/nsop</code>, <code>/ato-gto</code> and <code>/it-solution</code> each declare the <strong>homepage</strong> as their canonical URL. That is an explicit instruction to Google to treat them as duplicates of the homepage and drop them from the index. Four of your nine pages — including every service page a customer would search for — are asking to be removed from search results.</p>
+</div>
+
+<div class="tiles">
+  <div class="tile c"><div class="n">4</div><div class="l">Critical — costing traffic now</div></div>
+  <div class="tile h"><div class="n">3</div><div class="l">High — missed reach</div></div>
+  <div class="tile m"><div class="n">4</div><div class="l">Medium — ranking quality</div></div>
+  <div class="tile g"><div class="n">8</div><div class="l">Already correct</div></div>
+</div>
+
+<!-- ============ CRITICAL ============ -->
+<section>
+  <div class="sechead"><h2>Critical</h2><span class="count">4 findings · fix these first</span></div>
+
+  <article class="find">
+    <header><span class="sev c">C1</span><h3>Four pages canonicalise to the homepage</h3></header>
+    <p class="what">A canonical tag names the preferred URL for a piece of content. When a page points its canonical at a different URL, it is telling Google "do not index me, index that instead". Four service pages do exactly this.</p>
+    <div class="block">
+      <div class="lbl">Evidence — canonical tag per page</div>
+      <div class="scroll"><table>
+        <tr><th>Page</th><th>Declares canonical as</th><th>Verdict</th></tr>
+        <tr><td class="m">/scheduled-operators</td><td class="m">https://www.polarisaviation.in</td><td class="err">wrong</td></tr>
+        <tr><td class="m">/nsop</td><td class="m">https://www.polarisaviation.in</td><td class="err">wrong</td></tr>
+        <tr><td class="m">/ato-gto</td><td class="m">https://www.polarisaviation.in</td><td class="err">wrong</td></tr>
+        <tr><td class="m">/it-solution</td><td class="m">https://www.polarisaviation.in</td><td class="err">wrong</td></tr>
+        <tr><td class="m">/freighter-operations</td><td class="m">…/freighter-operations</td><td class="fine">correct</td></tr>
+        <tr><td class="m">/about-us</td><td class="m">…/about-us</td><td class="fine">correct</td></tr>
+        <tr><td class="m">/contact-us</td><td class="m">…/contact-us</td><td class="fine">correct</td></tr>
+        <tr><td class="m">/it-solution/polaris-co-pilot</td><td class="m">…/polaris-co-pilot</td><td class="fine">correct</td></tr>
+      </table></div>
+    </div>
+    <div class="block">
+      <div class="lbl">Cause</div>
+      <p><code>src/app/layout.tsx</code> sets a site-wide default. Any page that does not override it inherits the homepage URL:</p>
+      <pre><span class="dim">// src/app/layout.tsx</span>
+export const metadata: Metadata = {
+  <span class="bad">alternates: { canonical: "/" },   // inherited by every page</span>
+};</pre>
+    </div>
+    <div class="block">
+      <div class="lbl">Fix</div>
+      <p>Remove that line from the layout, then give each page its own. Next.js emits no canonical when the field is absent, which is safer than a wrong one, and <code>metadataBase</code> already resolves relative paths.</p>
+      <pre><span class="dim">// each page.tsx</span>
+export const metadata: Metadata = {
+  title: "Scheduled Operators",
+  <span class="good">alternates: { canonical: "/scheduled-operators" },</span>
+};</pre>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev c">C2</span><h3>No sitemap.xml</h3></header>
+    <p class="what"><code>https://www.polarisaviation.in/sitemap.xml</code> returns <strong>404</strong>. Search engines have no list of your pages and must discover everything by crawling links. For a nine-page site that recently changed hosting and URL structure, this slows re-indexing considerably.</p>
+    <div class="block">
+      <div class="lbl">Fix — add <code>src/app/sitemap.ts</code></div>
+      <pre>import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = "https://www.polarisaviation.in";
+  const routes = ["", "/scheduled-operators", "/nsop", "/freighter-operations",
+    "/ato-gto", "/it-solution", "/it-solution/polaris-co-pilot",
+    "/about-us", "/contact-us"];
+  return routes.map((r) => ({ url: base + r, changeFrequency: "monthly" }));
+}</pre>
+      <p style="margin-top:10px">Then submit it in <strong>Google Search Console</strong>. If the property is not yet verified, that is the single highest-value hour of work available — without it you are blind to how Google sees the site.</p>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev c">C3</span><h3>No robots.txt</h3></header>
+    <p class="what"><code>/robots.txt</code> returns <strong>404</strong>. Crawlers still index the site, but there is no place to declare the sitemap location and no control over crawl behaviour.</p>
+    <div class="block">
+      <div class="lbl">Fix — add <code>src/app/robots.ts</code></div>
+      <pre>import type { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: "https://www.polarisaviation.in/sitemap.xml",
+  };
+}</pre>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev c">C4</span><h3>Old indexed URLs now return 404</h3></header>
+    <p class="what">Google's index still holds pages from the previous cPanel site. Those URLs now 404, so their accumulated authority is lost rather than passed to the new pages, and dead results sit in search until Google drops them.</p>
+    <div class="block">
+      <div class="lbl">Evidence — still listed by Google, now dead</div>
+      <div class="scroll"><table>
+        <tr><th>Indexed URL</th><th>Serves today</th></tr>
+        <tr><td class="m">polarisaviation.in/FAQ.html</td><td class="err">404</td></tr>
+        <tr><td class="m">polarisaviation.in/Testimonials.html</td><td class="err">404</td></tr>
+        <tr><td class="m">polarisaviation.in/ (old content)</td><td class="m">still shows the old training-school copy in search</td></tr>
+      </table></div>
+      <p style="margin-top:10px">The old homepage snippet in Google still describes a flight-training school with cadet pilot courses — content that no longer exists on the site.</p>
+    </div>
+    <div class="block">
+      <div class="lbl">Fix</div>
+      <p>Add 301 redirects in the CloudFront Function that already handles clean URLs, mapping each retired page to its nearest replacement. A 301 passes authority on; a 404 discards it.</p>
+      <pre><span class="dim">// deploy/aws-static/cloudfront-function.js</span>
+var GONE = {
+  "/faq.html": "/contact-us",
+  "/testimonials.html": "/about-us",
+  "/index.html": "/",
+};
+var moved = GONE[uri.toLowerCase()];
+if (moved) return { statusCode: 301, statusDescription: "Moved Permanently",
+                    headers: { location: { value: moved } } };</pre>
+    </div>
+  </article>
+</section>
+
+<!-- ============ HIGH ============ -->
+<section>
+  <div class="sechead"><h2>High</h2><span class="count">3 findings · reach and presentation</span></div>
+
+  <article class="find">
+    <header><span class="sev h">H1</span><h3>Social previews point at the homepage on 8 of 9 pages</h3></header>
+    <p class="what">Every page except the Co-Pilot page declares <code>og:url</code> as the homepage. Share any service page on WhatsApp, LinkedIn or Slack and the preview resolves to the homepage instead of the page being shared. Same inherited-default cause as C1.</p>
+    <div class="block">
+      <div class="lbl">Fix</div>
+      <p>Drop <code>openGraph.url</code> from the root layout and set it per page, alongside the canonical. One edit covers both findings.</p>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev h">H2</span><h3>No share image on 8 of 9 pages</h3></header>
+    <p class="what">Only <code>/it-solution/polaris-co-pilot</code> has an <code>og:image</code>. Everything else shares as a bare text link with no picture. In a market where business links travel mostly on WhatsApp, this is a direct and measurable loss of click-throughs.</p>
+    <div class="block">
+      <div class="lbl">Fix</div>
+      <p>Add a default 1200×630 image to the root layout's <code>openGraph.images</code> so every page inherits one, then override it on pages that deserve their own. The hero photographs already in <code>public/images/</code> are suitable sources.</p>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev h">H3</span><h3>No business structured data</h3></header>
+    <p class="what">The site carries no <code>Organization</code> or <code>LocalBusiness</code> schema, so Google has to infer the company's identity, location and contact details from page text. The Co-Pilot page is the only page with any structured data at all.</p>
+    <div class="block">
+      <div class="lbl">Why this one is worth doing properly</div>
+      <p>Everything required is already in <code>src/config/site.ts</code>: legal name, phone, email, full Nizamuddin East address, map coordinates and a Google Place ID. That is an unusually complete set, and it makes the company eligible for a knowledge panel and for local results on searches like <em>DGCA consultancy Delhi</em> — which is exactly the intent that converts.</p>
+      <pre>{ "@context": "https://schema.org", "@type": "ProfessionalService",
+  "name": "Polaris Aviation Private Limited",
+  "url": "https://www.polarisaviation.in",
+  "telephone": "+91-9818700817",
+  "email": "contact@polarisaviation.in",
+  "address": { "@type": "PostalAddress",
+    "streetAddress": "House No. 06 (Back Side), Dara Shikoh Lane, Arab Ki Sarai",
+    "addressLocality": "Nizamuddin East", "addressRegion": "Delhi",
+    "postalCode": "110013", "addressCountry": "IN" },
+  "geo": { "@type": "GeoCoordinates",
+    "latitude": 28.5896487, "longitude": 77.2473445 } }</pre>
+      <p style="margin-top:10px">Pair it with a <strong>Google Business Profile</strong> at the same address. Local pack results are often the fastest win for a consultancy with a physical office.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ============ MEDIUM ============ -->
+<section>
+  <div class="sechead"><h2>Medium</h2><span class="count">4 findings · ranking quality</span></div>
+
+  <article class="find">
+    <header><span class="sev m">M1</span><h3>The homepage title contains no keywords</h3></header>
+    <p class="what">The title is <code>Polaris Aviation — Forward, Always.</code> — a brand name and a tagline. Nobody searches for "Forward, Always". The title tag is the strongest on-page ranking signal you control, and roughly 25 of its ~60 usable characters are spent on a slogan.</p>
+    <div class="block">
+      <div class="lbl">Titles today</div>
+      <div class="scroll"><table>
+        <tr><th>Page</th><th>Title</th><th>Chars</th></tr>
+        <tr><td class="m">/</td><td>Polaris Aviation — Forward, Always.</td><td class="m">35</td></tr>
+        <tr><td class="m">/ato-gto</td><td>ATO / GTO | Polaris Aviation</td><td class="m">28</td></tr>
+        <tr><td class="m">/it-solution</td><td>IT SOLUTIONS | Polaris Aviation</td><td class="m">31</td></tr>
+        <tr><td class="m">/scheduled-operators</td><td>Scheduled Operators | Polaris Aviation</td><td class="m">38</td></tr>
+      </table></div>
+      <p style="margin-top:10px">Suggested rewrites, keeping the brand but adding what people actually type: <em>DGCA Compliance &amp; Aviation Consultancy in India — Polaris Aviation</em>; <em>ATO &amp; GTO Approvals — DGCA Training Organisation Setup</em>. "ATO / GTO" alone means nothing to someone who has not already decided to call you.</p>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev m">M2</span><h3>Meta descriptions are mostly unused space</h3></header>
+    <p class="what">Google renders about 155 characters. Three pages use barely a third of that; one overflows and gets cut.</p>
+    <div class="block">
+      <div class="lbl">Evidence</div>
+      <div class="scroll"><table>
+        <tr><th>Page</th><th>Length</th><th>Issue</th></tr>
+        <tr><td class="m">/ato-gto</td><td class="m">53</td><td class="err">~100 chars wasted</td></tr>
+        <tr><td class="m">/scheduled-operators</td><td class="m">55</td><td class="err">~100 chars wasted</td></tr>
+        <tr><td class="m">/nsop</td><td class="m">61</td><td class="err">~94 chars wasted</td></tr>
+        <tr><td class="m">/about-us</td><td class="m">254</td><td class="err">truncated, and contains a double-space typo</td></tr>
+      </table></div>
+      <p style="margin-top:10px">The About description begins <code>At&nbsp;&nbsp;Polaris Aviation ,</code> — the stray double space and floating comma from the content file are showing in search results. That text appears in five other places in <code>src/content/</code> and is worth cleaning in one pass.</p>
+    </div>
+  </article>
+
+  <article class="find">
+    <header><span class="sev m">M3</span><h3><code>/index.html</code> serves a duplicate of the homepage</h3></header>
+    <p class="what">Both <code>/</code> and <code>/index.html</code> return 200 with identical content. The canonical tag means Google will pick one, so the damage is limited, but it is a loose end worth closing with the same redirect map as C4.</p>
+  </article>
+
+  <article class="find">
+    <header><span class="sev m">M4</span><h3>The 404 page sends mixed signals</h3></header>
+    <p class="what">It emits two conflicting robots directives — <code>noindex</code> from the page and <code>index, follow</code> inherited from the layout — and names the homepage as its canonical. Google resolves this safely in practice (the stricter rule wins), but the canonical should be removed rather than left pointing somewhere else.</p>
+  </article>
+</section>
+
+<!-- ============ GOOD ============ -->
+<section>
+  <div class="sechead"><h2>Already correct</h2><span class="count">no action needed</span></div>
+  <div class="good-grid">
+    <div class="good-item"><span class="tick">✓</span><div><b>HTTPS with HSTS</b>Valid certificate, 6-month max-age.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>One canonical host</b>Apex 301s to www; http 301s to https.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Brotli compression</b>Homepage 99 KB → 13 KB on the wire.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Image alt text</b>52 images, none missing alt; 21 correctly empty for decorative.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Heading structure</b>One H1 per page, no meaningful level skips.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Mobile ready</b>Correct viewport meta and <code>lang="en"</code>.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Optimised images</b>Hero photos served as WebP, ~97% smaller than source.</div></div>
+    <div class="good-item"><span class="tick">✓</span><div><b>Fast delivery</b>Static files from CloudFront, 30-day cache on assets.</div></div>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section>
+  <div class="sechead"><h2>Suggested order of work</h2><span class="count">by impact per hour</span></div>
+  <ol class="plan">
+    <li><b>Fix the four canonicals.</b> One line removed from the layout, one line added to four pages. Until this is done, those pages are asking to be de-indexed. <span class="effort">~15 min</span></li>
+    <li><b>Add sitemap.ts and robots.ts, then verify Google Search Console.</b> Two small files, then submit the sitemap and request indexing. <span class="effort">~30 min + verification</span></li>
+    <li><b>Redirect the dead cPanel URLs.</b> Recovers whatever authority those pages had and clears stale results. <span class="effort">~20 min</span></li>
+    <li><b>Per-page og:url and a default og:image.</b> Fixes every social share across the site. <span class="effort">~30 min</span></li>
+    <li><b>Add ProfessionalService schema and claim the Google Business Profile.</b> The data is already in the repo. <span class="effort">~45 min + profile verification</span></li>
+    <li><b>Rewrite titles and descriptions.</b> Content work, best done with someone who knows which services you want to win. <span class="effort">~2 h</span></li>
+  </ol>
+</section>
+
+<footer class="note">
+  <p>Findings come from the built output in <code>out/</code>, live HTTP headers, and a check of what Google currently has indexed. Items 1–4 are mechanical and can be implemented and deployed in one pass; items 5 and 6 need a decision from you — which services to target, and who owns the Google Business Profile.</p>
+</footer>
+
+</div>
+</body>
+</html>

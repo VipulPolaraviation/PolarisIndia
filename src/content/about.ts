@@ -4,8 +4,9 @@ import type { Feature, Stat } from "@/types";
 export const aboutContent = {
   heading: "About Us",
   hero: {
-    image: "/images/about/about_hero_aircraft.jpg",
-    imageAlt: "Airliner lined up on the runway with the control tower behind",
+    // prev: about_hero_tower.webp — an airliner past the LAX control tower.
+    image: "/images/about/about_hero_airliner.webp",
+    imageAlt: "SpiceJet Boeing 737 on the runway",
   },
   intro: [
     "At  Polaris Aviation , our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations.",

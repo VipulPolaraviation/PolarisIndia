@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { FeatureCard } from "@/components/common/FeatureCard";
 import { ScrollToHash } from "@/components/layout";
 // prev: import { AboutJump, AboutTeam } from "@/components/sections/about";
@@ -9,11 +10,12 @@ import { Reveal, Stagger } from "@/components/motion";
 import { Container, SectionHeading } from "@/components/ui";
 import { aboutContent } from "@/content/about";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: aboutContent.intro[0],
-  alternates: { canonical: "/about-us" },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/about-us",
+  title: "About Us — DGCA Consultancy in New Delhi",
+  description:
+    "Polaris Aviation is a DGCA regulatory consultancy in New Delhi, led by aviation professionals with decades of combined operational experience.",
+});
 
 /** Company profile, differentiators and team. */
 export default function AboutPage() {

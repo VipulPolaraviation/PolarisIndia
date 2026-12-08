@@ -8,7 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "build:static": "node scripts/build-static.mjs",
-    "email:assets": "tsx scripts/generate-email-assets.ts"
+    "build:s3": "node scripts/build-s3.mjs",
+    "build:lambda": "node scripts/build-lambda.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "deploy:aws": "./deploy/aws-static/deploy.sh",
+    "email:assets": "tsx scripts/generate-email-assets.ts",
+    "bundle:console": "node scripts/build-console-bundle.mjs",
+    "images:variants": "node scripts/build-image-variants.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.34.0",
@@ -22,6 +28,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
     "tailwindcss": "^4",

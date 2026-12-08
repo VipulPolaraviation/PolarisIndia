@@ -29,7 +29,14 @@ export function PageHero({
   return (
     <section
       aria-labelledby={titleId}
-      className="relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to)"
+      /* md:min-h — the photo is a 55%-wide band whose height comes entirely
+         from the text column beside it. On IT Solutions, which has a title and
+         no lede, that left the band 209px tall at 1440 and 241px at 1920: a
+         4.4:1 letterbox that object-cover had to crop the photo to a sliver.
+         A floor keeps every hero a sane shape. Pages whose copy is already
+         taller than this are untouched. Mobile is excluded: there the photo is
+         a separate h-48 block below the text, not beside it. */
+      className="relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to) md:min-h-[330px] lg:min-h-[390px]"
     >
       <Reveal
         effect="right"
@@ -46,7 +53,7 @@ export function PageHero({
 
       <div
         className={cn(
-          "relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-7xl 2xl:px-10",
+          "relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10",
           size === "lg" ? "py-12 sm:py-16 lg:py-24 2xl:py-28" : "py-10 sm:py-12 lg:py-16 2xl:py-20",
         )}
       >
