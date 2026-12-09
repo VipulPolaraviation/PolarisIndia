@@ -106,15 +106,28 @@ docs/reference/                 # mockups, raw photos, asset manifest, decisions
 
 ## Deploying
 
-**Vercel** is the target — it runs this app natively, so `npm run build` is all
-that happens. Steps, the environment-variable table and the domain/DNS notes are
-in [deploy/vercel/README.md](deploy/vercel/README.md).
+The site is **live at https://www.polarisaviation.in**, served from S3 behind
+CloudFront, with the contact form on a Lambda. One command does the whole
+deploy:
 
-A second, dormant build target exists for PHP-only shared hosting: it exports
-static HTML and swaps the contact form for a PHP endpoint
-(`npm run build:static`, see [deploy/cpanel/README.md](deploy/cpanel/README.md)).
-It is inert unless `BUILD_TARGET=static` is set, and is kept only as a fallback
-option.
+```sh
+npm run deploy:aws
+```
+
+It reads the bucket, distribution and function name from the CloudFormation
+stack `polaris-aviation` (account `619240106472`, `ap-south-1`), builds the
+static export, pushes the Lambda, syncs to S3 and invalidates CloudFront. See
+[deploy/aws-static/README.md](deploy/aws-static/README.md), and
+[docs/HANDOVER.md](docs/HANDOVER.md) for the full picture including how to
+verify a deploy actually landed.
+
+Three other targets exist and are **not** in use:
+
+| Folder | Status |
+| --- | --- |
+| [deploy/vercel](deploy/vercel/README.md) | superseded — was the plan before the AWS move |
+| [deploy/ec2](deploy/ec2) | superseded — the first production host, now torn down |
+| [deploy/cpanel](deploy/cpanel/README.md) | dormant fallback for PHP-only shared hosting (`BUILD_TARGET=static`) |
 
 ## Contact form delivery
 
@@ -144,8 +157,8 @@ the stack leads with the geometric-sans faces those platforms do have.
 
 The Polaris lockup travels as an **inline `cid:` attachment**
 (`public/logo/polaris_lockup_email.png`, 28 KB) rather than an `<img>` URL,
-because the site is not deployed yet and `data:` URIs are blocked by Gmail and
-Outlook. If that file cannot be read the template falls back to a type-set
+because `data:` URIs are blocked by Gmail and Outlook, and a `cid:` attachment
+does not depend on the image URL staying reachable. If that file cannot be read the template falls back to a type-set
 wordmark, so a packaging quirk can never stop an enquiry sending —
 `outputFileTracingIncludes` in [next.config.ts](next.config.ts) keeps it in the
 function bundle.

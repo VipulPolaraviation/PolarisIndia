@@ -20,8 +20,18 @@ which posts to a Lambda.
 | --- | --- |
 | Live | https://www.polarisaviation.in |
 | CloudFront | https://d2aav527ml2kdq.cloudfront.net |
-| Repo | `origin` → `VipulPolaraviation/PolarisIndia` (branch `main`) |
-| | `polaris-aviation` → `Polaris-Aviation/PolarisIndia` |
+| Repo | **Two remotes, both live. Push to both.** |
+| | `origin` → `VipulPolaraviation/PolarisIndia` (branch `main` tracks this one) |
+| | `polaris-aviation` → `Polaris-Aviation/PolarisIndia` (the company org) |
+
+`git push` alone only updates `origin`, because that is what `main` tracks.
+The org repo then silently falls behind — it was 9 commits stale once, which
+looked from the outside like nothing had been pushed at all. After committing:
+
+```sh
+git push origin main && git push polaris-aviation main
+git ls-remote origin main; git ls-remote polaris-aviation main   # both should match HEAD
+```
 
 AWS, account `619240106472`, region `ap-south-1`, CloudFormation stack
 `polaris-aviation`:
