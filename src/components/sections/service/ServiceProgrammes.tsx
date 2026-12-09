@@ -15,7 +15,7 @@ export function ServiceProgrammes({ programmes }: { programmes: ServiceProgramme
                 src={programme.image}
                 alt={programme.imageAlt}
                 fill
-                sizes="(min-width: 1024px) 540px, 100vw"
+                sizes="(min-width: 100em) 43vw, (min-width: 1024px) 540px, 100vw"
                 className="object-cover transition-transform duration-500 group-hover/prog:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover/prog:scale-100"
               />
             </div>

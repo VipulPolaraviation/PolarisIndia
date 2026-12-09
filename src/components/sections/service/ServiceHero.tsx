@@ -21,23 +21,28 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
   return (
     <section
       aria-labelledby="service-title"
-      className="relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to)"
+      className={cn(
+        "photo-hero relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to)",
+        service.highlightsOverHero && "photo-hero-with-panel",
+      )}
     >
       <Reveal
         effect="right"
         duration={1100}
         amount={0}
-        className="absolute inset-y-0 right-0 hidden w-[58%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
+        className="photo-hero-media absolute inset-y-0 right-0 hidden w-[58%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
       >
         <HeroCarousel
           images={heroImages}
-          sizes="(min-width: 1024px) 60vw, 100vw"
+          sizes={service.highlightsOverHero
+            ? "(min-width: 100em) 42vw, (min-width: 1024px) 60vw, 100vw"
+            : "(min-width: 100em) 50vw, (min-width: 1024px) 60vw, 100vw"}
           imageClassName="object-center"
         />
         <div className="absolute inset-0 bg-linear-to-r from-(--hero-from) from-0% via-(--hero-from)/35 via-20% to-transparent to-42%" />
       </Reveal>
 
-      <div className="relative mx-auto grid max-w-295 gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:py-16 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10 2xl:py-20">
+      <div className="photo-hero-copy relative mx-auto grid max-w-295 gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:py-16 2xl:max-w-(--wide-content) 2xl:px-10 2xl:py-20">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[460px]">
           {/* prev: <BackToHome /> — the "Back to Home" button, removed on request. */}
 
@@ -83,14 +88,8 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
       {/* Glass panel over the photo: translucent so the aircraft still reads
           through it, blurred so the copy stays legible either way.
 
-          From lg up it is taken out of the grid and anchored to the SECTION,
-          not to the content container. The photo is full-bleed to the
-          viewport edge but the container caps at 1800px, so a grid-aligned
-          card drifted into the middle of the picture on a wide screen — it
-          sat over the aircraft instead of beside it. Anchoring to the
-          section keeps it against the right edge at any width. Below lg it
-          stays in normal flow under the copy, carrying the container's own
-          gutter. */}
+          On laptops the panel is anchored to the full-bleed photo edge.
+          The TV layout gives it its own column next to the photo. */}
       {service.highlightsOverHero ? (
         /* DraggableCard is the positioned element; the Reveal lives inside it.
            Keeping them on separate elements matters: Reveal animates with a
@@ -98,7 +97,7 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
            element would make each overwrite the other. */
         <DraggableCard
           label="Drag to move the highlights panel"
-          className="relative z-10 mx-5 mb-10 max-w-[340px] self-center rounded-2xl sm:mx-8 lg:absolute lg:top-10 lg:right-8 lg:mx-0 lg:mb-0 lg:w-full lg:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) xl:top-12 xl:right-12 2xl:right-16"
+          className="photo-hero-panel relative z-10 mx-5 mb-10 max-w-[340px] self-center rounded-2xl sm:mx-8 lg:absolute lg:top-10 lg:right-8 lg:mx-0 lg:mb-0 lg:w-full lg:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) xl:top-12 xl:right-12 2xl:right-16"
         >
           <Card
             as={Reveal}
@@ -109,7 +108,7 @@ export function ServiceHero({ service }: { service: ServiceDetail }) {
                 <li key={highlight.title}>
                   {index > 0 ? <Divider className="mb-5 opacity-70" /> : null}
                   <div className="flex gap-4">
-                    <IconBadge name={highlight.icon} tone="solid" size="sm" />
+                    <IconBadge name={highlight.icon} tone="solid" size="sm" className="min-[100em]:shrink-0" />
                     <div className="min-w-0">
                       {/* prev: className="text-[12px] font-bold tracking-[0.08em] ..." —
                           now matches the other uppercase eyebrows (text-xs). */}

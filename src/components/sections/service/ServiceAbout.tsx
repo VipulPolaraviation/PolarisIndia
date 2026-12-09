@@ -45,7 +45,7 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
   if (about.icon) {
     return (
       <Container as="section" aria-label="About this service" className="py-8">
-        <Card className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[140px_1fr] lg:gap-10 lg:p-9">
+        <Card className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[8.75rem_1fr] lg:gap-10 lg:p-9">
           <IconBadge name={about.icon} size="lg" className="size-20 self-start sm:size-24 lg:size-28" />
           {prose}
         </Card>
@@ -55,14 +55,14 @@ export function ServiceAbout({ about }: { about: ServiceAboutContent }) {
 
   return (
     <Container as="section" aria-label="About this service" className="py-10">
-      <div className="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
         {about.image ? (
           <div className="relative h-64 overflow-hidden rounded-card lg:h-full lg:min-h-72">
             <Image
               src={about.image}
               alt={about.imageAlt ?? ""}
               fill
-              sizes="(min-width: 1024px) 280px, 100vw"
+              sizes="(min-width: 100em) 17vw, (min-width: 1024px) 280px, 100vw"
               className="object-cover"
             />
           </div>

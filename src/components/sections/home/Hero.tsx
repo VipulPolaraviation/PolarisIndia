@@ -12,21 +12,21 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to)"
+      className="photo-hero relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to)"
     >
       <Reveal
         effect="right"
         duration={1100}
         amount={0}
-        className="absolute inset-y-0 right-0 hidden w-[62%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
+        className="photo-hero-media absolute inset-y-0 right-0 hidden w-[62%] md:block [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"
       >
         <HeroCarousel
           images={heroImageSets.home}
-          sizes="65vw"
+          sizes="(min-width: 100em) 50vw, 65vw"
         />
       </Reveal>
 
-      <div className="relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-14 lg:py-20 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10 2xl:py-24">
+      <div className="photo-hero-copy relative mx-auto max-w-295 px-5 py-12 sm:px-8 sm:py-14 lg:py-20 2xl:max-w-(--wide-content) 2xl:px-10 2xl:py-24">
         <Reveal effect="up" duration={800} amount={0} className="max-w-[430px]">
           <h1
             id="hero-title"

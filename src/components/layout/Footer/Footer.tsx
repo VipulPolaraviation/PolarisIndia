@@ -23,7 +23,7 @@ export function Footer({ note }: { note?: string }) {
           track widths were sized around the lockup that used to sit in column one.
           With only the blurb left there, column one was mostly empty space.
           Columns are even now, top-aligned, with a wider gutter. */}
-      <div className="mx-auto grid max-w-295 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:items-start 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px]">
+      <div className="mx-auto grid max-w-295 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:items-start 2xl:max-w-(--wide-content)">
         <div className="space-y-4">
           {/* PREVIOUS — the lockup (arrow mark + " Polaris Aviation " wordmark +
               "FORWARD, ALWAYS." tagline), removed on request. Restore with:
@@ -104,12 +104,12 @@ export function Footer({ note }: { note?: string }) {
       </div>
 
       {/* prev: my-8 — evened up now that the columns above are taller. */}
-      <Divider className="mx-auto mt-10 mb-7 max-w-295 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px]" />
+      <Divider className="mx-auto mt-10 mb-7 max-w-295 2xl:max-w-(--wide-content)" />
 
       {/* prev: className="mx-auto max-w-295 space-y-1.5 text-center text-[13px] text-(--text-muted) 2xl:max-w-7xl" */}
       {/* prev: "... space-y-1.5 text-center text-sm ..." — legal fine print reading
           at the same size as the nav links above it. Dropped a step. */}
-      <div className="mx-auto max-w-295 space-y-1 text-center text-xs leading-relaxed text-(--text-muted) 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px]">
+      <div className="mx-auto max-w-295 space-y-1 text-center text-xs leading-relaxed text-(--text-muted) 2xl:max-w-(--wide-content)">
         <p>
           Copyright © {siteConfig.copyrightYear} {siteConfig.legalName}. All rights reserved.
         </p>

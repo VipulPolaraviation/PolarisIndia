@@ -26,7 +26,7 @@ export function TeamStats() {
 
       {/* prev: className="... grid ... lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12 ..."
           with <Reveal effect="right" className="max-w-xl"> as the only child. */}
-      <div className="relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10">
+      <div className="relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-(--wide-content) 2xl:px-10">
         <Reveal effect="up" className="mx-auto max-w-[46rem] text-center">
           <h2 id="team-title" className="text-[clamp(1.75rem,4vw,2.25rem)] font-bold">
             The Polaris Team

@@ -47,7 +47,7 @@ export function HeroCarousel({
           key={image.src}
           aria-hidden={index !== active}
           className={cn(
-            "absolute inset-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none",
+            "hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none",
             index === active ? "z-10 opacity-100" : "z-0 opacity-0",
           )}
         >

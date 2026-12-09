@@ -11,7 +11,7 @@ export function ServiceCard({ service }: { service: ServiceSummary }) {
           src={service.image}
           alt={service.title}
           fill
-          sizes="(min-width: 1536px) 300px, (min-width: 1280px) 20vw, (min-width: 768px) 33vw, (min-width: 440px) 50vw, 100vw"
+          sizes="(min-width: 100em) 23vw, (min-width: 1536px) 300px, (min-width: 1280px) 20vw, (min-width: 768px) 33vw, (min-width: 440px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover/card:scale-105 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
         />
       </div>
