@@ -1,29 +1,34 @@
 /**
- * Pre-renders every photograph at the widths next/image will ask for, and
- * writes the manifest the custom loader reads.
+ * Pre-renders every photograph at the widths next/image will ask for, under
+ * CONTENT-ADDRESSED filenames, and writes the manifest the custom loader reads.
  *
  * WHY THIS EXISTS
  *
  * The site is a static export. It used to set `images: { unoptimized: true }`,
  * which does more than skip the optimiser: it stops next/image emitting a
  * `srcset` at all. Every device got the same single file — a phone downloaded
- * the desktop picture, and a 2560px screen upscaled a 2000px one. There was no
- * width at which both were right.
+ * the desktop picture, and a 2560px screen upscaled it. There was no width at
+ * which both were right.
  *
- * So the widths are built ahead of time instead. `src/lib/image-loader.ts`
- * maps a requested width to the nearest variant at or above it, the browser
- * picks from the srcset, and each screen downloads the size it can actually
- * show.
+ * WHY THE NAMES CARRY A HASH
  *
- * The file at the original path stays the largest variant, so nothing is
- * duplicated and a referenced path is never broken.
+ * Images are served with a month-long Cache-Control. While the filenames were
+ * stable, replacing a photograph left every browser that had already fetched
+ * the old one showing it for up to a month: the bytes on S3 were new, the URL
+ * was not, so nothing asked for them. Invalidating CloudFront does not help —
+ * that clears the edge, not the visitor's own cache.
+ *
+ * Each variant is therefore named `<base>-<hash>-w<width>.<ext>`, where the
+ * hash comes from the master's bytes. New picture, new URL, no stale cache —
+ * and the deploy can then serve them `immutable` for a year.
  *
  *   node scripts/build-image-variants.mjs [--check]
  *
  * --check verifies the manifest matches what is on disk and exits non-zero if
  * not, so a stale manifest cannot ship.
  */
-import { readdirSync, statSync, existsSync, writeFileSync, readFileSync } from "node:fs";
+import { readdirSync, statSync, existsSync, writeFileSync, readFileSync, unlinkSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
@@ -38,7 +43,9 @@ export const LADDER = [256, 384, 512, 640, 828, 1080, 1280, 1600, 1920, 2560];
 // generated-heroes holds the retired AI renders; og/ is a share card that is
 // never rendered through next/image.
 const SKIP_DIRS = new Set(["generated-heroes", "og"]);
-const VARIANT_RE = /-w\d+\.(webp|jpg|jpeg|png)$/;
+// Matches both the hashed form and the older unhashed one, so a leftover from
+// the previous scheme is treated as a variant to clean up, not as a master.
+const VARIANT_RE = /-(?:[0-9a-f]{8}-)?w\d+\.(?:webp|jpg|jpeg|png)$/;
 
 function walk(dir) {
   const out = [];
@@ -53,29 +60,48 @@ function walk(dir) {
   return out;
 }
 
+const hashOf = (file) =>
+  createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+
 const checkOnly = process.argv.includes("--check");
 const masters = walk(imagesDir).sort();
 const manifest = {};
 let written = 0;
+let removed = 0;
 let bytes = 0;
 
 for (const master of masters) {
   const meta = await sharp(master).metadata();
+  const hash = hashOf(master);
   const webPath = "/" + path.relative(path.join(root, "public"), master).split(path.sep).join("/");
-  // Only widths the master can actually supply. Upscaling would add bytes and
-  // no detail, so the master is the top of the ladder.
+  // Only widths the master can actually supply; upscaling adds bytes and no
+  // detail. The master's own width is the top of the ladder.
   const widths = LADDER.filter((w) => w < meta.width);
   widths.push(meta.width);
-  manifest[webPath] = widths;
+  manifest[webPath] = { h: hash, w: widths };
 
   if (checkOnly) continue;
 
   const ext = path.extname(master);
   const base = master.slice(0, -ext.length);
+  const wanted = new Set(widths.map((w) => `${path.basename(base)}-${hash}-w${w}${ext}`));
+
+  // Drop variants of this master from a previous version, so old pictures do
+  // not linger in the bucket and keep being served.
+  for (const entry of readdirSync(path.dirname(master))) {
+    if (!VARIANT_RE.test(entry)) continue;
+    if (!entry.startsWith(path.basename(base) + "-")) continue;
+    const rest = entry.slice(path.basename(base).length + 1);
+    if (!/^(?:[0-9a-f]{8}-)?w\d+\./.test(rest)) continue; // a different master sharing a prefix
+    if (!wanted.has(entry)) {
+      unlinkSync(path.join(path.dirname(master), entry));
+      removed++;
+    }
+  }
+
   for (const w of widths) {
-    if (w === meta.width) continue; // that is the master itself
-    const dest = `${base}-w${w}${ext}`;
-    if (existsSync(dest) && statSync(dest).mtimeMs >= statSync(master).mtimeMs) continue;
+    const dest = `${base}-${hash}-w${w}${ext}`;
+    if (existsSync(dest)) continue; // name encodes the content: present means current
     const pipeline = sharp(master).resize(w, null, { kernel: "lanczos3" });
     const info = await (ext === ".webp"
       ? pipeline.webp({ quality: 86, effort: 6 })
@@ -88,19 +114,24 @@ for (const master of masters) {
   }
 }
 
+// Sort by building a new object, NOT via stringify's second argument: as a
+// replacer array that filters which KEYS survive, which silently drops the
+// nested h/w fields and writes {} for every entry.
+const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]));
+const serialised = JSON.stringify(sorted, null, 2) + "\n";
+
 if (checkOnly) {
-  const onDisk = JSON.stringify(manifest, Object.keys(manifest).sort(), 2);
-  const saved = existsSync(manifestPath) ? readFileSync(manifestPath, "utf8").trim() : "";
-  if (saved !== onDisk.trim()) {
+  const saved = existsSync(manifestPath) ? readFileSync(manifestPath, "utf8") : "";
+  if (saved.trim() !== serialised.trim()) {
     console.error("image-variants.json is stale. Run: npm run images:variants");
     process.exit(1);
   }
   let missing = 0;
-  for (const [webPath, widths] of Object.entries(manifest)) {
+  for (const [webPath, { h, w }] of Object.entries(manifest)) {
     const abs = path.join(root, "public", webPath.slice(1));
     const ext = path.extname(abs);
-    for (const w of widths.slice(0, -1)) {
-      if (!existsSync(`${abs.slice(0, -ext.length)}-w${w}${ext}`)) missing++;
+    for (const width of w) {
+      if (!existsSync(`${abs.slice(0, -ext.length)}-${h}-w${width}${ext}`)) missing++;
     }
   }
   if (missing) {
@@ -111,9 +142,9 @@ if (checkOnly) {
   process.exit(0);
 }
 
-writeFileSync(manifestPath, JSON.stringify(manifest, Object.keys(manifest).sort(), 2) + "\n");
+writeFileSync(manifestPath, serialised);
 console.log(
-  `✓ ${masters.length} images, ${written} new variant(s), ` +
+  `✓ ${masters.length} images, ${written} new variant(s), ${removed} stale removed, ` +
   `${(bytes / 1024 / 1024).toFixed(2)} MB written\n` +
   `✓ ${path.relative(root, manifestPath)}`,
 );

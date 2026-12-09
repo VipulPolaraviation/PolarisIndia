@@ -79,8 +79,13 @@ fi
 # stores Cache-Control per object.
 #
 # Pass 1: fingerprinted assets. /_next/static/* filenames contain a content
-# hash, so a year is safe — a changed file gets a new name. Images are not
-# hashed, hence a month rather than a year.
+# hash, so a year is safe — a changed file gets a new name. Image variants are
+# hashed too now (scripts/build-image-variants.mjs), so they get the same.
+#
+# They used to be a month, unhashed. That was a trap: replacing a photograph
+# put new bytes on S3 under the same URL, so every browser holding the old one
+# kept showing it for up to a month. Invalidating CloudFront clears the edge,
+# not the visitor's cache. Content-addressed names remove the problem.
 log "Uploading assets"
 aws s3 sync out/ "s3://$BUCKET/" \
   --delete \
@@ -96,7 +101,7 @@ aws s3 sync out/ "s3://$BUCKET/" \
   --delete \
   --exclude "*" \
   --include "images/*" --include "icons/*" --include "logo/*" \
-  --cache-control "public, max-age=2592000" \
+  --cache-control "public, max-age=31536000, immutable" \
   --only-show-errors
 
 # Pass 2: everything else, mostly HTML. These must revalidate or a content
