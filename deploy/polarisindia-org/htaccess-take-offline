@@ -1,29 +1,72 @@
-# Take polarisindia.org offline WITHOUT deleting anything.
+# Take the old polarisindia.org pages offline WITHOUT deleting anything.
 #
-# Upload this to public_html as ".htaccess" (note the leading dot).
-# cPanel → File Manager → public_html → Settings → tick "Show Hidden Files".
+# Upload to public_html and name it exactly ".htaccess" — leading dot, nothing
+# after it. A file called "htaccess-take-offline" is just an inert text file;
+# Apache only ever reads ".htaccess".
 #
-# Every file stays exactly where it is. Apache simply refuses to serve them, so
-# the site stops showing while remaining fully present and editable in cPanel.
+# Every file stays where it is. Apache refuses to serve the old site's pages,
+# so it stops showing while remaining present and editable in cPanel.
 #
-# Returns 410 Gone, not 404 Not Found. The difference matters for the reason
-# you are doing this: 404 means "not here, maybe later" and Google retries for
-# a long time, while 410 means "deliberately removed" and de-indexes faster.
-#
-# Reversible: delete this file (or rename it to .htaccess.off) and the site is
-# back, unchanged.
-#
-# Verify after uploading:
-#   curl -sI https://polarisindia.org/ | head -2
-# expect: HTTP/1.1 410 Gone
+# Reversible: delete this file and the site is back, unchanged.
 
-RewriteEngine On
-
-# Everything is gone. [G] sends 410 and stops processing.
-RewriteRule ^ - [G]
-
-# If you ever want to keep viewing it yourself, comment the line above and use
-# these two instead, with your own IP — everyone else gets 410, you get the site:
+# ---------------------------------------------------------------------------
+# THIS public_html IS SHARED. READ BEFORE EDITING.
 #
-#   RewriteCond %{REMOTE_ADDR} !^203\.0\.113\.45$
-#   RewriteRule ^ - [G]
+# It does not contain only the old Polaris site. Alongside the .html pages
+# there are blog/, book/, dms/, ebook/, exam/, moodledata/ and
+# OwncloudDataDirectory/. At the time of writing /blog/ and /dms/ both still
+# respond, so something is live in there.
+#
+# .htaccess rules apply to EVERY SUBFOLDER BENEATH the directory they sit in.
+# A blanket "Redirect 410 /" here would therefore take those down too — and if
+# another domain or subdomain is pointed at one of these folders as its
+# document root, that site would go dark with no obvious cause.
+#
+# So the rule below is deliberately narrow: it matches ONLY files sitting at
+# the top level of public_html, which is where the old Polaris pages are
+# (Home.html, About-Us.html, FAQ.html, index.css, nicepage.js, and so on).
+# Anything inside a subfolder is left alone.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ^[^/]*$ matches a path with no slash in it — i.e. a file in this folder,
+  # and the folder's own index. "blog/index.php" contains a slash, so it does
+  # not match and is served normally.
+  #
+  # [G] returns 410 Gone, not 404. That distinction is the point: 404 reads as
+  # "not here, maybe later" and Google retries for months, while 410 reads as
+  # "deliberately removed" and de-indexes much faster.
+  RewriteRule ^[^/]*$ - [G]
+</IfModule>
+
+
+# ---------------------------------------------------------------------------
+# IF YOU WANT EVERYTHING GONE, SUBFOLDERS INCLUDED
+#
+# Only once you have confirmed nothing else is served from under public_html.
+# Check cPanel → Domains: the "Document Root" column shows which folder each
+# domain and subdomain points at. If any of them points inside public_html,
+# do NOT use this.
+#
+# Then comment out the block above and uncomment this line:
+#
+#   Redirect 410 /
+#
+# ---------------------------------------------------------------------------
+# IF THE SITE IS STILL SHOWING
+#
+# 1. THE NAME. Must be ".htaccess". cPanel hides dotfiles, so after renaming
+#    it may vanish from the listing — that is expected, not a failure. Turn on
+#    Settings → "Show Hidden Files (dotfiles)" to see it.
+#
+# 2. THE FOLDER. It must be in the document root of THIS domain. If
+#    polarisindia.org is an addon domain, its root may be a subfolder rather
+#    than public_html. cPanel → Domains shows the real path.
+#
+# 3. PROVE APACHE READS IT. Add a line of rubbish at the very top, e.g.
+#    "ThisIsNotAValidDirective", and reload the site. A 500 Internal Server
+#    Error means Apache IS reading the file and the problem is elsewhere. If
+#    the site still loads normally, it is NOT being read — back to 1 or 2.
+#    Remove the rubbish line either way.

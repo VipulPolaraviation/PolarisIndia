@@ -25,6 +25,22 @@ A 301 is the instruction that *moves* that value to the new site and stops the
 old URLs competing, because they no longer serve content of their own. It is
 strictly better for the outcome you want.
 
+## public_html is shared — do not use a blanket rule
+
+Checked 2026-12-09: `public_html` on this cPanel account holds more than the
+old Polaris site. Alongside the `.html` pages there are `blog/`, `book/`,
+`dms/`, `ebook/`, `exam/`, `moodledata/` and `OwncloudDataDirectory/`, and
+both `/blog/` and `/dms/` still respond.
+
+`.htaccess` rules apply to every subfolder beneath them. A blanket
+`Redirect 410 /` in `public_html` would take those down too, and if any other
+domain or subdomain uses one of those folders as its document root, that site
+goes dark with no obvious cause.
+
+`htaccess-take-offline` is therefore scoped to top-level files only. Before
+widening it, check **cPanel → Domains** — the "Document Root" column shows
+which folder each domain points at.
+
 ## Two ways to do it — pick one
 
 Both are a single file uploaded to `public_html` as `.htaccess`. Neither
