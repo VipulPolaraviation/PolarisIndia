@@ -1,0 +1,46 @@
+# Retire polarisindia.org into polarisaviation.in
+#
+# Upload this file to the document root of polarisindia.org on HostGator
+# (cPanel → File Manager → public_html → Settings → "Show hidden files").
+#
+# WHY A REDIRECT RATHER THAN DELETING THE SITE
+#
+# Deleting throws away every link and every bit of ranking the old domain has
+# earned since 2024. A 301 is the instruction that moves them: it tells search
+# engines this page is permanently at a new address, and the old URL stops
+# competing because it no longer serves content of its own.
+#
+# Every rule below is a 301 (permanent). Do not use 302 — a temporary redirect
+# tells search engines to keep the old URL indexed, which is the opposite of
+# what this is for.
+#
+# Verify after uploading:
+#   curl -sI https://polarisindia.org/About-Us.html | head -3
+# expect: HTTP/1.1 301  +  Location: https://www.polarisaviation.in/about-us
+
+RewriteEngine On
+
+# ---------------------------------------------------------------- page map
+# The old site's filenames do not match the new site's routes, so each page is
+# mapped explicitly. A blanket path-preserving redirect would land on 404s.
+# NC = case-insensitive, because old inbound links may vary in casing.
+
+RewriteRule ^About-Us\.html$             https://www.polarisaviation.in/about-us [R=301,L,NC]
+RewriteRule ^Contact-Us\.html$           https://www.polarisaviation.in/contact-us [R=301,L,NC]
+RewriteRule ^Scheduled-Operators\.html$  https://www.polarisaviation.in/scheduled-operators [R=301,L,NC]
+RewriteRule ^NSOP\.html$                 https://www.polarisaviation.in/nsop [R=301,L,NC]
+RewriteRule ^Freighter-Ops\.html$        https://www.polarisaviation.in/freighter-operations [R=301,L,NC]
+RewriteRule ^FO-coming-up\.html$         https://www.polarisaviation.in/freighter-operations [R=301,L,NC]
+RewriteRule ^ATO-GTO\.html$              https://www.polarisaviation.in/ato-gto [R=301,L,NC]
+RewriteRule ^Home-old\.html$             https://www.polarisaviation.in/ [R=301,L,NC]
+
+# These two have no equivalent on the new site — /cpl-atpl and
+# /special-projects were both removed and return 404. Sent to the nearest live
+# page rather than to a dead URL, which would waste the redirect.
+RewriteRule ^CPL-ATPL\.html$             https://www.polarisaviation.in/ato-gto [R=301,L,NC]
+RewriteRule ^Special-Projects\.html$     https://www.polarisaviation.in/nsop [R=301,L,NC]
+
+# ------------------------------------------------------------- everything else
+# Any other path — the homepage, old assets, anything linked from outside that
+# is not in the map above — goes to the new homepage.
+RewriteRule ^(.*)$ https://www.polarisaviation.in/ [R=301,L]

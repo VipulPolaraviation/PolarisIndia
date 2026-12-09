@@ -36,10 +36,28 @@ AWS, account `619240106472`, region `ap-south-1`, CloudFormation stack
 Don't hardcode these. `deploy.sh` reads them from the stack at run time, which
 is why it keeps working if anything is recreated.
 
-DNS is Route 53. The apex and `www` are ALIAS records to CloudFront. The
-registrar is BigRock and its nameservers point at the Route 53 zone — see
-`deploy/aws-static/DNS-MIGRATION.md`. **Do not paste example nameservers into
-BigRock.** That happened once and took the domain down for about 30 minutes.
+### DNS — verify before you trust any doc, including this one
+
+Checked 2026-12-09:
+
+| | |
+| --- | --- |
+| Registrar | BigRock |
+| Authoritative nameservers | **Cloudflare** — `kia.ns.cloudflare.com`, `hans.ns.cloudflare.com` |
+| `www` | CNAME → `d2aav527ml2kdq.cloudfront.net` |
+| apex | flattened by Cloudflare to the CloudFront IPs (`18.164.217.x`) |
+
+The domain was migrated to Route 53 earlier in the project and has since been
+moved to Cloudflare. **The Route 53 hosted zone `Z079710435EMO6DB8GQO5` still
+exists but is no longer authoritative** — editing records there changes
+nothing, and it bills ~$0.50/month. Delete it or keep it deliberately, but
+don't mistake it for live DNS. `deploy/aws-static/DNS-MIGRATION.md` describes
+the Route 53 setup and is now historical.
+
+Traffic still reaches CloudFront either way, so the deploy is unaffected.
+
+**Do not paste example nameservers into the registrar.** That happened once and
+took the domain down for about 30 minutes.
 
 ---
 
@@ -307,8 +325,11 @@ canonical, so nothing is left to inheritance.
    Until then the SEO work is invisible to Google.
 3. **Google Business Profile** is unclaimed. This is the main lever for the
    brand query against the similarly-named US firm.
-4. **polarisindia.org** still exists. A 301 to the new site is the recommended
-   move; decide and do it.
+4. **polarisindia.org** is still live and still serving its own content, so it
+   competes with this site for the same searches. A ready-to-upload redirect
+   and the cPanel steps are in `deploy/polarisindia-org/`. It needs HostGator
+   cPanel access, which this repo does not have. Redirect rather than delete —
+   the reasoning is in that README.
 5. **Social profiles.** `siteConfig.social` has LinkedIn only. Facebook, X and
    Instagram are empty strings, which render no icon and publish no `sameAs`
    claim. Paste URLs in when they exist; nothing else needs changing.
@@ -330,7 +351,8 @@ canonical, so nothing is left to inheritance.
 | `docs/image-credits.md` | Every photograph, its Pexels ID, slot, aspect ratios, and the cropping rules |
 | `docs/DEPLOYMENT-REPORT.md` | How the EC2 → S3/CloudFront migration was done and why |
 | `deploy/aws-static/README.md` | Stack creation, IAM, troubleshooting |
-| `deploy/aws-static/DNS-MIGRATION.md` | Route 53 and BigRock |
+| `deploy/aws-static/DNS-MIGRATION.md` | Route 53 and BigRock (historical — DNS is on Cloudflare now) |
+| `deploy/polarisindia-org/` | Retiring the old domain into this one |
 | `deploy/aws-static/CONSOLE-RUNBOOK.md` | Doing it through the AWS console instead |
 | `AGENTS.md` | Repo instructions, auto-written by `next dev` |
 </content>
