@@ -148,7 +148,8 @@
     font-family: var(--font-display);
   }
 
-  header nav a {
+  header nav a,
+  .nav-rail a {
     font-family: var(--font-display);
   }
 
