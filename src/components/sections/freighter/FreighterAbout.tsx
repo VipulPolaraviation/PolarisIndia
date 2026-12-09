@@ -19,14 +19,14 @@ export function FreighterAbout() {
     <Container
       as="section"
       aria-label="About freighter operations"
-      className="grid gap-6 py-9 md:grid-cols-[230px_1fr] md:gap-7 md:py-12 lg:grid-cols-[280px_1fr] lg:gap-10"
+      className="grid gap-6 py-9 md:grid-cols-[230px_1fr] md:gap-7 md:py-12 lg:grid-cols-[17.5rem_1fr] lg:gap-10"
     >
       <figure className="relative m-0 h-[210px] overflow-hidden rounded-2xl md:h-full md:min-h-[290px]">
         <Image
           src={about.image}
           alt={about.imageAlt}
           fill
-          sizes="(min-width: 1024px) 280px, (min-width: 768px) 230px, 100vw"
+          sizes="(min-width: 100em) 17vw, (min-width: 1024px) 280px, (min-width: 768px) 230px, 100vw"
           /* prev: object-[center_42%] md:object-[36%_bottom] — those offsets were
              tuned for the old nose-door photo, which shared this slot with the
              hero. The replacement is a whole aircraft centred on its canvas, so

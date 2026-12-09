@@ -44,7 +44,7 @@ export function Chatbot() {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
+    <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6 min-[100em]:right-[3vw] min-[100em]:bottom-[3vh]">
       {open ? (
         <section
           aria-label="Polaris assistant"

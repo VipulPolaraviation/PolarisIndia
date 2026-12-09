@@ -7,7 +7,7 @@ import { homeContent } from "@/content/home";
 export function Mission() {
   return (
     <section aria-labelledby="mission-title" className="px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
-      <Card as={Reveal} className="relative mx-auto grid max-w-295 gap-6 overflow-hidden p-5 sm:gap-8 sm:p-6 lg:grid-cols-[300px_1fr] lg:p-8 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px]">
+      <Card as={Reveal} className="relative mx-auto grid max-w-295 gap-6 overflow-hidden p-5 sm:gap-8 sm:p-6 lg:grid-cols-[18.75rem_1fr] lg:p-8 2xl:max-w-(--wide-content)">
         <DotGrid corner="top-right" size="size-28" />
 
         <div className="relative h-52 overflow-hidden rounded-xl lg:h-full lg:min-h-56">
@@ -17,7 +17,7 @@ export function Mission() {
             src="/images/home/home_mission_aircraft.webp"
             alt="IndiGo Airbus A321neo in flight"
             fill
-            sizes="(min-width: 1024px) 300px, 100vw"
+            sizes="(min-width: 100em) 19vw, (min-width: 1024px) 300px, 100vw"
             className="object-cover"
           />
         </div>

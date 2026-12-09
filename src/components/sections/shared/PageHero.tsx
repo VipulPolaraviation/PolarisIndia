@@ -36,24 +36,24 @@ export function PageHero({
          A floor keeps every hero a sane shape. Pages whose copy is already
          taller than this are untouched. Mobile is excluded: there the photo is
          a separate h-48 block below the text, not beside it. */
-      className="relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to) md:min-h-[330px] lg:min-h-[390px]"
+      className="photo-hero relative overflow-hidden bg-linear-to-br from-(--hero-from) to-(--hero-to) md:min-h-[330px] lg:min-h-[390px]"
     >
       <Reveal
         effect="right"
         duration={1100}
         amount={0}
-        className="absolute inset-y-0 right-0 hidden w-[55%] md:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]"
+        className="photo-hero-media absolute inset-y-0 right-0 hidden w-[55%] md:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]"
       >
         {images ? (
-          <HeroCarousel images={images} sizes="60vw" />
+          <HeroCarousel images={images} sizes="(min-width: 100em) 50vw, 60vw" />
         ) : (
-          <Image src={image} alt={imageAlt} fill priority sizes="60vw" className="object-cover" />
+          <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 100em) 50vw, 60vw" className="object-cover" />
         )}
       </Reveal>
 
       <div
         className={cn(
-          "relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-[1500px] min-[1920px]:max-w-[1800px] 2xl:px-10",
+          "photo-hero-copy relative mx-auto max-w-295 px-5 sm:px-8 2xl:max-w-(--wide-content) 2xl:px-10",
           size === "lg" ? "py-12 sm:py-16 lg:py-24 2xl:py-28" : "py-10 sm:py-12 lg:py-16 2xl:py-20",
         )}
       >
