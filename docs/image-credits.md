@@ -48,6 +48,15 @@ would mean adding text to the page.
 
 Liveries are illustrative. No image asserts a client relationship.
 
+## Heroes are clipped, so the subject needs margin
+
+The three heroes that use a diagonal `clip-path` (Home, About, Contact) need a
+photograph where the aircraft sits clear of the left wedge *and* off the right
+edge. Pictures where the aircraft spans the whole frame cannot work there: crop
+one way and the nose goes, crop the other and the tail does, and padding the
+side only moves the problem. Check a candidate with the wedge drawn on before
+using it.
+
 ## The cropping rule
 
 Each master is cut to **the narrowest aspect its slot ever renders at**,
@@ -92,19 +101,19 @@ manifest, because a missing width would 404 in a `srcset`.
 
 | File | Rendered on | Pexels ID |
 | --- | --- | --- |
-| `home/home_hero_runway.webp` | `/` hero, slide 1 | 19655193 |
+| `home/home_hero_runway.webp` | `/` hero, slide 1 | 18389298 |
 | `home/home_airliner_misty.webp` | `/` hero, slide 2; also the OG share card | 38019295 |
 | `home/home_mission_aircraft.webp` | `/` Our Mission card | 34002439 |
 | `thumbs/scheduled_operator_thumb.webp` | `/` services strip | 34958778 |
 | `thumbs/nsop_thumb.webp` | `/` services strip | 14983522 |
 | `thumbs/freighter_thumb.webp` | `/` services strip | 35424560 |
 | `thumbs/ato_gto_thumb.webp` | `/` services strip | 14186727 |
-| `about/about_hero_airliner.webp` | `/about-us` hero | 13411556 |
+| `about/about_hero_airliner.webp` | `/about-us` hero | 31427930 |
 | `ato-gto/ato_gto_hero_airstair.webp` | `/ato-gto` hero, slide 1 | 26604367 |
 | `ato-gto/ato_gto_simulator.webp` | `/ato-gto` hero, slide 2 | 3862143 |
 | `ato-gto/ato_cockpit_training.webp` | `/ato-gto` ATO programme | 9293261 |
 | `ato-gto/gto_ground_training_room.webp` | `/ato-gto` GTO programme | 15189552 |
-| `contact/contact_hero_aircraft.webp` | `/contact-us` hero | 14454732 |
+| `contact/contact_hero_aircraft.webp` | `/contact-us` hero | 35930669 |
 | `it-solutions/it_solution_hero_flightdeck.webp` | `/it-solution` hero, slide 1 | 14200682 |
 | `it-solutions/it_solution_ops_team.webp` | `/it-solution` hero, slide 2 | 256219 |
 | `nsop/nsop_hero_private_jet.webp` | `/nsop` hero, slide 1 | 12366198 |

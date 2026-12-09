@@ -11,7 +11,7 @@ export const contactContent = {
     "We're here to help you navigate DGCA regulatory compliance with expert guidance and dedicated support.",
   hero: {
     image: "/images/contact/contact_hero_aircraft.webp",
-    imageAlt: "SpiceJet Boeing 737 taxiing on the runway",
+    imageAlt: "IndiGo Airbus A321 climbing above the clouds",
   },
   getInTouchTitle: "Get in touch",
   formTitle: "Leave us a message!",

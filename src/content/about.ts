@@ -6,7 +6,7 @@ export const aboutContent = {
   hero: {
     // prev: about_hero_tower.webp — an airliner past the LAX control tower.
     image: "/images/about/about_hero_airliner.webp",
-    imageAlt: "SpiceJet Boeing 737 on the runway",
+    imageAlt: "IndiGo Airbus A321 on an airport runway",
   },
   intro: [
     "At  Polaris Aviation , our mission is to provide comprehensive and reliable consultancy services that ensure your operations meet all DGCA regulatory requirements efficiently and effectively thereby expediting the availability of aircraft for operations.",

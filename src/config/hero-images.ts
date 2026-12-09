@@ -16,8 +16,13 @@ export interface HeroImageItem {
 export const heroImageSets = {
   home: [
     {
+      // The hero photo is cut by a diagonal clip-path, so the aircraft must
+      // sit clear of the left wedge AND off the right edge. The previous
+      // picture (and the SpiceJet ones on About/Contact) had the aircraft
+      // spanning the whole frame, so whichever way it was cropped an end was
+      // lost. These three have margin on both sides.
       src: "/images/home/home_hero_runway.webp",
-      alt: "IndiGo Airbus A320neo departing an Indian airport runway",
+      alt: "IndiGo Airbus A320 in flight against a clear sky",
     },
     {
       // prev: home_apron_dawn.webp — a generic sunrise apron. Renamed as well
