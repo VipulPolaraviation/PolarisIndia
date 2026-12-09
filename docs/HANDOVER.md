@@ -95,6 +95,76 @@ Environment variables, by name only:
 
 ---
 
+## 2a. Onboarding another machine or agent
+
+Everything below was verified on the machine that does the live deploys.
+
+### Git — you probably cannot push to both remotes
+
+Access differs per remote and per GitHub account. Check yours before assuming:
+
+```sh
+git push --dry-run origin main
+git push --dry-run polaris-aviation main
+```
+
+A 403 on the dry run means read-only. Known at the time of writing: the account
+`shyamsunder-polaris` has **write** on `Polaris-Aviation/PolarisIndia` and
+**read-only** on `VipulPolaraviation/PolarisIndia`.
+
+If you can only push to one, push to that one and say so plainly — do not
+report the work as pushed. Either have the repo owner grant write, or hand the
+commits over. Both remotes must end up at the same SHA:
+
+```sh
+git ls-remote origin main
+git ls-remote polaris-aviation main
+git rev-parse HEAD
+```
+
+### AWS — static IAM keys, not SSO
+
+**`aws login` is not an AWS CLI command, and this account does not use SSO.**
+If a session here is "expired", that diagnosis is wrong: static keys do not
+expire. Either they are absent, or they are wrong, or the IAM user lacks a
+permission.
+
+What is actually in use:
+
+| | |
+| --- | --- |
+| Auth | long-lived IAM access key + secret |
+| Stored in | `~/.aws/credentials`, `default` profile |
+| Region | `ap-south-1`, in `~/.aws/config` |
+| Identity | `arn:aws:iam::619240106472:user/vipul` |
+| CLI | **v1** (1.44.87) — v2-only flags such as `--no-cli-pager` will fail |
+
+To set it up on a new machine:
+
+```sh
+aws configure            # access key, secret key, region ap-south-1, output json
+aws sts get-caller-identity    # must return account 619240106472
+```
+
+Keys are not in this repo and must not be. Get them from the account owner, or
+create a new IAM user and attach `deploy/aws-static/iam-policy.json` — that is
+the minimum set the deploy needs, already compressed to fit the 2,048-character
+inline user-policy limit. `iam-policy-full.json` is the readable version.
+
+If `aws sts get-caller-identity` works but the deploy fails, it is a
+permissions problem, not a login one. Read the error: it names the action.
+
+### Then
+
+```sh
+npm ci
+npm run build          # typechecks; catches most mistakes before AWS is involved
+npm run deploy:aws
+```
+
+Verify it landed using §5, not the deploy's own 200 checks — those only prove
+pages exist, not that your change is on them.
+
 ## 3. Everyday commands
 
 ```sh
