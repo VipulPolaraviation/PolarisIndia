@@ -25,13 +25,35 @@ A 301 is the instruction that *moves* that value to the new site and stops the
 old URLs competing, because they no longer serve content of their own. It is
 strictly better for the outcome you want.
 
+## Two ways to do it — pick one
+
+Both are a single file uploaded to `public_html` as `.htaccess`. Neither
+deletes anything; every file stays in cPanel and both are reversible by
+deleting the file.
+
+| File here | What visitors get | Keeps SEO value? |
+| --- | --- | --- |
+| `htaccess-take-offline` | **410 Gone** — site stops showing | No. Ranking is dropped, not moved. |
+| `htaccess-redirect-to-new-site` | **301** to the matching page on polarisaviation.in | Yes. Transfers it. |
+
+`htaccess-take-offline` is the one to use if you simply want it shut. It
+returns 410 rather than 404 deliberately: 404 means "not here, maybe later"
+and Google retries for months, 410 means "deliberately removed" and de-indexes
+faster.
+
+Note that taking it offline this way **does not stop the hosting bill** — the
+account stays active, which is what keeps the files available in cPanel. To
+stop paying, cancel the plan in the HostGator billing portal (not cPanel,
+which has no billing controls), and cancel the domain separately if you also
+want that gone.
+
 ## Steps
 
 1. Log in to the HostGator cPanel for polarisindia.org.
 2. **File Manager** → `public_html`.
 3. **Settings** (top right) → tick **Show Hidden Files (dotfiles)** → Save.
-4. If a `.htaccess` already exists, download a copy first. Then upload the
-   `.htaccess` from this folder, replacing it.
+4. If a `.htaccess` already exists, download a copy first. Then upload your
+   chosen file from this folder, **renamed to `.htaccess`**, replacing it.
 5. Verify — this is the part that matters:
 
    ```sh

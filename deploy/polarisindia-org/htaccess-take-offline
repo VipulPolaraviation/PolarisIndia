@@ -1,0 +1,29 @@
+# Take polarisindia.org offline WITHOUT deleting anything.
+#
+# Upload this to public_html as ".htaccess" (note the leading dot).
+# cPanel → File Manager → public_html → Settings → tick "Show Hidden Files".
+#
+# Every file stays exactly where it is. Apache simply refuses to serve them, so
+# the site stops showing while remaining fully present and editable in cPanel.
+#
+# Returns 410 Gone, not 404 Not Found. The difference matters for the reason
+# you are doing this: 404 means "not here, maybe later" and Google retries for
+# a long time, while 410 means "deliberately removed" and de-indexes faster.
+#
+# Reversible: delete this file (or rename it to .htaccess.off) and the site is
+# back, unchanged.
+#
+# Verify after uploading:
+#   curl -sI https://polarisindia.org/ | head -2
+# expect: HTTP/1.1 410 Gone
+
+RewriteEngine On
+
+# Everything is gone. [G] sends 410 and stops processing.
+RewriteRule ^ - [G]
+
+# If you ever want to keep viewing it yourself, comment the line above and use
+# these two instead, with your own IP — everyone else gets 410, you get the site:
+#
+#   RewriteCond %{REMOTE_ADDR} !^203\.0\.113\.45$
+#   RewriteRule ^ - [G]
