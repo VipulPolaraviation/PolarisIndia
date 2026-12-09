@@ -22,7 +22,7 @@ export const heroImageSets = {
       // spanning the whole frame, so whichever way it was cropped an end was
       // lost. These three have margin on both sides.
       src: "/images/home/home_hero_runway.webp",
-      alt: "IndiGo Airbus A320 in flight against a clear sky",
+      alt: "IndiGo Airbus A321 in flight above the clouds",
     },
     {
       // prev: home_apron_dawn.webp — a generic sunrise apron. Renamed as well

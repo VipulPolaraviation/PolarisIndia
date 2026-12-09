@@ -50,9 +50,16 @@ Liveries are illustrative. No image asserts a client relationship.
 
 ## Heroes are clipped, so the subject needs margin
 
-The three heroes that use a diagonal `clip-path` (Home, About, Contact) need a
-photograph where the aircraft sits clear of the left wedge *and* off the right
-edge. Pictures where the aircraft spans the whole frame cannot work there: crop
+The three heroes that use a diagonal `clip-path` need a photograph where the
+aircraft sits clear of the left wedge *and* off the right edge. The wedge is
+**12%** on Home (`Hero.tsx`, `w-[62%]`) and **16%** on About and Contact
+(`PageHero.tsx`, `w-[55%]`), tapering to nothing at the bottom — so the margin
+a photo needs depends on how far down the aircraft sits.
+
+Check a candidate by drawing the wedge over the master at a FIXED width. Do not
+judge it from a contact sheet that letterboxes: the black bars read as margin
+in the photo and a picture whose aircraft reaches the frame edge looks fine
+when it is not. Pictures where the aircraft spans the whole frame cannot work there: crop
 one way and the nose goes, crop the other and the tail does, and padding the
 side only moves the problem. Check a candidate with the wedge drawn on before
 using it.
@@ -101,7 +108,7 @@ manifest, because a missing width would 404 in a `srcset`.
 
 | File | Rendered on | Pexels ID |
 | --- | --- | --- |
-| `home/home_hero_runway.webp` | `/` hero, slide 1 | 18389298 |
+| `home/home_hero_runway.webp` | `/` hero, slide 1 | 35930669 |
 | `home/home_airliner_misty.webp` | `/` hero, slide 2; also the OG share card | 38019295 |
 | `home/home_mission_aircraft.webp` | `/` Our Mission card | 34002439 |
 | `thumbs/scheduled_operator_thumb.webp` | `/` services strip | 34958778 |
@@ -113,7 +120,7 @@ manifest, because a missing width would 404 in a `srcset`.
 | `ato-gto/ato_gto_simulator.webp` | `/ato-gto` hero, slide 2 | 3862143 |
 | `ato-gto/ato_cockpit_training.webp` | `/ato-gto` ATO programme | 9293261 |
 | `ato-gto/gto_ground_training_room.webp` | `/ato-gto` GTO programme | 15189552 |
-| `contact/contact_hero_aircraft.webp` | `/contact-us` hero | 35930669 |
+| `contact/contact_hero_aircraft.webp` | `/contact-us` hero | 38867981 |
 | `it-solutions/it_solution_hero_flightdeck.webp` | `/it-solution` hero, slide 1 | 14200682 |
 | `it-solutions/it_solution_ops_team.webp` | `/it-solution` hero, slide 2 | 256219 |
 | `nsop/nsop_hero_private_jet.webp` | `/nsop` hero, slide 1 | 12366198 |
